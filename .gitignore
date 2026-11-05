@@ -1,0 +1,5 @@
+.env
+*.bak
+profiling_output.md
+.DS_Store
+__pycache__/
