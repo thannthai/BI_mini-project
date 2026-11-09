@@ -4,7 +4,12 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 import zipfile
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
@@ -14,6 +19,9 @@ args = parser.parse_args()
 output = args.output.resolve()
 if output.exists():
     raise SystemExit(f'File ZIP đã tồn tại, chọn tên mới: {output}')
+if subprocess.call(['git', 'diff', '--quiet'], cwd=root) != 0 or \
+   subprocess.call(['git', 'diff', '--cached', '--quiet'], cwd=root) != 0:
+    raise SystemExit('Commit các thay đổi trước khi đóng gói để manifest khớp commit.')
 tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode('utf-8').split('\0')
 commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
 files = [(root / rel, 'BI_mini-project/' + rel) for rel in tracked if rel]
