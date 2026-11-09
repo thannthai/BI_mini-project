@@ -29,7 +29,7 @@ Nếu SQLCMD đã có trong PATH, bỏ `-SqlcmdPath`. Script chạy lần lượ
 | 2 | `sql/03_create_incremental_buffers.sql` | Hai bảng đệm batch |
 | 3 | `sql/04_incremental_procedures.sql` | Control counts theo tháng, Begin/Commit Incremental |
 | 4 | `sql/09_incremental_error_handler.sql` | Procedure ghi lỗi Incremental |
-| 5 | `sql/11_quality_audit.sql` | Procedure audit R1–R5 theo baseline hiện tại |
+| 5 | `sql/12_quality_audit_v2.sql` | Procedure audit v2 đúng R1–R5 của outline, cộng P1/P2 |
 
 Cũng có thể mở từng file trong SSMS và Execute theo thứ tự này. Setup chỉ tạo cấu trúc/procedure, chưa nạp CSV. Không chạy tất cả file SQL theo số thứ tự: file 05–06 phục vụ demo có reset dữ liệu, không thuộc setup thường ngày.
 
@@ -46,7 +46,9 @@ Trong từng package `01_FullLoad.dtsx` và `02_IncrementalLoad.dtsx`:
 Cấu hình đã sửa và chạy kiểm chứng không còn warning ngày 09/11/2026 (giữ các mục dưới làm hướng dẫn đối chiếu):
 
 - Full Load → Load flights → OLE DB Destination → Mappings: đổi input `year`, `month`, `day` thành `year_num`, `month_num`, `day_num` cho ba cột đích tương ứng. Bản bàn giao đã map ba cột chuyển kiểu, không còn cảnh báo unused.
-- Incremental → Load weather → Data Conversion → Configure Error Output: đặt Error và Truncation của toàn bộ 14 cột output thành **Redirect row**. Bản bàn giao đã dùng Redirect row; Weather Error Details dùng Fail component cho lỗi nội bộ của chính component đó, output bình thường nối đến Save weather errors. Nhánh lỗi vẫn cần bài kiểm thử dữ liệu sai riêng.
+- Incremental → Load weather → Data Conversion → Configure Error Output: đặt Error và Truncation của toàn bộ 14 cột output thành **Redirect row**. Bản bàn giao đã dùng Redirect row; Weather Error Details dùng Fail component cho lỗi nội bộ, output bình thường nối đến Save weather errors. Nhánh lỗi đã được thử bằng CSV lỗi riêng trên clone và retry thành công.
+
+Lưu ý phát hiện khi chạy lại đủ 12 tháng trên clone: Incremental flights còn cảnh báo unused output year_num/month_num/day_num (0x80047076); lượt no-op không lộ cảnh báo này. Dữ liệu đối chiếu vẫn khớp. Khi dọn cảnh báo qua GUI, vào Load flights → OLE DB Destination → Mappings và chọn year_num→year, month_num→month, day_num→day; Save All rồi chạy lại trên clone. Chưa tự sửa XML package để xử lý cảnh báo này.
 
 ## 4. Chạy bình thường
 
@@ -97,9 +99,9 @@ EXEC meta.usp_quality_audit
     @EmitJson = 1;
 ```
 
-Procedure ghi 5 event VALIDATION vào `meta.event_log`. Nếu cần liên kết với một lượt nạp cụ thể, truyền thêm `@RunIdText` là run_id thật của lượt đó; để trống sẽ tạo run_id audit riêng. Full Load đã có task Quality Audit tự gọi procedure trước Log Success; lệnh SQL trên dùng khi muốn audit lại thủ công.
+Procedure v2 ghi 7 event VALIDATION vào `meta.event_log` (R1–R5 và P1–P2). Nếu cần liên kết với một lượt nạp cụ thể, truyền thêm `@RunIdText` là run_id thật của lượt đó; để trống sẽ tạo run_id audit riêng. Full Load đã có task Quality Audit tự gọi procedure trước Log Success; lệnh SQL trên dùng khi muốn audit lại thủ công. DB cũ chỉ cần Execute file 12 để nâng cấp; không cài lại file 11 legacy sau file 12.
 
-R1–R5 dưới đây là baseline TV1 cũ, khác mã chính thức trong outline GitHub vừa nhận; xem `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md` trước khi tích hợp: R1 số dòng/khóa trùng; R2 lịch và HHMM; R3 NULL/NA; R4 miền giá trị và gió cực đoan; R5 độ phủ liên kết. R4/R5 có WARN là phản ánh nguồn, không được tự xóa chuyến bay để làm bảng kiểm tra xanh. Status SUCCEEDED của event audit có nghĩa phép kiểm tra đã chạy, phải đọc kết quả PASS/WARN/FAIL trong message.
+Audit v2 đã đúng mã outline: R1 khóa NULL; R2 khóa trùng đủ 5 bảng; R3 lịch flights/weather, HHMM, độ ẩm và hướng gió; R4 gió >200 mph; R5 tham chiếu thiếu, gồm tailnum NULL. Tổng dòng và NULL profile tách riêng P1/P2. Snapshot thật có 30 PASS, 5 WARN, 0 FAIL trên 35 phép kiểm tra. WARN ở staging chỉ ghi nhận, không xóa chuyến bay; Status SUCCEEDED của event nghĩa phép kiểm tra đã chạy, phải đọc checks/result. Xem `docs/KIEM_THU_LOI_VA_AUDIT_V2.md` để chạy lại bài thử lỗi trên clone và đối chiếu bằng chứng.
 
 ## 6. Demo Incremental đủ 12 tháng — chỉ trên DB demo riêng
 

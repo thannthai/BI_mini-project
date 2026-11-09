@@ -4,11 +4,11 @@
 
 Pipeline xử lý snapshot năm 2013 cố định; Incremental chèn bản ghi chưa có theo khóa tự nhiên, chưa theo dõi update/delete như CDC. Bảng đệm dùng chung nên chưa hỗ trợ hai lượt nạp đồng thời. Kết nối và đường dẫn CSV lưu trong Connection Managers theo máy; Project.params chưa được tham số hóa. Các thiếu hụt nguồn và outlier được giữ ở staging để lớp biến đổi xử lý, vì vậy staging thành công không đồng nghĩa mọi bản ghi đều đủ dữ liệu cho mọi phân tích.
 
-Audit tự chạy trong Full Load nhưng dùng baseline cũ, khác mã R1–R5 của outline GitHub vừa nhận; xem tài liệu đối chiếu. Chưa tích hợp schema metadata mở rộng của TV4, chưa có kiểm thử riêng của handler OnError Incremental mới và chưa nghiệm thu lại trên máy sạch. Hai cảnh báo cấu hình đã được sửa và kiểm chứng bằng lượt chạy mới nhất. Các giới hạn này phải giữ trong báo cáo đến khi có bằng chứng xử lý.
+Audit v2 tự chạy trong Full Load, đã đúng R1–R5 của outline và có kiểm thử trên clone cho lỗi dữ liệu, OnError và retry. Chưa tích hợp schema metadata mở rộng của TV4 và chưa nghiệm thu từ setup trên máy teammate. Bộ thử hiện không bao phủ mọi lỗi component hoặc mất mạng giữa transaction. Hai cảnh báo cấu hình đã được sửa, lượt chạy sạch không warning. Các giới hạn này giữ trong báo cáo đến khi có bằng chứng xử lý.
 
 ## 11.4. Hướng phát triển phía TV1
 
-Tham số hóa server/database và thư mục nguồn; thống nhất schema audit với TV4; chuẩn hóa mã/ngưỡng audit theo outline và liên kết run_id audit với lượt nạp; bổ sung khóa chạy hoặc bảng đệm theo run_id để hỗ trợ đồng thời. Nếu nguồn phát sinh chỉnh sửa lịch sử, thiết kế upsert/CDC và kiểm thử update/delete trước khi mở rộng. Cần kiểm thử lỗi có kiểm soát trên dữ liệu thử riêng và duy trì bộ kiểm tra đối chiếu snapshot cho các phiên bản mới.
+Tham số hóa server/database và thư mục nguồn; tích hợp schema audit với TV4 và liên kết run_id audit với lượt nạp; bổ sung khóa chạy hoặc bảng đệm theo run_id để hỗ trợ đồng thời. Nếu nguồn phát sinh chỉnh sửa lịch sử, thiết kế upsert/CDC và kiểm thử update/delete trước khi mở rộng. Duy trì suite lỗi đã có trên dữ liệu thử riêng, bổ sung các loại lỗi mới và đối chiếu snapshot cho mỗi phiên bản.
 
 ## 12.1–12.3. Môi trường, cách chạy và xử lý sự cố
 

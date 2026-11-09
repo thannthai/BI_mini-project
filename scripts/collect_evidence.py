@@ -14,6 +14,11 @@ for name in ('sql_handoff', 'quality_audit'):
 
 handoff = json.loads((evidence / 'sql_handoff.json').read_text(encoding='utf-8'))
 quality = json.loads((evidence / 'quality_audit.json').read_text(encoding='utf-8'))
+assert quality.get('audit_version') == '2.0', 'Install sql/12_quality_audit_v2.sql first'
+assert {r['rule_code'] for r in quality['checks']} == {'R1','R2','R3','R4','R5','P1','P2'}
+assert len([r for r in quality['checks'] if r['rule_code']=='R1']) == 5
+assert len([r for r in quality['checks'] if r['rule_code']=='R2']) == 5
+assert next(r['observed'] for r in quality['checks'] if r['check_name']=='wind_speed_above_200') == 1
 assert all(r['actual_rows'] == r['expected_rows'] for r in handoff['row_counts'])
 assert len(handoff['monthly_counts']) == 12
 assert all(r['actual_weather'] == r['expected_weather'] and

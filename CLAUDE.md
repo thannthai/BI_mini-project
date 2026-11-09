@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-This is a university Business Intelligence mini project (team of 4, Windows machines). TV1 SSIS/staging delivery is now in `ssis/`, `sql/`, `scripts/`, and `evidence/`. Read `docs/BAT_DAU_BAN_GIAO_TV1.md` and `HUONG_DAN_SETUP_VA_CHAY.md` for setup/run instructions. Two packages were verified with exit code 0 and no warnings. The repo still has no dbt project, Power BI model, or AI implementation. Read `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md` before integrating: the current TV1 audit baseline and metadata differ from parts of the proposed outline; do not treat the implementation as full compliance with the outline.
+This is a university Business Intelligence mini project (team of 4, Windows machines). TV1 SSIS/staging delivery is in `ssis/`, `sql/`, `scripts/`, and `evidence/`. Read `docs/BAT_DAU_BAN_GIAO_TV1.md` and `HUONG_DAN_SETUP_VA_CHAY.md`. Two packages were verified with exit code 0 and no warnings. Audit v2 (`sql/12_quality_audit_v2.sql`) now follows outline R1-R5, with P1/P2 as supplementary checks: 30 PASS, 5 WARN, 0 FAIL. Real SSIS fault injection and retry passed on an isolated database clone; see `docs/KIEM_THU_LOI_VA_AUDIT_V2.md`. No `.dtsx` XML or raw CSV was edited. The repo still has no dbt project, Power BI model, or AI implementation. Expanded metadata/rule_key integration with TV4 and review by TV2 remain pending; see `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md`.
 
 Command available today (needs Python with pandas; prints Markdown to stdout, never writes to `data/`):
 

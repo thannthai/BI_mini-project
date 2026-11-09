@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "test_count": 12,
+  "evidence_directory": "fault_tests/20261109T150550Z",
+  "test_database": "NYCFlightsBI_TV1_TEST_20261109T150550Z",
+  "production_data_and_incremental_checkpoints_unchanged": true,
+  "source_and_package_hashes_unchanged": true
+}

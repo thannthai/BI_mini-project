@@ -1,0 +1,39 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  10:06:05 PM
+Error: 2026-11-09 22:06:05.83
+   Code: 0xC02020A1
+   Source: Load weather Flat File Source [115]
+   Description: Data conversion failed. The data conversion for column "temp" returned status value 4 and status text "Text was truncated or one or more characters had no match in the target code page.".
+End Error
+Error: 2026-11-09 22:06:05.83
+   Code: 0xC020902A
+   Source: Load weather Flat File Source [115]
+   Description: The "Flat File Source.Outputs[Flat File Source Output].Columns[temp]" failed because truncation occurred, and the truncation row disposition on "Flat File Source.Outputs[Flat File Source Output].Columns[temp]" specifies failure on truncation. A truncation error occurred on the specified object of the specified component.
+End Error
+Error: 2026-11-09 22:06:05.84
+   Code: 0xC0202092
+   Source: Load weather Flat File Source [115]
+   Description: An error occurred while processing file "C:\School\BI\BI_mini-project\tmp\fault_tests\20261109T150550Z\weather_source_truncation.csv" on data row 2.
+End Error
+Error: 2026-11-09 22:06:05.84
+   Code: 0xC0047038
+   Source: Load weather SSIS.Pipeline
+   Description: SSIS Error Code DTS_E_PRIMEOUTPUTFAILED.  The PrimeOutput method on Flat File Source returned error code 0xC0202092.  The component returned a failure code when the pipeline engine called PrimeOutput(). The meaning of the failure code is defined by the component, but the error is fatal and the pipeline stopped executing.  There may be error messages posted before this with more information about the failure.
+End Error
+Warning: 2026-11-09 22:06:05.84
+   Code: 0x80019002
+   Source: Load Remaining Months
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (4) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+Warning: 2026-11-09 22:06:05.84
+   Code: 0x80019002
+   Source: 02_IncrementalLoad
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (4) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+DTExec: The package execution returned DTSER_FAILURE (1).
+Started:  10:06:05 PM
+Finished: 10:06:05 PM
+Elapsed:  0.422 seconds

@@ -50,25 +50,30 @@ Incremental xử lý weather và flights theo tháng của năm 2013. `Read Next
 
 Đủ 12 tháng có số dòng thực tế bằng kỳ vọng. Hai checkpoint kết thúc ở `2014-01-01`; khi đã hoàn tất năm, package trả tháng 13 và không thực hiện thêm batch. Lượt kiểm chứng cuối thành công là no-op tại checkpoint này, không được mô tả là vừa nạp mới 12 tháng. Bằng chứng nạp mới 12 tháng nằm trong ledger sau DEMO_RESET và truy vấn `07_validate_incremental_demo.sql`.
 
+Suite lỗi v2 còn thực hiện retry nạp mới đủ 12 tháng trên DB clone. Lượt nạp thực này có warning 0x80047076 cho ba output year_num/month_num/day_num chưa dùng ở Incremental flights; dữ liệu vẫn khớp snapshot. Lượt no-op không phát warning nên không được suy ra mọi lượt Incremental đều không warning. Cảnh báo mapping này chưa được sửa XML trong suite.
+
 ## 5.4. Kiểm tra trước, trong và sau nạp
 
 Trước nạp, kiểm tra tồn tại nguồn, cấu trúc CSV và cấu hình connection; số dòng và SHA-256 được lưu trong `evidence/config_audit.json`. Trong nạp, Data Conversion kiểm tra kiểu, Row Count theo dõi số dòng, batch controls kiểm tra số dòng từng tháng. Sau nạp, đối chiếu tổng, khóa trùng, snapshot và quy tắc chất lượng.
 
-Baseline dưới đây được xây dựng trước khi nhận outline GitHub và khác mã R1–R5 chính thức trong outline đó; xem `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md`. Không coi đây là xác nhận đã đáp ứng đầy đủ bộ quy tắc trong outline. Full Load đã có task Quality Audit tự gọi `meta.usp_quality_audit` trước Log Success.
+Audit v2 trong `sql/12_quality_audit_v2.sql` đã chuẩn hóa đúng mã/ngưỡng R1–R5 ở outline, tách tổng dòng và NULL profile thành P1/P2. Log V1 được giữ nguyên để truy vết. Full Load có task Quality Audit tự gọi cùng procedure `meta.usp_quality_audit` trước Log Success.
 
 | Nhóm | Nội dung | Kết quả kiểm chứng |
 |---|---|---|
-| R1 | Tổng dòng 5 bảng và khóa tự nhiên trùng | 7 PASS |
-| R2 | Calendar, HHMM, giờ/phút khớp lịch bay | 3 PASS |
-| R3 | NA/NULL khớp snapshot nguồn | 8 PASS |
-| R4 | Gió cực đoan, miền độ ẩm và hướng gió | 2 PASS, 1 WARN |
-| R5 | Carrier, origin, weather, tailnum và destination | 2 PASS, 3 WARN |
+| R1 | NULL khóa tự nhiên đủ 5 bảng | 5 PASS |
+| R2 | Khóa trùng đủ 5 bảng | 5 PASS |
+| R3 | Lịch flights/weather, HHMM, lịch bay, độ ẩm/hướng gió | 6 PASS |
+| R4 | Gió >200 mph đúng outline | 1 WARN |
+| R5 | Tailnum NULL, máy bay/destination/weather thiếu, carrier/origin | 2 PASS, 4 WARN |
+| P1 | Tổng dòng snapshot nguồn | 5 PASS |
+| P2 | NULL/NA profile bổ sung | 7 PASS |
 
-Tổng: 26 phép kiểm tra, 22 PASS, 4 WARN, 0 FAIL. Audit ghi năm event VALIDATION, mỗi event chứa JSON các phép kiểm tra của một nhóm. Trạng thái SUCCEEDED của audit biểu thị việc thực thi kiểm tra thành công; chất lượng từng phép kiểm tra đọc trong payload.
+Tổng: 35 phép kiểm tra, 30 PASS, 5 WARN, 0 FAIL. Audit ghi 7 event VALIDATION (R1–R5, P1–P2); JSON có audit_version=2.0. Trạng thái SUCCEEDED biểu thị audit thực thi được; chất lượng từng phép kiểm tra đọc trong checks/result. V1 lưu tại evidence/history và log cũ.
 
 | Ngoại lệ/thiếu liên kết | Số dòng | Quyết định tại staging |
 |---|---:|---|
-| wind_speed > 1000 mph | 1 | Giữ và cảnh báo; đây là chẩn đoán outlier đã biết của nguồn, không phải ngưỡng khí tượng tổng quát |
+| wind_speed >200 mph | 1 | Ngưỡng theo outline; giữ ở staging, TV2/dbt từ chối khỏi DW |
+| tailnum NULL | 2.512 | Giữ chuyến, ghi đúng R5 |
 | Chuyến bay không ghép được weather theo origin + time_hour | 1.556 | Giữ chuyến bay; TV2/TV3 công bố độ phủ khi phân tích thời tiết |
 | tailnum có giá trị nhưng không tra được planes | 50.094 | Giữ mã gốc; dùng Unknown ở DW theo thiết kế TV2 |
 | Destination không tra được airports | 7.602 | Giữ chuyến bay và mã gốc; xử lý dimension thiếu ở DW |
@@ -81,23 +86,24 @@ NULL tiêu biểu được kiểm chứng: manufacture_year 70; plane speed 3.29
 
 Trong kiểm thử trước đó, Commit Batch đã từ chối buffer flights chứa cả năm thay vì đúng tháng; sau khi sửa nhánh Conditional Split, số dòng tháng khớp và commit thành công. Bảng đích sau Incremental có 0 nhóm khóa trùng. Bốn phép so sánh `EXCEPT` hai chiều giữa weather/flights đích và snapshot Full Load đều có 0 dòng khác biệt.
 
-Package Incremental có OnError gọi `meta.usp_log_incremental_error`; hiện chưa có bằng chứng một bài tiêm lỗi riêng xác nhận handler mới này hoạt động từ SSIS. Không dùng sự tồn tại của procedure để khẳng định đã kiểm thử nhánh lỗi đó.
+Package Incremental có OnError gọi `meta.usp_log_incremental_error`. Kiểm thử trên clone bằng package SSIS thật đã xác nhận: một ô temp sai kiểu được ghi ingest_error, Commit từ chối buffer thiếu và giữ LSET; ô temp quá dài làm nguồn thất bại trước Commit, OnError ghi đúng một event ERROR. Sau khi dùng lại CSV sạch, retry nạp mới đủ 12 tháng; chạy tiếp no-op, không trùng và bốn EXCEPT đều bằng 0. CSV/package gốc và dữ liệu/checkpoint DB chính không đổi trong suite. Xem docs/KIEM_THU_LOI_VA_AUDIT_V2.md và evidence/latest_fault_test.json.
 
-Data Conversion của Incremental weather đã đặt RedirectRow cho lỗi và truncation của 14 output. Weather Error Details dùng FailComponent cho lỗi nội bộ; nhánh ghi lỗi đã nối. Lượt dữ liệu sạch không còn warning, nhưng vẫn cần kiểm thử bằng nguồn lỗi thử tách riêng và xác nhận không tiến watermark trước nghiệm thu cuối.
+Data Conversion của Incremental weather đã đặt RedirectRow cho lỗi và truncation của 14 output. Weather Error Details dùng FailComponent cho lỗi nội bộ; nhánh ghi lỗi đã được kiểm chứng bằng nguồn lỗi thử riêng. LSET không tiến khi thất bại; CET có thể giữ biên tháng đang thử, không được diễn giải là checkpoint thành công đã tiến. Lượt dữ liệu sạch không còn warning.
 
 ## 5.6. Audit phía SSIS và hợp đồng metadata
 
 SQL setup tạo metadata tối thiểu; audit chất lượng dùng bảng `meta.event_log` hiện có để tránh tự đặt schema mở rộng của TV4. Kết quả chi tiết và schema contract xuất tại `evidence/sql_handoff.json`, `evidence/quality_audit.json`. Không coi các bảng `ds_*`, `data_mapping`, `dq_rule`, `dq_reject` hoặc audit dbt là đã được hoàn thành khi chưa có triển khai tương ứng.
 
-TV4 cần chốt schema metadata mở rộng và ánh xạ baseline R1–R5 sang rule_key chính thức. TV2 thực hiện kiểm thử/chấp thuận staging, biến đổi DW và các audit dbt. Audit baseline đã được gọi tự động từ Full Load và vẫn có thể chạy độc lập bằng SQL.
+TV4 cần chốt migration metadata mở rộng và mapping R1–R5 sang rule_key chính thức. TV2 review staging, biến đổi DW và audit dbt. Audit v2 đã tự chạy từ Full Load và vẫn có thể chạy độc lập bằng SQL; chưa coi dbt reject/meta.dq_reject là hoàn thành.
 
 ## Bằng chứng và điều kiện nghiệm thu
 
 - `evidence/runs/latest_run.json` và các log được tham chiếu: exit code cả hai package.
 - `evidence/sql_handoff.json`: row counts, checkpoint, 12 tháng, snapshot, schema và lịch sử log.
 - `evidence/incremental_validation.txt`: kết quả truy vấn đối chiếu demo.
-- `evidence/quality_audit.json`: 26 phép kiểm tra, các WARN có số dòng.
+- `evidence/quality_audit.json`: audit v2, 35 phép kiểm tra, WARN có số dòng.
+- `evidence/latest_fault_test.json`: trỏ đến kết quả, log và bằng chứng SQL của suite 12 kiểm tra trên clone.
 - `evidence/config_audit.json`: kiểm kê CSV, SHA-256 và cấu hình package đọc từ file đã lưu.
 - Ảnh `evidence/06_incremental_noop_success.png`: lần chạy Incremental đã hoàn tất năm; không thay thế ảnh 12 batch.
 
-Cần bổ sung ảnh Control Flow/Data Flow rõ toàn bộ, bài kiểm thử OnError Incremental riêng, đối chiếu bộ quy tắc/schema theo outline GitHub, chạy lại từ setup trên máy thành viên và review của TV2. Chưa đánh dấu mảng TV1 nghiệm thu hoàn toàn.
+Cần bổ sung ảnh Control Flow/Data Flow rõ toàn bộ, tích hợp metadata mở rộng theo TV4, chạy lại từ setup trên máy thành viên và review của TV2. Audit R1–R5 và các bài thử lỗi weather/OnError/retry đã có bằng chứng. Chưa đánh dấu toàn bộ mảng TV1 nghiệm thu khi chưa có review nhóm.

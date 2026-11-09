@@ -6,15 +6,17 @@ Khi triển khai ban đầu ở MiniProject cục bộ, chưa có `docs/plan.md`
 
 ## Mã quy tắc
 
-| Mã trong outline nhóm | Định nghĩa nhóm | Audit TV1 hiện tại | Khoảng trống cần xử lý khi tích hợp |
+| Mã trong outline nhóm | Định nghĩa nhóm | Audit TV1 v2 hiện tại | Phần tích hợp còn lại |
 |---|---|---|---|
-| R1 | Cột khóa không NULL | Nhiều cột khóa đã có NOT NULL trong DDL; nhóm R1 cũ của audit đo tổng dòng và hai khóa trùng | Chưa có phép đếm NULL khóa riêng trong audit; staging đang dùng NOT NULL nên lỗi NULL khóa có thể thất bại ở Destination |
-| R2 | Khóa không trùng cho 5 bảng | Nhóm R1 cũ kiểm tra trùng weather/flights | Bổ sung trùng airlines/airports/planes; chuẩn hóa mã khi tích hợp |
-| R3 | Phạm vi tháng/ngày/HHMM, độ ẩm, hướng gió | Nhóm R2 cũ đo lịch/HHMM; nhóm R4 cũ đo độ ẩm/hướng gió | Bổ sung calendar weather đầy đủ và chuẩn hóa mã; nhóm R3 cũ hiện là thống kê NULL/NA |
-| R4 | wind_speed > 200 mph | Nhóm R4 cũ chỉ đếm >1000 mph, thu được 1 dòng trên snapshot này | Đổi ngưỡng theo outline trong phiên bản audit tiếp theo và kiểm chứng lại; chưa có dbt reject/meta.dq_reject |
-| R5 | tailnum thiếu/không tra được, dest/weather thiếu | Audit R5 đo các tham chiếu không khớp; missing_tailnum 2.512 đang ở nhóm R3 cũ | Tập hợp missing_tailnum về đúng nhóm R5 khi tích hợp |
+| R1 | Cột khóa không NULL | Đếm dòng có NULL ở khóa tự nhiên đủ 5 bảng; đã thử NULL trên clone | Gắn rule_key của TV4; DDL staging hiện có NOT NULL ở nhiều cột khóa |
+| R2 | Khóa không trùng cho 5 bảng | Đếm nhóm khóa trùng đủ 5 bảng; đã thử chèn trùng trên clone | Gắn rule_key của TV4 |
+| R3 | Phạm vi tháng/ngày/HHMM, độ ẩm, hướng gió | Đã bổ sung lịch weather, ngày thực tế và miền giá trị; thử lỗi đều phát hiện | Gắn rule_key của TV4 |
+| R4 | wind_speed > 200 mph | Đúng ngưỡng >200, thử 200/250 đúng kết quả; nguồn thật 1 dòng vi phạm | TV2 triển khai dbt reject, TV4 cung cấp dq_reject/rule_key |
+| R5 | tailnum thiếu/không tra được, dest/weather thiếu | missing_tailnum đã về R5; kiểm tra đủ các tham chiếu trong outline | Gắn rule_key của TV4 |
 
-Kết quả “22 PASS, 4 WARN” trong `evidence/quality_audit.json` thuộc **baseline TV1 cũ gồm 26 phép kiểm tra**, không phải bằng chứng đã thực hiện đầy đủ năm quy tắc chính thức trong outline. Task Quality Audit hiện gọi procedure baseline này tự động trong Full Load. Các số đếm nguồn vẫn có giá trị để kiểm tra, nhưng không dùng mã R cũ làm rule_key chính thức.
+Audit v2 trong `sql/12_quality_audit_v2.sql` đã thay baseline cũ bằng đúng mã/ngưỡng outline, tách tổng dòng và NULL profile thành P1/P2. Kết quả mới trong `evidence/quality_audit.json`: **30 PASS, 5 WARN, 0 FAIL trên 35 phép kiểm tra**. Full Load tự gọi cùng procedure hiện có. Kết quả cũ 22 PASS/4 WARN lưu tại `evidence/history/quality_audit_v1_20261109.json`, log lịch sử không bị sửa; không dùng mã V1 làm rule_key chính thức.
+
+Nhánh lỗi và retry đã được kiểm chứng bằng package SSIS thật trên clone; xem `docs/KIEM_THU_LOI_VA_AUDIT_V2.md` và `evidence/latest_fault_test.json`.
 
 ## Metadata
 

@@ -1,0 +1,189 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  10:06:06 PM
+Warning: 2026-11-09 22:06:06.49
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:06.49
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:06.49
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:07.90
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:07.90
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:07.90
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:09.30
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:09.30
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:09.30
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:11.10
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:11.10
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:11.10
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:12.74
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:12.74
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:12.74
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:14.45
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:14.45
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:14.45
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:16.25
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:16.25
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:16.25
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:18.03
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:18.03
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:18.03
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:20.02
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:20.02
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:20.02
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:21.68
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:21.68
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:21.68
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:23.53
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:23.53
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:23.53
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:25.34
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:25.34
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:25.34
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+DTExec: The package execution returned DTSER_SUCCESS (0).
+Started:  10:06:06 PM
+Finished: 10:06:27 PM
+Elapsed:  21.109 seconds

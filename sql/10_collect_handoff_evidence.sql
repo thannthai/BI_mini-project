@@ -70,6 +70,7 @@ SELECT
   UNION ALL SELECT 'missing_wind_speed',COUNT_BIG(CASE WHEN wind_speed IS NULL THEN 1 END) FROM staging.weather
   UNION ALL SELECT 'missing_wind_gust',COUNT_BIG(CASE WHEN wind_gust IS NULL THEN 1 END) FROM staging.weather
   UNION ALL SELECT 'missing_pressure',COUNT_BIG(CASE WHEN pressure IS NULL THEN 1 END) FROM staging.weather
+  UNION ALL SELECT 'wind_speed_above_200_retained',COUNT_BIG(CASE WHEN wind_speed>200 THEN 1 END) FROM staging.weather
   UNION ALL SELECT 'wind_speed_above_1000_retained',COUNT_BIG(CASE WHEN wind_speed>1000 THEN 1 END) FROM staging.weather
   UNION ALL SELECT 'invalid_hhmm',COUNT_BIG(*) FROM staging.flights f
     CROSS APPLY (VALUES(f.dep_time),(f.sched_dep_time),(f.arr_time),(f.sched_arr_time)) t(v)

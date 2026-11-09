@@ -10,7 +10,7 @@ $setupFiles = @(
     '03_create_incremental_buffers.sql',
     '04_incremental_procedures.sql',
     '09_incremental_error_handler.sql',
-    '11_quality_audit.sql'
+    '12_quality_audit_v2.sql'
 )
 foreach ($setupFile in $setupFiles) {
     Write-Host "Installing $setupFile"

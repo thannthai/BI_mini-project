@@ -7,14 +7,15 @@
 - Đủ 12 tháng khớp batch controls, ledger có nạp mới theo từng tháng. Cả hai LSET/CET ở `2014-01-01`, trạng thái SUCCEEDED.
 - Weather và flights không có nhóm khóa tự nhiên trùng. Bốn phép EXCEPT so hai chiều với snapshot Full Load đều bằng 0.
 - Lượt Incremental cuối là no-op vì đã nạp xong năm 2013; không diễn giải thành vừa chạy lại nạp mới 12 tháng.
-- Audit baseline R1–R5 chạy thật: 22 PASS, 4 WARN, 0 FAIL; ghi 5 VALIDATION event vào metadata.
+- Audit v2 đúng mã/ngưỡng R1–R5 chạy thật: 30 PASS, 5 WARN, 0 FAIL trên 35 phép kiểm tra; ghi 7 VALIDATION event (gồm P1/P2). V1 được giữ trong history và log cũ.
 - CSV gốc giữ nguyên. Script đọc package XML chỉ phục vụ audit; không sửa tay `.dtsx`.
 
 ## Cảnh báo dữ liệu đã đo
 
 | Nội dung | Số dòng | Cách bàn giao |
 |---|---:|---|
-| Gió >1000 mph | 1 | Giữ ở staging, TV2 xử lý ở lớp biến đổi |
+| Gió >200 mph theo outline | 1 | Giữ ở staging, TV2 xử lý ở lớp biến đổi |
+| Tailnum NULL | 2.512 | Giữ chuyến bay, ghi đúng nhóm R5 |
 | Flights không có weather tương ứng | 1.556 | Giữ chuyến; báo độ phủ khi phân tích |
 | tailnum có giá trị nhưng thiếu planes | 50.094 | Giữ mã gốc; TV2 dùng Unknown theo thiết kế |
 | Thiếu lookup destination | 7.602 | Giữ chuyến và mã sân bay gốc |
@@ -23,9 +24,12 @@
 
 Đã sửa mapping year_num/month_num/day_num trong Full Load, RedirectRow trong weather Incremental và disposition của Weather Error Details. Full Load đã có task Quality Audit. Lượt chạy mới nhất của cả hai package không có warning.
 
-1. Chưa kiểm thử tiêm lỗi riêng handler OnError Incremental và nhánh lỗi weather; không dùng lịch sử lỗi Commit Batch thay cho bài kiểm thử này.
-2. Outline lấy từ GitHub vừa nhận có mã R1–R5/ngưỡng R4 và thiết kế metadata khác baseline TV1 hiện tại. Xem `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md` để tích hợp; 22 PASS/4 WARN không đồng nghĩa đã hoàn tất bộ quy tắc chính thức.
-3. Cần ảnh flow đầy đủ, review TV2 và chạy từ setup trên máy thành viên trước nghiệm thu cuối.
+Audit v2 đã chuẩn hóa R1–R5, tách P1/P2. Bộ 12 kiểm tra trên DB clone đều PASS, bao gồm lỗi số được redirect, lỗi nguồn được OnError ghi một lần, LSET không tiến khi thất bại và retry CSV sạch nạp đủ 12 tháng rồi chạy lại không trùng. Dữ liệu/checkpoint DB chính và hash CSV/package không đổi trong suite. Xem `docs/KIEM_THU_LOI_VA_AUDIT_V2.md`, `evidence/latest_fault_test.json`.
+
+1. TV4 cần mapping rule_key và migration metadata mở rộng; khác biệt schema/status được ghi trong bảng đối chiếu.
+2. TV2 thực hiện dbt reject/DW, review TV1 và chạy từ setup trên máy khác.
+3. Cần bổ sung ảnh flow đầy đủ và ghép báo cáo/demo toàn hệ thống. Kiểm thử hiện tại không bao phủ mọi loại mất mạng hoặc lỗi ở mọi component.
+4. Lượt Incremental nạp thực trên clone còn warning 0x80047076 cho year_num/month_num/day_num chưa dùng; no-op không lộ warning này. Kết quả vẫn khớp snapshot; có thể dọn ba mapping qua GUI theo hướng dẫn setup, không sửa tay XML.
 
 Hai package chạy thành công với nguồn hiện tại, nhưng chưa đủ cơ sở ghi “TV1 hoàn tất 100%”. Những việc còn mở được liệt kê cụ thể để không đánh đồng thành công đường chạy dữ liệu sạch với kiểm thử đầy đủ lỗi và triển khai máy mới.
 
@@ -44,4 +48,4 @@ Hai package chạy thành công với nguồn hiện tại, nhưng chưa đủ c
 
 TV2 tiếp tục dbt/DW/tests/KPI SQL; TV3 EDA/semantic model/DAX/dashboard; TV4 schema metadata mở rộng và AI. TV1 hỗ trợ chốt hợp đồng, tổng hợp chương chung khi nhận kết quả các bạn. Chưa có bằng chứng toàn project chạy từ CSV đến dashboard/AI, chưa có review nhóm hoặc video đầu cuối. Repo nhóm đã có tại https://github.com/thannthai/BI_mini-project ; bộ bàn giao được chuẩn bị để commit/push vào repo này theo yêu cầu.
 
-Repo hiện đã chứa đủ 5 CSV; BAK/PBIX và file build/IDE gửi qua kho file nhóm nếu cần; từng thành viên setup DB của mình theo hướng dẫn. `.gitignore` đã loại dữ liệu nguồn, secrets và file build/IDE thông dụng.
+Repo hiện đã chứa đủ 5 CSV; BAK/PBIX gửi qua kho file nhóm nếu cần; file build/IDE không cần gửi. Từng thành viên setup DB theo hướng dẫn. `.gitignore` loại backup, secrets, dữ liệu thử và cache/build, không loại 5 CSV đã được theo dõi trong repo.

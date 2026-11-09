@@ -1,0 +1,206 @@
+{
+  "test_database": "NYCFlightsBI_TV1_TEST_20261109T150550Z",
+  "started_at_utc": "20261109T150550Z",
+  "tests": [
+    {
+      "name": "isolated_clone_created",
+      "result": "PASS",
+      "source": "NYCFlightsBI",
+      "target": "NYCFlightsBI_TV1_TEST_20261109T150550Z"
+    },
+    {
+      "name": "audit_baseline_contract",
+      "result": "PASS",
+      "checks": 35
+    },
+    {
+      "name": "R1_detects_null_natural_key",
+      "result": "PASS",
+      "observed": 1
+    },
+    {
+      "name": "R2_detects_duplicate_keys_all_five_tables",
+      "result": "PASS",
+      "observed_groups": {
+        "duplicate_airline_keys": 1,
+        "duplicate_airport_keys": 1,
+        "duplicate_flight_keys": 1,
+        "duplicate_plane_keys": 1,
+        "duplicate_weather_keys": 1
+      }
+    },
+    {
+      "name": "R3_detects_invalid_calendar_hhmm_humidity_direction",
+      "result": "PASS",
+      "checks": {
+        "humidity_out_of_range": 1,
+        "invalid_flight_calendar_fields": 1,
+        "invalid_hhmm": 1,
+        "invalid_weather_calendar_fields": 1,
+        "schedule_hour_minute_mismatch": 1,
+        "wind_direction_out_of_range": 1
+      }
+    },
+    {
+      "name": "R4_boundary_200_allowed_250_flagged",
+      "result": "PASS",
+      "at_200": 0,
+      "at_250": 1
+    },
+    {
+      "name": "R5_detects_added_missing_references",
+      "result": "PASS",
+      "added_per_check": 1
+    },
+    {
+      "name": "DTExec_runtime_override_validation",
+      "result": "PASS",
+      "exit_code": 0,
+      "sql_connections": [
+        "CM_NYCFlightsBI",
+        "CM_NYCFlightsBI 1"
+      ]
+    },
+    {
+      "name": "bad_numeric_redirected_commit_refused_checkpoint_unchanged",
+      "result": "PASS",
+      "exit_code": 1,
+      "before": {
+        "weather_rows": 0,
+        "flight_rows": 0,
+        "checkpoints": [
+          {
+            "flow_name": "inc_flights",
+            "lset": "2013-01-01",
+            "cet": "2013-01-01",
+            "last_status_key": 2
+          },
+          {
+            "flow_name": "inc_weather",
+            "lset": "2013-01-01",
+            "cet": "2013-01-01",
+            "last_status_key": 2
+          }
+        ],
+        "last_event": 140,
+        "row_errors": 1
+      },
+      "after": {
+        "weather_rows": 0,
+        "flight_rows": 0,
+        "checkpoints": [
+          {
+            "flow_name": "inc_flights",
+            "lset": "2013-01-01",
+            "cet": "2013-02-01",
+            "last_status_key": 3
+          },
+          {
+            "flow_name": "inc_weather",
+            "lset": "2013-01-01",
+            "cet": "2013-02-01",
+            "last_status_key": 3
+          }
+        ],
+        "last_event": 191,
+        "row_errors": 2
+      }
+    },
+    {
+      "name": "source_failure_logged_by_OnError_before_commit",
+      "result": "PASS",
+      "exit_code": 1,
+      "before": {
+        "weather_rows": 0,
+        "flight_rows": 0,
+        "checkpoints": [
+          {
+            "flow_name": "inc_flights",
+            "lset": "2013-01-01",
+            "cet": "2013-02-01",
+            "last_status_key": 3
+          },
+          {
+            "flow_name": "inc_weather",
+            "lset": "2013-01-01",
+            "cet": "2013-02-01",
+            "last_status_key": 3
+          }
+        ],
+        "last_event": 191,
+        "row_errors": 2
+      },
+      "after": {
+        "weather_rows": 0,
+        "flight_rows": 0,
+        "checkpoints": [
+          {
+            "flow_name": "inc_flights",
+            "lset": "2013-01-01",
+            "cet": "2013-02-01",
+            "last_status_key": 3
+          },
+          {
+            "flow_name": "inc_weather",
+            "lset": "2013-01-01",
+            "cet": "2013-02-01",
+            "last_status_key": 3
+          }
+        ],
+        "last_event": 193,
+        "row_errors": 2
+      },
+      "errors": [
+        {
+          "run_id": "76D85F5D-72AB-4E3A-B89F-1FB9465C8C9B",
+          "message": "Task: Load weather | Error: Data conversion failed. The data conversion for column \"temp\" returned status value 4 and status text \"Text was truncated or one or more characters had no match in the target code page.\".\r\n"
+        }
+      ]
+    },
+    {
+      "name": "retry_clean_source_loads_all_12_months",
+      "result": "PASS",
+      "exit_code": 0,
+      "after": {
+        "weather_rows": 26115,
+        "flight_rows": 336776,
+        "checkpoints": [
+          {
+            "flow_name": "inc_flights",
+            "lset": "2014-01-01",
+            "cet": "2014-01-01",
+            "last_status_key": 2
+          },
+          {
+            "flow_name": "inc_weather",
+            "lset": "2014-01-01",
+            "cet": "2014-01-01",
+            "last_status_key": 2
+          }
+        ],
+        "last_event": 241,
+        "row_errors": 2
+      },
+      "warning_codes": {
+        "0x80047076": 36
+      }
+    },
+    {
+      "name": "repeat_noop_and_exact_snapshot_no_duplicates",
+      "result": "PASS",
+      "exit_code": 0,
+      "differences": {
+        "weather_target_minus_snapshot": 0,
+        "weather_snapshot_minus_target": 0,
+        "flights_target_minus_snapshot": 0,
+        "flights_snapshot_minus_target": 0,
+        "weather_duplicate_groups": 0,
+        "flights_duplicate_groups": 0
+      }
+    }
+  ],
+  "result": "PASS",
+  "production_data_and_incremental_checkpoints_unchanged": true,
+  "source_and_package_hashes_unchanged": true,
+  "finished_at_utc": "2026-11-09T15:13:17.667890+00:00"
+}

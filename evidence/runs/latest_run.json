@@ -1,16 +1,16 @@
 [
   {
     "package": "01_FullLoad.dtsx",
-    "started_at_utc": "2026-11-09T14:25:12.0326126Z",
-    "finished_at_utc": "2026-11-09T14:25:16.8682257Z",
+    "started_at_utc": "2026-11-09T15:07:14.8180767Z",
+    "finished_at_utc": "2026-11-09T15:07:20.4488777Z",
     "exit_code": 0,
-    "log_file": "evidence/runs/20261109T142512Z-01_FullLoad.dtsx.log"
+    "log_file": "evidence/runs/20261109T150714Z-01_FullLoad.dtsx.log"
   },
   {
     "package": "02_IncrementalLoad.dtsx",
-    "started_at_utc": "2026-11-09T14:25:16.8879039Z",
-    "finished_at_utc": "2026-11-09T14:25:17.2581237Z",
+    "started_at_utc": "2026-11-09T15:07:20.4797085Z",
+    "finished_at_utc": "2026-11-09T15:07:20.9213682Z",
     "exit_code": 0,
-    "log_file": "evidence/runs/20261109T142516Z-02_IncrementalLoad.dtsx.log"
+    "log_file": "evidence/runs/20261109T150720Z-02_IncrementalLoad.dtsx.log"
   }
 ]

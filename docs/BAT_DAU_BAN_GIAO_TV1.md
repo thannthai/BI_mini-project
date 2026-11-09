@@ -12,7 +12,7 @@ Repo nhóm: https://github.com/thannthai/BI_mini-project . Code TV1 nằm ngay �
 
 ## Nếu nhận thêm ZIP bàn giao đầy đủ
 
-ZIP cục bộ được tạo bởi `scripts/package_handoff.py`, chứa bản code theo commit, năm CSV, tài liệu/bằng chứng, manifest SHA-256 và backup `handoff/NYCFlightsBI_TV1_20261109.bak`. Không có thư mục `.git`, mật khẩu, cache VS hoặc bản build.
+ZIP v2 `TV1_BAN_GIAO_AUDITV2_20261109.zip` tạo bởi `scripts/package_handoff.py`, chứa code theo commit, năm CSV, tài liệu/bằng chứng, manifest SHA-256 và backup `handoff/NYCFlightsBI_TV1_AUDITV2_20261109.bak`. Dùng bản v2 này thay ZIP ban đầu. Không có `.git`, mật khẩu, cache VS, bản build hoặc database/CSV lỗi thử.
 
 Backup là database **TV1 staging/meta và snapshot demo**, được tạo bằng COPY_ONLY + CHECKSUM và RESTORE VERIFYONLY thành công. Không coi đây là DW/dbt hoàn chỉnh. SQL Server nguồn là 2025 (17.x); máy nhận phải dùng phiên bản SQL Server hỗ trợ restore backup này. Nếu máy dùng SQL Server cũ hơn, dựng DB từ SQL/CSV và chỉnh TargetServerVersion SSIS theo môi trường thay vì restore BAK.
 
@@ -24,7 +24,7 @@ Trong SSMS trên máy nhận: Databases → Restore Database → Device → ch�
 
 | File/nhóm | Gửi bằng cách nào | Lý do |
 |---|---|---|
-| `NYCFlightsBI_TV1_20261109.bak` | Trong ZIP bàn giao cục bộ, gửi Drive/OneDrive | Database binary, có thể tái tạo từ SQL/CSV; `.bak` được git-ignore |
+| `NYCFlightsBI_TV1_AUDITV2_20261109.bak` | Trong ZIP v2 cục bộ, gửi Drive/OneDrive | Database binary có procedure v2, có thể tái tạo từ SQL/CSV; `.bak` được git-ignore |
 | ZIP bàn giao | Gửi một lần qua kho file nhóm | Tránh lưu bản sao code/data/backup trong lịch sử Git |
 | `.vs`, `bin`, `obj`, `.dtproj.user` | Không cần gửi | Cache/build/cấu hình cá nhân; VS tự tạo lại |
 | `evidence/*_raw.json`, `tmp` | Không cần gửi | Đã có JSON chuẩn hóa và kết quả kiểm chứng |
@@ -34,8 +34,10 @@ Không có `.pbix`, project dbt hay code AI trong phần TV1 để bàn giao; c�
 
 ## Điều TV2 và TV4 cần đọc trước
 
-- `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md`: khác biệt mã R1–R5, ngưỡng gió và schema/status thực tế. Baseline audit TV1 hiện chưa đồng nghĩa thực hiện đầy đủ bộ rule trong outline.
+- `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md`: audit v2 đã đúng mã/ngưỡng R1–R5; còn schema/status và rule_key cần tích hợp với TV4.
 - `evidence/sql_handoff.json`: schema contract, số dòng, checkpoint, ledger 12 tháng và đối chiếu snapshot.
-- `TOM_TAT_HIEN_TRANG.md`: phần đã kiểm chứng và việc còn mở. Vẫn cần kiểm thử lỗi có chủ đích, review và chạy trên máy khác.
+- `TOM_TAT_HIEN_TRANG.md`: phần đã kiểm chứng và việc còn mở. Suite lỗi/OnError/retry đã PASS; còn review và setup trên máy khác.
 
-Để xuất lại bằng chứng sau khi đã có snapshot demo và đủ 12 tháng, chạy `scripts/collect_evidence.ps1` với `-Server`, `-SqlcmdPath`, `-PythonPath` phù hợp. Script tạo JSON thô cục bộ, chạy audit (ghi thêm năm VALIDATION event), chuẩn hóa JSON và kiểm tra tổng/tháng/checkpoint/EXCEPT/khóa trùng/ledger. JSON thô không cần commit; JSON chuẩn hóa được commit làm bằng chứng. Trên DB mới chỉ Full Load mà chưa demo, dùng kiểm tra cơ bản và audit trong hướng dẫn; script đối chiếu demo đầy đủ có thể chưa đạt.
+Để xuất lại bằng chứng sau khi đã có snapshot demo và đủ 12 tháng, chạy `scripts/collect_evidence.ps1` với `-Server`, `-SqlcmdPath`, `-PythonPath` phù hợp. Script tạo JSON thô cục bộ, chạy audit v2 (ghi thêm 7 VALIDATION event), chuẩn hóa JSON và kiểm tra tổng/tháng/checkpoint/EXCEPT/khóa trùng/ledger. JSON thô không cần commit; JSON chuẩn hóa được commit làm bằng chứng. Trên DB mới chỉ Full Load mà chưa demo, dùng kiểm tra cơ bản và audit trong hướng dẫn; script đối chiếu demo đầy đủ có thể chưa đạt.
+
+Chạy lại suite lỗi trên clone mới bằng `python scripts/test_tv1_faults.py`; xem `docs/KIEM_THU_LOI_VA_AUDIT_V2.md` về quyền, dung lượng và giới hạn kiểm thử. Không sửa CSV gốc hay reset DB bàn giao để thực hiện bài thử.

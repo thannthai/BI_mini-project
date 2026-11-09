@@ -1,0 +1,39 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  10:06:03 PM
+Warning: 2026-11-09 22:06:04.16
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (33) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:04.16
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (36) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 22:06:04.16
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (39) on output "Data Conversion Output" (32) and component "Data Conversion" (15) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Error: 2026-11-09 22:06:05.25
+   Code: 0xC002F210
+   Source: Commit Batch Execute SQL Task
+   Description: Executing the query "EXEC meta.usp_commit_incremental ?, ?;" failed with the following error: "Batch counts differ from CSV controls; nothing was committed". Possible failure reasons: Problems with the query, "ResultSet" property not set correctly, parameters not set correctly, or connection not established correctly.
+End Error
+Warning: 2026-11-09 22:06:05.25
+   Code: 0x80019002
+   Source: Load Remaining Months
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (1) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+Warning: 2026-11-09 22:06:05.25
+   Code: 0x80019002
+   Source: 02_IncrementalLoad
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (1) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+DTExec: The package execution returned DTSER_FAILURE (1).
+Started:  10:06:03 PM
+Finished: 10:06:05 PM
+Elapsed:  1.672 seconds

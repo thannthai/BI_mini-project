@@ -1,5 +1,5 @@
 {
-  "collected_at_utc": "2026-11-09T14:30:10.5312876",
+  "collected_at_utc": "2026-11-09T15:14:17.5623129",
   "server_name": "yuno\\BI_LAB",
   "database_name": "NYCFlightsBI",
   "sql_server_version": "17.0.1000.7",
@@ -259,6 +259,10 @@
       "observed": 2729
     },
     {
+      "metric": "wind_speed_above_200_retained",
+      "observed": 1
+    },
+    {
       "metric": "wind_speed_above_1000_retained",
       "observed": 1
     },
@@ -282,9 +286,9 @@
   "latest_logged_runs": [
     {
       "package_name": "01_FullLoad.dtsx",
-      "run_id": "6A36F79A-A24A-4C39-8A89-0BC1D47321C2",
-      "started_at_utc": "2026-11-09T14:25:12",
-      "finished_at_utc": "2026-11-09T14:25:17",
+      "run_id": "F7C88429-A8B8-47F9-BFBE-CC3B868FB260",
+      "started_at_utc": "2026-11-09T15:07:15",
+      "finished_at_utc": "2026-11-09T15:07:20",
       "end_status_key": 2,
       "conversion_error_rows": 0
     },

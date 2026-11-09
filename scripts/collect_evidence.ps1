@@ -16,7 +16,7 @@ foreach ($entry in @(
         -o (Join-Path $evidenceRoot $entry[1])
     if ($LASTEXITCODE -ne 0) { throw "Export failed: $($entry[0])" }
 }
-# Audit chạy thật và ghi thêm 5 VALIDATION event; không sửa dữ liệu staging.
+# Audit v2 ghi 7 VALIDATION event (R1-R5, P1-P2); không sửa staging.
 & $SqlcmdPath -S $Server -E -C -b -f 65001 -y 0 -w 65535 `
     -Q "USE NYCFlightsBI; EXEC meta.usp_quality_audit @PackageName='01_FullLoad.dtsx', @EmitJson=1;" `
     -o (Join-Path $evidenceRoot 'quality_audit_raw.json')

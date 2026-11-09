@@ -1,4 +1,6 @@
-/* TV1 legacy implementation baseline, retained to preserve existing audit meaning.
+/* LEGACY: chỉ dùng để đọc/đối chiếu lịch sử, không cài lại sau audit v2.
+   Setup mới dùng sql/12_quality_audit_v2.sql.
+   TV1 legacy implementation baseline, retained to preserve existing audit meaning.
    R1-R5 below differ from the official codes/threshold in the GitHub outline.
    See docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md before integrating rule_key or changing codes.
    Business anomalies are logged and retained at staging, not rejected.
