@@ -1,0 +1,215 @@
+{
+  "audit_run_id": "0FAF312E-A739-4386-97E6-D5DB5A0988C8",
+  "package_name": "01_FullLoad.dtsx",
+  "checked_at_utc": "2026-11-09T14:30:15.0670328",
+  "checks": [
+    {
+      "rule_code": "R1",
+      "check_name": "duplicate_flight_keys",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Khoa tu nhien 7 cot"
+    },
+    {
+      "rule_code": "R1",
+      "check_name": "duplicate_weather_keys",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Khoa origin + time_hour UTC"
+    },
+    {
+      "rule_code": "R1",
+      "check_name": "rowcount_airlines",
+      "observed": 16,
+      "expected": 16,
+      "result": "PASS",
+      "detail": "Doi chieu so dong voi snapshot CSV 2013"
+    },
+    {
+      "rule_code": "R1",
+      "check_name": "rowcount_airports",
+      "observed": 1458,
+      "expected": 1458,
+      "result": "PASS",
+      "detail": "Doi chieu so dong voi snapshot CSV 2013"
+    },
+    {
+      "rule_code": "R1",
+      "check_name": "rowcount_flights",
+      "observed": 336776,
+      "expected": 336776,
+      "result": "PASS",
+      "detail": "Doi chieu so dong voi snapshot CSV 2013"
+    },
+    {
+      "rule_code": "R1",
+      "check_name": "rowcount_planes",
+      "observed": 3322,
+      "expected": 3322,
+      "result": "PASS",
+      "detail": "Doi chieu so dong voi snapshot CSV 2013"
+    },
+    {
+      "rule_code": "R1",
+      "check_name": "rowcount_weather",
+      "observed": 26115,
+      "expected": 26115,
+      "result": "PASS",
+      "detail": "Doi chieu so dong voi snapshot CSV 2013"
+    },
+    {
+      "rule_code": "R2",
+      "check_name": "invalid_flight_calendar_fields",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Nam, thang, ngay, gio, phut"
+    },
+    {
+      "rule_code": "R2",
+      "check_name": "invalid_hhmm",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "2400 la gia tri hop le duoc giu nguyen"
+    },
+    {
+      "rule_code": "R2",
+      "check_name": "schedule_hour_minute_mismatch",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Gio/phut phai khop sched_dep_time"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "literal_NA_tailnum",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "missing_arr_delay",
+      "observed": 9430,
+      "expected": 9430,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "missing_dep_delay",
+      "observed": 8255,
+      "expected": 8255,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "missing_manufacture_year",
+      "observed": 70,
+      "expected": 70,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "missing_plane_speed",
+      "observed": 3299,
+      "expected": 3299,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "missing_pressure",
+      "observed": 2729,
+      "expected": 2729,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "missing_tailnum",
+      "observed": 2512,
+      "expected": 2512,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R3",
+      "check_name": "missing_wind_gust",
+      "observed": 20778,
+      "expected": 20778,
+      "result": "PASS",
+      "detail": "NA doi thanh NULL; khong dien 0; doi chieu voi nguon co dinh"
+    },
+    {
+      "rule_code": "R4",
+      "check_name": "humidity_out_of_range",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Do am trong khoang 0..100"
+    },
+    {
+      "rule_code": "R4",
+      "check_name": "known_extreme_wind_speed",
+      "observed": 1,
+      "expected": 0,
+      "result": "WARN",
+      "detail": "Chan doan gia tri >1000 mph da biet; giu tai staging, TV2 xu ly o dbt; khong phai nguong khi tuong tong quat"
+    },
+    {
+      "rule_code": "R4",
+      "check_name": "wind_direction_out_of_range",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Huong gio trong khoang 0..360"
+    },
+    {
+      "rule_code": "R5",
+      "check_name": "missing_weather_reference",
+      "observed": 1556,
+      "expected": 0,
+      "result": "WARN",
+      "detail": "Ghi nhan; khong xoa chuyen bay"
+    },
+    {
+      "rule_code": "R5",
+      "check_name": "unmatched_carrier",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Tra cuu hang bay"
+    },
+    {
+      "rule_code": "R5",
+      "check_name": "unmatched_destination",
+      "observed": 7602,
+      "expected": 0,
+      "result": "WARN",
+      "detail": "4 ma diem den thieu; TV2 dung Unknown va giu ma goc"
+    },
+    {
+      "rule_code": "R5",
+      "check_name": "unmatched_nonnull_tailnum",
+      "observed": 50094,
+      "expected": 0,
+      "result": "WARN",
+      "detail": "Ma may bay co gia tri nhung khong tra duoc"
+    },
+    {
+      "rule_code": "R5",
+      "check_name": "unmatched_origin",
+      "observed": 0,
+      "expected": 0,
+      "result": "PASS",
+      "detail": "Tra cuu san bay di"
+    }
+  ]
+}

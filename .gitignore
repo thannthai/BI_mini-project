@@ -3,3 +3,19 @@
 profiling_output.md
 .DS_Store
 __pycache__/
+
+# TV1 local IDE, builds and temporary evidence
+**/.vs/
+**/bin/
+**/obj/
+*.dtproj.user
+*.suo
+*.user
+*.pyc
+.env.*
+!.env.example
+tmp/
+handoff/
+evidence/*_raw.json
+*.mdf
+*.ldf

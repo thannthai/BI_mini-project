@@ -1,0 +1,14 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  9:04:49 PM
+Warning: 2026-11-09 21:04:49.43
+   Code: 0x80208385
+   Source: Load weather Data Conversion [15]
+   Description: No rows will be sent to error output(s). Configure error or truncation dispositions to redirect rows to the error output(s), or delete data flow transformations or destinations that are attached to the error output(s).
+End Warning
+DTExec: The package execution returned DTSER_SUCCESS (0).
+Started:  9:04:49 PM
+Finished: 9:04:49 PM
+Elapsed:  0.313 seconds

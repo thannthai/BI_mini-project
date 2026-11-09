@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-This is a university Business Intelligence mini project (team of 4, Windows machines). The repo holds the assignment brief (`2627.Yêu cầu.pdf`, in Vietnamese), the raw dataset in `data/`, planning documents in `docs/`, and one profiling script in `scripts/`. No pipeline code, dbt project, or build tooling exists yet, so there are no build, lint, or test commands beyond the profiling script. Update this file once the SSIS / dbt projects are scaffolded.
+This is a university Business Intelligence mini project (team of 4, Windows machines). TV1 SSIS/staging delivery is now in `ssis/`, `sql/`, `scripts/`, and `evidence/`. Read `docs/BAT_DAU_BAN_GIAO_TV1.md` and `HUONG_DAN_SETUP_VA_CHAY.md` for setup/run instructions. Two packages were verified with exit code 0 and no warnings. The repo still has no dbt project, Power BI model, or AI implementation. Read `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md` before integrating: the current TV1 audit baseline and metadata differ from parts of the proposed outline; do not treat the implementation as full compliance with the outline.
 
 Command available today (needs Python with pandas; prints Markdown to stdout, never writes to `data/`):
 

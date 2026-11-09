@@ -1,0 +1,149 @@
+# Hướng dẫn setup database và chạy phần TV1
+
+Phạm vi: dựng database `NYCFlightsBI`, staging, metadata và chạy hai package SSIS. Đây là toàn bộ phần nền tảng TV1; chưa bao gồm model dbt/DW, Power BI và AI của TV2–TV4. Schema `dw` được chuẩn bị nhưng chưa có nghĩa là kho dữ liệu đã hoàn thành.
+
+## 1. Chuẩn bị trên máy thành viên
+
+- SQL Server Database Engine và Integration Services runtime tương thích với TargetServerVersion của project. Máy phát triển hiện dùng SQL Server 2025, phiên bản `17.0.1000.7`, 64 bit.
+- Visual Studio có extension SQL Server Integration Services Projects. Máy hiện tại dùng Visual Studio Community 18. Nếu máy bạn dùng bản khác, kiểm tra khả năng mở project và TargetServerVersion trước khi chạy.
+- Microsoft OLE DB Driver for SQL Server; provider trong package hiện là `MSOLEDBSQL.1`.
+- SSMS hoặc SQLCMD để chạy SQL; Windows Authentication có quyền tạo database khi setup và quyền đọc/ghi database khi nạp.
+- Giải nén/clone nguyên thư mục MiniProject. Mở solution `ssis/NYCFlights_ETL/NYCFlights_ETL.slnx`; nếu VS không nhận `.slnx`, mở trực tiếp `.dtproj` trong thư mục con `NYCFlights_ETL`.
+- Đặt đúng 5 file trong `data`: `nyc_airlines.csv`, `nyc_airports.csv`, `nyc_planes.csv`, `nyc_weather.csv`, `nyc_flights.csv`. Không sửa dữ liệu gốc.
+
+Không cần kết nối đến máy TV1 khi mỗi người dựng một database cục bộ. Server mẫu `.\BI_LAB` phải thay bằng instance có thật trên máy bạn.
+
+## 2. Tạo database
+
+Mở PowerShell tại thư mục MiniProject, chạy:
+
+```powershell
+.\scripts\setup_db.ps1 -Server '.\BI_LAB' -SqlcmdPath 'C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\SQLCMD.EXE'
+```
+
+Nếu SQLCMD đã có trong PATH, bỏ `-SqlcmdPath`. Script chạy lần lượt:
+
+| Thứ tự | File SQL | Chức năng |
+|---|---|---|
+| 1 | `sql/01_create_staging_meta.sql` | Database, schema, 5 bảng staging và metadata nền |
+| 2 | `sql/03_create_incremental_buffers.sql` | Hai bảng đệm batch |
+| 3 | `sql/04_incremental_procedures.sql` | Control counts theo tháng, Begin/Commit Incremental |
+| 4 | `sql/09_incremental_error_handler.sql` | Procedure ghi lỗi Incremental |
+| 5 | `sql/11_quality_audit.sql` | Procedure audit R1–R5 theo baseline hiện tại |
+
+Cũng có thể mở từng file trong SSMS và Execute theo thứ tự này. Setup chỉ tạo cấu trúc/procedure, chưa nạp CSV. Không chạy tất cả file SQL theo số thứ tự: file 05–06 phục vụ demo có reset dữ liệu, không thuộc setup thường ngày.
+
+## 3. Cấu hình SSIS trên máy mới
+
+Trong từng package `01_FullLoad.dtsx` và `02_IncrementalLoad.dtsx`:
+
+1. Mở Connection Managers phía dưới. Đổi `CM_NYCFlightsBI` về SQL instance máy bạn và database `NYCFlightsBI`, chọn Windows Authentication, Test Connection.
+2. Nếu có `CM_NYCFlightsBI1`, đổi cả connection này về cùng server/database. Không chỉ đổi một connection rồi bỏ sót connection còn lại.
+3. Mở từng Flat File Connection Manager, Browse đến file CSV tương ứng trong `data` trên máy bạn. Package đang lưu đường dẫn tuyệt đối của máy TV1, chưa có project parameters để tự đổi đường dẫn.
+4. Kiểm tra header, dấu phân cách, text qualifier và các cột đã cấu hình; tránh tự tạo lại metadata nguồn vì có thể làm mất lineage/mappings.
+5. Save All. Không sửa tay XML `.dtsx`. Khi copy sang tài khoản Windows khác, mở và lưu lại bằng VS nếu gặp cảnh báo protection/user key; project không cần lưu mật khẩu SQL.
+
+Cấu hình đã sửa và chạy kiểm chứng không còn warning ngày 09/11/2026 (giữ các mục dưới làm hướng dẫn đối chiếu):
+
+- Full Load → Load flights → OLE DB Destination → Mappings: đổi input `year`, `month`, `day` thành `year_num`, `month_num`, `day_num` cho ba cột đích tương ứng. Bản bàn giao đã map ba cột chuyển kiểu, không còn cảnh báo unused.
+- Incremental → Load weather → Data Conversion → Configure Error Output: đặt Error và Truncation của toàn bộ 14 cột output thành **Redirect row**. Bản bàn giao đã dùng Redirect row; Weather Error Details dùng Fail component cho lỗi nội bộ của chính component đó, output bình thường nối đến Save weather errors. Nhánh lỗi vẫn cần bài kiểm thử dữ liệu sai riêng.
+
+## 4. Chạy bình thường
+
+### Nạp đầy đủ 5 bảng
+
+Trong VS, chọn `01_FullLoad.dtsx` → Execute Package. Hoặc tại MiniProject:
+
+```powershell
+.\scripts\run_tv1.ps1 -Mode Full
+```
+
+Full Load thay thế dữ liệu cả 5 bảng staging; không reset watermark Incremental. Chỉ chạy khi có thể thay thế dữ liệu staging của nhóm. Không chạy đồng thời với dbt đang đọc/nạp hoặc một package khác.
+
+### Tiếp tục Incremental
+
+```powershell
+.\scripts\run_tv1.ps1 -Mode Incremental
+```
+
+Package đọc LSET để xác định tháng tiếp theo, nạp weather trước flights, đối chiếu batch rồi commit cả hai và watermark trong transaction. Sau tháng 12, LSET/CET là `2014-01-01`, Read Next Month trả 13 và vòng lặp không nạp thêm. Đây là chạy thành công không có việc mới, không phải lỗi.
+
+```powershell
+.\scripts\run_tv1.ps1 -Mode All
+```
+
+`All` chạy Full rồi Incremental. Khi watermark đã hoàn tất năm 2013, phần Incremental là no-op. Nếu chạy Full trước trên DB mới rồi Incremental, các bản ghi đã có nên `rows_inserted` có thể bằng 0; muốn chứng minh 12 tháng nạp mới phải dùng quy trình demo ở mục 6.
+
+Nếu DTExec không ở đường dẫn mặc định, truyền `-DtexecPath` trỏ đến runtime cùng phiên bản phù hợp. Log từng lần chạy nằm trong `evidence/runs`; `latest_run.json` ghi exit code. Mã 0 là package thành công, không đồng nghĩa không còn warning.
+
+## 5. Kiểm tra và audit sau nạp
+
+Chạy `sql/02_check_staging.sql`. Số dòng kỳ vọng:
+
+| Bảng | Số dòng |
+|---|---:|
+| staging.airlines | 16 |
+| staging.airports | 1.458 |
+| staging.planes | 3.322 |
+| staging.weather | 26.115 |
+| staging.flights | 336.776 |
+
+Sau mỗi lần nạp, chạy trong SSMS:
+
+```sql
+USE NYCFlightsBI;
+EXEC meta.usp_quality_audit
+    @PackageName = '01_FullLoad.dtsx',
+    @EmitJson = 1;
+```
+
+Procedure ghi 5 event VALIDATION vào `meta.event_log`. Nếu cần liên kết với một lượt nạp cụ thể, truyền thêm `@RunIdText` là run_id thật của lượt đó; để trống sẽ tạo run_id audit riêng. Full Load đã có task Quality Audit tự gọi procedure trước Log Success; lệnh SQL trên dùng khi muốn audit lại thủ công.
+
+R1–R5 dưới đây là baseline TV1 cũ, khác mã chính thức trong outline GitHub vừa nhận; xem `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md` trước khi tích hợp: R1 số dòng/khóa trùng; R2 lịch và HHMM; R3 NULL/NA; R4 miền giá trị và gió cực đoan; R5 độ phủ liên kết. R4/R5 có WARN là phản ánh nguồn, không được tự xóa chuyến bay để làm bảng kiểm tra xanh. Status SUCCEEDED của event audit có nghĩa phép kiểm tra đã chạy, phải đọc kết quả PASS/WARN/FAIL trong message.
+
+## 6. Demo Incremental đủ 12 tháng — chỉ trên DB demo riêng
+
+1. Full Load thành công, kiểm tra số dòng.
+2. Chạy `sql/05_snapshot_before_incremental_demo.sql` để lưu snapshot đủ dữ liệu.
+3. Đọc và chạy `sql/06_reset_incremental_demo_once.sql` đúng một lần. Script có guard, xóa weather/flights đích và buffer để demo nạp lại; giữ 3 bảng tra cứu và log.
+4. Chạy package Incremental từ tháng 1 đến 12.
+5. Chạy `sql/07_validate_incremental_demo.sql`: 12 tháng khớp, bốn phép so sánh EXCEPT bằng 0, không trùng khóa, checkpoint kết thúc `2014-01-01`.
+6. Chạy Incremental lần nữa phải thành công và không nạp thêm. Kiểm thử replay một tháng là bài kiểm thử riêng; không giữ SQL ép tháng trong Read Next Month khi bàn giao.
+
+**DB hiện tại đã hoàn tất demo này. Không chạy lại file 06 trên DB hiện tại.** Để dựng lại từ đầu, dùng một instance/database demo tách biệt và cấu hình lại các tên database cố định trong script qua bản sao được nhóm quản lý.
+
+## 7. Quy ước dữ liệu cho TV2–TV4
+
+- `NA` chuyển thành SQL NULL. Không điền 0 vào độ trễ thiếu; không suy luận hủy chuyến chỉ từ một cột NULL.
+- `planes.year` thành `staging.planes.manufacture_year` để tránh nhầm năm bay.
+- `time_hour` là thời điểm UTC lưu bằng DATETIME2 không kèm timezone; `year/month/day/hour` của nguồn là lịch địa phương New York. Nối flights–weather theo `origin,time_hour`; không tự cộng/trừ cố định vài giờ vì có DST.
+- HHMM 2400 được giữ nguyên. Staging giữ outlier gió; TV2 xử lý theo quy tắc đã chốt ở lớp biến đổi, giữ khả năng truy vết.
+- Khi thiếu weather/plane/airport lookup: giữ chuyến bay, dùng Unknown/cờ độ phủ ở DW; không inner join làm mất chuyến. Công bố mẫu phân tích đủ dữ liệu.
+- Incremental hiện là insert-if-missing cho snapshot 2013 cố định; không xử lý update/delete như CDC. Nguồn thay đổi phải khảo sát lại, cập nhật batch controls và quyết định chiến lược reload/upsert.
+- Buffer dùng chung, chỉ chạy một pipeline tại một thời điểm.
+
+## 8. Chia sẻ với nhóm
+
+Ưu tiên một Git repo chứa `sql/`, `scripts/`, `ssis/`, `docs/`, các hướng dẫn và file phân công; mỗi người làm một branch, review trước khi merge. Repo nhóm: https://github.com/thannthai/BI_mini-project . Bộ bàn giao được bổ sung vào repo này, giữ lịch sử tài liệu và dữ liệu có sẵn.
+
+Repo nhóm hiện đã theo dõi đủ 5 CSV gốc (file flights khoảng 31 MB), nên clone hoặc tải ZIP GitHub sẽ có dữ liệu; giữ nguyên tên và so SHA-256 trong `evidence/config_audit.json`. Không đưa mật khẩu, `.env`, `.vs`, `bin`, `obj`, `.dtproj.user` vào Git. File PBIX/BAK lớn nên lưu ở kho chia sẻ với phiên bản và ngày tạo rõ ràng.
+
+Mỗi thành viên clone code (đã gồm CSV) + setup DB + đổi Connection Managers + Full Load; audit tự chạy trong Full Load. Không thể dùng file `.dtsx` thay cho database; không thể chỉ gửi screenshot để người khác có dữ liệu. Nếu gửi `.bak`, hướng dẫn restore và đổi server trên máy nhận, đồng thời kiểm tra khả năng tương thích phiên bản SQL Server. Bản backup TV1 chỉ chứa staging/meta và snapshot demo, không được gọi là DW hoàn chỉnh của TV2.
+
+TV2 nhận schema contract trong `evidence/sql_handoff.json` và staging. TV4 mở rộng metadata dựa trên các bảng tối thiểu hiện có; thiết kế mở rộng có trong outline GitHub nhưng chưa được triển khai/tích hợp với metadata TV1; xem bảng đối chiếu. TV2 là người review phần TV1; cần chạy lại trên máy khác trước khi nghiệm thu cuối.
+
+## 9. Sự cố thường gặp
+
+| Hiện tượng | Kiểm tra/xử lý |
+|---|---|
+| SUM trả NULL, COUNT bằng 0 | Bảng đang rỗng; xem execution log và database của Destination trước |
+| OLE DB Destination đỏ | Xem Error List/Execution Results và Mappings; không map `_clean` dạng chuỗi vào sai cột số |
+| Row Count variable invalid | Chọn biến Int32 có đúng scope của Data Flow, không gõ tên biến chưa tạo |
+| Conditional operator DT_STR | Hai nhánh biểu thức phải có kiểu tương thích; dùng cast tường minh như package hiện tại |
+| Commit Batch failed | So actual buffer/expected controls, kiểm tra lọc SelectedMonth và nối đúng output của Conditional Split; không bỏ kiểm tra count |
+| flights_batch có 336.776 thay vì tháng 1 | Toàn bộ năm đang đi vào output tháng; kiểm tra điều kiện và output mặc định |
+| Incremental chạy xanh nhưng không thêm | Kiểm tra LSET; `2014-01-01` nghĩa đã xong. Dữ liệu đã tồn tại thì insert-if-missing bằng 0 |
+| Chỉ Error List báo object invalid | Chạy truy vấn thực trên đúng database để phân biệt cache IntelliSense với lỗi Execute |
+| Missing driver/runtime | Cài driver và SSIS runtime phù hợp; kiểm tra đường dẫn DTExec và TargetServerVersion |
+
+Không sửa dữ liệu để che lỗi. Với batch thất bại, giữ log, sửa cấu hình/nguồn lỗi rồi retry; chỉ commit thành công mới được tiến watermark.

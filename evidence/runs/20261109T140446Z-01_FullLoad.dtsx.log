@@ -1,0 +1,24 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  9:04:46 PM
+Warning: 2026-11-09 21:04:46.80
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "year_num" (20) on output "Data Conversion Output" (19) and component "Data Conversion" (2) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 21:04:46.80
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "month_num" (23) on output "Data Conversion Output" (19) and component "Data Conversion" (2) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+Warning: 2026-11-09 21:04:46.80
+   Code: 0x80047076
+   Source: Load flights SSIS.Pipeline
+   Description: The output column "day_num" (26) on output "Data Conversion Output" (19) and component "Data Conversion" (2) is not subsequently used in the Data Flow task. Removing this unused output column can increase Data Flow task performance.
+End Warning
+DTExec: The package execution returned DTSER_SUCCESS (0).
+Started:  9:04:46 PM
+Finished: 9:04:49 PM
+Elapsed:  2.984 seconds

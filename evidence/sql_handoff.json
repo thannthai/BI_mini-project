@@ -1,0 +1,1357 @@
+{
+  "collected_at_utc": "2026-11-09T14:30:10.5312876",
+  "server_name": "yuno\\BI_LAB",
+  "database_name": "NYCFlightsBI",
+  "sql_server_version": "17.0.1000.7",
+  "sql_server_edition": "Enterprise Developer Edition (64-bit)",
+  "row_counts": [
+    {
+      "table_name": "airlines",
+      "actual_rows": 16,
+      "expected_rows": 16
+    },
+    {
+      "table_name": "airports",
+      "actual_rows": 1458,
+      "expected_rows": 1458
+    },
+    {
+      "table_name": "planes",
+      "actual_rows": 3322,
+      "expected_rows": 3322
+    },
+    {
+      "table_name": "weather",
+      "actual_rows": 26115,
+      "expected_rows": 26115
+    },
+    {
+      "table_name": "flights",
+      "actual_rows": 336776,
+      "expected_rows": 336776
+    }
+  ],
+  "checkpoints": [
+    {
+      "flow_name": "inc_flights",
+      "lset": "2014-01-01",
+      "cet": "2014-01-01",
+      "last_status_key": 2,
+      "last_rows_inserted": 0,
+      "last_started_at_utc": "2026-11-09T12:57:58",
+      "last_finished_at_utc": "2026-11-09T12:58:07"
+    },
+    {
+      "flow_name": "inc_weather",
+      "lset": "2014-01-01",
+      "cet": "2014-01-01",
+      "last_status_key": 2,
+      "last_rows_inserted": 0,
+      "last_started_at_utc": "2026-11-09T12:57:58",
+      "last_finished_at_utc": "2026-11-09T12:58:07"
+    }
+  ],
+  "monthly_counts": [
+    {
+      "batch_month": 1,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "actual_weather": 2226,
+      "expected_weather": 2226,
+      "actual_flights": 27004,
+      "expected_flights": 27004
+    },
+    {
+      "batch_month": 2,
+      "batch_start": "2013-02-01",
+      "batch_end_exclusive": "2013-03-01",
+      "actual_weather": 2010,
+      "expected_weather": 2010,
+      "actual_flights": 24951,
+      "expected_flights": 24951
+    },
+    {
+      "batch_month": 3,
+      "batch_start": "2013-03-01",
+      "batch_end_exclusive": "2013-04-01",
+      "actual_weather": 2227,
+      "expected_weather": 2227,
+      "actual_flights": 28834,
+      "expected_flights": 28834
+    },
+    {
+      "batch_month": 4,
+      "batch_start": "2013-04-01",
+      "batch_end_exclusive": "2013-05-01",
+      "actual_weather": 2159,
+      "expected_weather": 2159,
+      "actual_flights": 28330,
+      "expected_flights": 28330
+    },
+    {
+      "batch_month": 5,
+      "batch_start": "2013-05-01",
+      "batch_end_exclusive": "2013-06-01",
+      "actual_weather": 2232,
+      "expected_weather": 2232,
+      "actual_flights": 28796,
+      "expected_flights": 28796
+    },
+    {
+      "batch_month": 6,
+      "batch_start": "2013-06-01",
+      "batch_end_exclusive": "2013-07-01",
+      "actual_weather": 2160,
+      "expected_weather": 2160,
+      "actual_flights": 28243,
+      "expected_flights": 28243
+    },
+    {
+      "batch_month": 7,
+      "batch_start": "2013-07-01",
+      "batch_end_exclusive": "2013-08-01",
+      "actual_weather": 2228,
+      "expected_weather": 2228,
+      "actual_flights": 29425,
+      "expected_flights": 29425
+    },
+    {
+      "batch_month": 8,
+      "batch_start": "2013-08-01",
+      "batch_end_exclusive": "2013-09-01",
+      "actual_weather": 2217,
+      "expected_weather": 2217,
+      "actual_flights": 29327,
+      "expected_flights": 29327
+    },
+    {
+      "batch_month": 9,
+      "batch_start": "2013-09-01",
+      "batch_end_exclusive": "2013-10-01",
+      "actual_weather": 2159,
+      "expected_weather": 2159,
+      "actual_flights": 27574,
+      "expected_flights": 27574
+    },
+    {
+      "batch_month": 10,
+      "batch_start": "2013-10-01",
+      "batch_end_exclusive": "2013-11-01",
+      "actual_weather": 2212,
+      "expected_weather": 2212,
+      "actual_flights": 28889,
+      "expected_flights": 28889
+    },
+    {
+      "batch_month": 11,
+      "batch_start": "2013-11-01",
+      "batch_end_exclusive": "2013-12-01",
+      "actual_weather": 2141,
+      "expected_weather": 2141,
+      "actual_flights": 27268,
+      "expected_flights": 27268
+    },
+    {
+      "batch_month": 12,
+      "batch_start": "2013-12-01",
+      "batch_end_exclusive": "2014-01-01",
+      "actual_weather": 2144,
+      "expected_weather": 2144,
+      "actual_flights": 28135,
+      "expected_flights": 28135
+    }
+  ],
+  "set_differences": [
+    {
+      "check_name": "weather_target_minus_snapshot",
+      "different_rows": 0
+    },
+    {
+      "check_name": "weather_snapshot_minus_target",
+      "different_rows": 0
+    },
+    {
+      "check_name": "flights_target_minus_snapshot",
+      "different_rows": 0
+    },
+    {
+      "check_name": "flights_snapshot_minus_target",
+      "different_rows": 0
+    }
+  ],
+  "duplicate_keys": [
+    {
+      "table_name": "weather",
+      "duplicate_groups": 0
+    },
+    {
+      "table_name": "flights",
+      "duplicate_groups": 0
+    }
+  ],
+  "quality_observations": [
+    {
+      "metric": "missing_dep_delay",
+      "observed": 8255
+    },
+    {
+      "metric": "missing_arr_delay",
+      "observed": 9430
+    },
+    {
+      "metric": "missing_tailnum",
+      "observed": 2512
+    },
+    {
+      "metric": "dep_time_2400",
+      "observed": 29
+    },
+    {
+      "metric": "arr_time_2400",
+      "observed": 150
+    },
+    {
+      "metric": "negative_dep_delay",
+      "observed": 183575
+    },
+    {
+      "metric": "negative_arr_delay",
+      "observed": 188933
+    },
+    {
+      "metric": "literal_NA_tailnum",
+      "observed": 0
+    },
+    {
+      "metric": "missing_manufacture_year",
+      "observed": 70
+    },
+    {
+      "metric": "missing_plane_speed",
+      "observed": 3299
+    },
+    {
+      "metric": "missing_temp",
+      "observed": 1
+    },
+    {
+      "metric": "missing_dewp",
+      "observed": 1
+    },
+    {
+      "metric": "missing_humid",
+      "observed": 1
+    },
+    {
+      "metric": "missing_wind_dir",
+      "observed": 460
+    },
+    {
+      "metric": "missing_wind_speed",
+      "observed": 4
+    },
+    {
+      "metric": "missing_wind_gust",
+      "observed": 20778
+    },
+    {
+      "metric": "missing_pressure",
+      "observed": 2729
+    },
+    {
+      "metric": "wind_speed_above_1000_retained",
+      "observed": 1
+    },
+    {
+      "metric": "invalid_hhmm",
+      "observed": 0
+    },
+    {
+      "metric": "flights_without_weather",
+      "observed": 1556
+    },
+    {
+      "metric": "flights_with_unmatched_nonnull_tailnum",
+      "observed": 50094
+    },
+    {
+      "metric": "flights_with_unmatched_destination",
+      "observed": 7602
+    }
+  ],
+  "latest_logged_runs": [
+    {
+      "package_name": "01_FullLoad.dtsx",
+      "run_id": "6A36F79A-A24A-4C39-8A89-0BC1D47321C2",
+      "started_at_utc": "2026-11-09T14:25:12",
+      "finished_at_utc": "2026-11-09T14:25:17",
+      "end_status_key": 2,
+      "conversion_error_rows": 0
+    },
+    {
+      "package_name": "02_IncrementalLoad.dtsx",
+      "run_id": "000800B2-6D95-4887-B4C5-1993668863E0",
+      "started_at_utc": "2026-11-09T12:57:58",
+      "finished_at_utc": "2026-11-09T12:58:07",
+      "end_status_key": 2,
+      "conversion_error_rows": 0
+    }
+  ],
+  "demo_new_inserts": [
+    {
+      "batch_month": 1,
+      "new_weather": 2226,
+      "new_flights": 27004,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 2,
+      "new_weather": 2010,
+      "new_flights": 24951,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 3,
+      "new_weather": 2227,
+      "new_flights": 28834,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 4,
+      "new_weather": 2159,
+      "new_flights": 28330,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 5,
+      "new_weather": 2232,
+      "new_flights": 28796,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 6,
+      "new_weather": 2160,
+      "new_flights": 28243,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 7,
+      "new_weather": 2228,
+      "new_flights": 29425,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 8,
+      "new_weather": 2217,
+      "new_flights": 29327,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 9,
+      "new_weather": 2159,
+      "new_flights": 27574,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 10,
+      "new_weather": 2212,
+      "new_flights": 28889,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 11,
+      "new_weather": 2141,
+      "new_flights": 27268,
+      "successful_flows": 2
+    },
+    {
+      "batch_month": 12,
+      "new_weather": 2144,
+      "new_flights": 28135,
+      "successful_flows": 2
+    }
+  ],
+  "row_error_examples": [
+    {
+      "run_id": "C5C3F1F5-22DF-4DDE-B73E-120E62F03421",
+      "source_file": "nyc_planes.csv",
+      "error_code": -1071607681,
+      "error_column": 9,
+      "raw_payload": "tailnum=N10156|year=2004|type=Fixed wing multi engine|manufacturer=EMBRAER|model=EMB-145XR|engines=2|seats=55|speed=NA|engine=Turbo-fan|year_clean=TEST_BAD_YEAR",
+      "error_at_utc": "2026-11-09T12:29:42"
+    }
+  ],
+  "failure_examples": [
+    {
+      "package_name": "01_FullLoad.dtsx",
+      "run_id": "C5C3F1F5-22DF-4DDE-B73E-120E62F03421",
+      "event_at_utc": "2026-11-09T12:29:45",
+      "message": "Task: Log Success | Error: Executing the query \"SET NOCOUNT ON;\nSET XACT_ABORT ON;\n\nDECLARE @RunId...\" failed with the following error: \"Staging row counts do not match source\". Possible failure reasons: Problems with the query, \"ResultSet\" property not set correctly, parameters not set correctly, or connection not established correctly.\r\n"
+    },
+    {
+      "package_name": "02_IncrementalLoad.dtsx",
+      "run_id": "F15B49C8-016C-428C-9D2D-E70885AE7D1B",
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "event_at_utc": "2026-11-09T11:12:14",
+      "message": "Batch counts differ from CSV controls; nothing was committed"
+    },
+    {
+      "package_name": "01_FullLoad.dtsx",
+      "run_id": "600CB8B7-7322-499D-9BC6-B4FD826E1793",
+      "event_at_utc": "2026-11-09T10:54:41",
+      "message": "Task: Prepare airlines | Error: Executing the query \"THROW 50010, 'TEST_LOG_ERROR', 1;\" failed with the following error: \"TEST_LOG_ERROR\". Possible failure reasons: Problems with the query, \"ResultSet\" property not set correctly, parameters not set correctly, or connection not established correctly.\r\n"
+    }
+  ],
+  "schema_contract": [
+    {
+      "schema_name": "meta",
+      "table_name": "batch_control",
+      "column_name": "batch_month",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "batch_control",
+      "column_name": "batch_start",
+      "data_type": "date",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "batch_control",
+      "column_name": "batch_end_exclusive",
+      "data_type": "date",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "batch_control",
+      "column_name": "expected_weather",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "batch_control",
+      "column_name": "expected_flights",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "data_flow_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "package_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "flow_name",
+      "data_type": "varchar",
+      "max_length": 150,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "source_name",
+      "data_type": "varchar",
+      "max_length": 260,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "target_table",
+      "data_type": "varchar",
+      "max_length": 150,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "load_mode",
+      "data_type": "varchar",
+      "max_length": 20,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "lset",
+      "data_type": "date",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "cet",
+      "data_type": "date",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "last_status_key",
+      "data_type": "int",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "last_started_at_utc",
+      "data_type": "datetime2",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "last_finished_at_utc",
+      "data_type": "datetime2",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "data_flow",
+      "column_name": "last_rows_inserted",
+      "data_type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "event_log_key",
+      "data_type": "bigint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "run_id",
+      "data_type": "uniqueidentifier",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "package_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "data_flow_key",
+      "data_type": "int",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "event_type_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "status_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "event_at_utc",
+      "data_type": "datetime2",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "batch_start",
+      "data_type": "date",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "batch_end_exclusive",
+      "data_type": "date",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "rows_read",
+      "data_type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "rows_inserted",
+      "data_type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "rows_rejected",
+      "data_type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_log",
+      "column_name": "message",
+      "data_type": "nvarchar",
+      "max_length": -1,
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_type",
+      "column_name": "event_type_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "event_type",
+      "column_name": "event_code",
+      "data_type": "varchar",
+      "max_length": 30,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "ingest_error",
+      "column_name": "ingest_error_key",
+      "data_type": "bigint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "ingest_error",
+      "column_name": "run_id",
+      "data_type": "uniqueidentifier",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "ingest_error",
+      "column_name": "source_file",
+      "data_type": "varchar",
+      "max_length": 260,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "ingest_error",
+      "column_name": "error_code",
+      "data_type": "int",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "ingest_error",
+      "column_name": "error_column",
+      "data_type": "int",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "ingest_error",
+      "column_name": "raw_payload",
+      "data_type": "nvarchar",
+      "max_length": -1,
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "ingest_error",
+      "column_name": "error_at_utc",
+      "data_type": "datetime2",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "package",
+      "column_name": "package_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "package",
+      "column_name": "package_name",
+      "data_type": "varchar",
+      "max_length": 150,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "package",
+      "column_name": "description",
+      "data_type": "nvarchar",
+      "max_length": 500,
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "status",
+      "column_name": "status_key",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "meta",
+      "table_name": "status",
+      "column_name": "status_code",
+      "data_type": "varchar",
+      "max_length": 30,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airlines",
+      "column_name": "carrier",
+      "data_type": "varchar",
+      "max_length": 2,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airlines",
+      "column_name": "name",
+      "data_type": "varchar",
+      "max_length": 100,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "faa",
+      "data_type": "varchar",
+      "max_length": 3,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "name",
+      "data_type": "varchar",
+      "max_length": 150,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "lat",
+      "data_type": "float",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "lon",
+      "data_type": "float",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "alt",
+      "data_type": "int",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "tz",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "dst",
+      "data_type": "varchar",
+      "max_length": 1,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "airports",
+      "column_name": "tzone",
+      "data_type": "varchar",
+      "max_length": 100,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "year",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "month",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "day",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "dep_time",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "sched_dep_time",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "dep_delay",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "arr_time",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "sched_arr_time",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "arr_delay",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "carrier",
+      "data_type": "varchar",
+      "max_length": 2,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "flight",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "tailnum",
+      "data_type": "varchar",
+      "max_length": 10,
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "origin",
+      "data_type": "varchar",
+      "max_length": 3,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "dest",
+      "data_type": "varchar",
+      "max_length": 3,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "air_time",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "distance",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "hour",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "minute",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights",
+      "column_name": "time_hour",
+      "data_type": "datetime2",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "year",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "month",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "day",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "dep_time",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "sched_dep_time",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "dep_delay",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "arr_time",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "sched_arr_time",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "arr_delay",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "carrier",
+      "data_type": "varchar",
+      "max_length": 2,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "flight",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "tailnum",
+      "data_type": "varchar",
+      "max_length": 10,
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "origin",
+      "data_type": "varchar",
+      "max_length": 3,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "dest",
+      "data_type": "varchar",
+      "max_length": 3,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "air_time",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "distance",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "hour",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "minute",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "flights_batch",
+      "column_name": "time_hour",
+      "data_type": "datetime2",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "tailnum",
+      "data_type": "varchar",
+      "max_length": 10,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "manufacture_year",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "type",
+      "data_type": "varchar",
+      "max_length": 100,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "manufacturer",
+      "data_type": "varchar",
+      "max_length": 100,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "model",
+      "data_type": "varchar",
+      "max_length": 100,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "engines",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "seats",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "speed",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "planes",
+      "column_name": "engine",
+      "data_type": "varchar",
+      "max_length": 100,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "origin",
+      "data_type": "varchar",
+      "max_length": 3,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "year",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "month",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "day",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "hour",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "temp",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "dewp",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "humid",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "wind_dir",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "wind_speed",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "wind_gust",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "precip",
+      "data_type": "float",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "pressure",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "visib",
+      "data_type": "float",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather",
+      "column_name": "time_hour",
+      "data_type": "datetime2",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "origin",
+      "data_type": "varchar",
+      "max_length": 3,
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "year",
+      "data_type": "smallint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "month",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "day",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "hour",
+      "data_type": "tinyint",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "temp",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "dewp",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "humid",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "wind_dir",
+      "data_type": "smallint",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "wind_speed",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "wind_gust",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "precip",
+      "data_type": "float",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "pressure",
+      "data_type": "float",
+      "nullable": "YES"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "visib",
+      "data_type": "float",
+      "nullable": "NO"
+    },
+    {
+      "schema_name": "staging",
+      "table_name": "weather_batch",
+      "column_name": "time_hour",
+      "data_type": "datetime2",
+      "nullable": "NO"
+    }
+  ]
+}

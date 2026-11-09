@@ -1,0 +1,3319 @@
+{
+  "sources": [
+    {
+      "file": "nyc_airlines.csv",
+      "rows": 16,
+      "expected": 16,
+      "columns": [
+        "carrier",
+        "name"
+      ],
+      "pass": true,
+      "sha256": "162551bd3401a12d63db3d92b7e66af3017d2e40d55919d6a678489323c10609"
+    },
+    {
+      "file": "nyc_airports.csv",
+      "rows": 1458,
+      "expected": 1458,
+      "columns": [
+        "faa",
+        "name",
+        "lat",
+        "lon",
+        "alt",
+        "tz",
+        "dst",
+        "tzone"
+      ],
+      "pass": true,
+      "sha256": "d3b9145e764bc18aeab0f99afdf6fa4ecd7f246d768ca1b5c6dabc0e463aac2b"
+    },
+    {
+      "file": "nyc_planes.csv",
+      "rows": 3322,
+      "expected": 3322,
+      "columns": [
+        "tailnum",
+        "year",
+        "type",
+        "manufacturer",
+        "model",
+        "engines",
+        "seats",
+        "speed",
+        "engine"
+      ],
+      "pass": true,
+      "sha256": "778962edec8339f6f6edb1d6506869f61cab573eda03d7e162d2899c76d04c1a"
+    },
+    {
+      "file": "nyc_weather.csv",
+      "rows": 26115,
+      "expected": 26115,
+      "columns": [
+        "origin",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "temp",
+        "dewp",
+        "humid",
+        "wind_dir",
+        "wind_speed",
+        "wind_gust",
+        "precip",
+        "pressure",
+        "visib",
+        "time_hour"
+      ],
+      "pass": true,
+      "sha256": "e70e506bdf32170c3f7d7c5914d77f268b3399f922d2860f09556eaac30fe73b"
+    },
+    {
+      "file": "nyc_flights.csv",
+      "rows": 336776,
+      "expected": 336776,
+      "columns": [
+        "year",
+        "month",
+        "day",
+        "dep_time",
+        "sched_dep_time",
+        "dep_delay",
+        "arr_time",
+        "sched_arr_time",
+        "arr_delay",
+        "carrier",
+        "flight",
+        "tailnum",
+        "origin",
+        "dest",
+        "air_time",
+        "distance",
+        "hour",
+        "minute",
+        "time_hour"
+      ],
+      "pass": true,
+      "sha256": "563db8f117faf6ffd76aa868099df37dfa78dc17b5ac6d3d9ea6476e051a0bc4"
+    }
+  ],
+  "packages": [
+    {
+      "file": "01_FullLoad.dtsx",
+      "data_flows": [
+        {
+          "name": "Load airlines",
+          "components": [
+            {
+              "name": "Flat File Source",
+              "class": "Microsoft.FlatFileSource",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load airlines\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airlines\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[carrier]",
+                  "length": "2",
+                  "lineageId": "Package\\Load airlines\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]",
+                  "name": "carrier",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airlines\\Flat File Source.Outputs[Flat File Source Output].Columns[name]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airlines\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[name]",
+                  "length": "100",
+                  "lineageId": "Package\\Load airlines\\Flat File Source.Outputs[Flat File Source Output].Columns[name]",
+                  "name": "name",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "OLE DB Destination",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[staging].[airlines]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Row Count",
+              "class": "Microsoft.RowCount",
+              "expressions": [],
+              "dispositions": []
+            }
+          ],
+          "paths": [
+            {
+              "from": "Flat File Source",
+              "to": "Row Count",
+              "error_path": false
+            },
+            {
+              "from": "Row Count",
+              "to": "OLE DB Destination",
+              "error_path": false
+            }
+          ]
+        },
+        {
+          "name": "Load airports",
+          "components": [
+            {
+              "name": "Flat File Source",
+              "class": "Microsoft.FlatFileSource",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[name]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[name]",
+                  "length": "100",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[name]",
+                  "name": "name",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[faa]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[faa]",
+                  "length": "3",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[faa]",
+                  "name": "faa",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[lat]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lat]",
+                  "length": "50",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[lat]",
+                  "name": "lat",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[lon]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lon]",
+                  "length": "50",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[lon]",
+                  "name": "lon",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[alt]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[alt]",
+                  "length": "50",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[alt]",
+                  "name": "alt",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[tz]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[tz]",
+                  "length": "50",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[tz]",
+                  "name": "tz",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[dst]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dst]",
+                  "length": "1",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[dst]",
+                  "name": "dst",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[tzone]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[tzone]",
+                  "length": "100",
+                  "lineageId": "Package\\Load airports\\Flat File Source.Outputs[Flat File Source Output].Columns[tzone]",
+                  "name": "tzone",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "OLE DB Destination",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[staging].[airports]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Row Count",
+              "class": "Microsoft.RowCount",
+              "expressions": [],
+              "dispositions": []
+            }
+          ],
+          "paths": [
+            {
+              "from": "Flat File Source",
+              "to": "Row Count",
+              "error_path": false
+            },
+            {
+              "from": "Row Count",
+              "to": "OLE DB Destination",
+              "error_path": false
+            }
+          ]
+        },
+        {
+          "name": "Load flights",
+          "components": [
+            {
+              "name": "Data Conversion",
+              "class": "Microsoft.DataConvert",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "name": "year_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "name": "month_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "name": "day_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_dep_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_dep_time_num]",
+                  "name": "sched_dep_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_arr_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_arr_time_num]",
+                  "name": "sched_arr_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "name": "hour_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[minute_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[minute_num]",
+                  "name": "minute_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[distance_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[distance_num]",
+                  "name": "distance_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[flight_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[flight_num]",
+                  "name": "flight_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_time_num]",
+                  "name": "dep_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_delay_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_delay_num]",
+                  "name": "dep_delay_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_time_num]",
+                  "name": "arr_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_delay_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_delay_num]",
+                  "name": "arr_delay_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[air_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[air_time_num]",
+                  "name": "air_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "dataType": "dbTimeStamp2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "name": "time_hour_dt",
+                  "truncationRowDisposition": "RedirectRow"
+                }
+              ]
+            },
+            {
+              "name": "Derived Column",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(dep_time) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)dep_time"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(dep_delay) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)dep_delay"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(arr_time) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)arr_time"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(arr_delay) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)arr_delay"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(air_time) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)air_time"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[REPLACE]([SUBSTRING](#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]},1,19),\"T\",\" \")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "REPLACE(SUBSTRING(time_hour,1,19),\"T\",\" \")"
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_STR,10,1252)([TRIM](#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]}) == \"NA\" ? NULL(DT_WSTR,10) : (DT_WSTR,10)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]})"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_STR,10,1252)(TRIM(tailnum) == \"NA\" ? NULL(DT_WSTR,10) : (DT_WSTR,10)tailnum)"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_time_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_time_clean]",
+                  "name": "dep_time_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_delay_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_delay_clean]",
+                  "name": "dep_delay_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_time_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_time_clean]",
+                  "name": "arr_time_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_delay_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_delay_clean]",
+                  "name": "arr_delay_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[air_time_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[air_time_clean]",
+                  "name": "air_time_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "19",
+                  "lineageId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "name": "time_hour_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[tailnum_clean]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "10",
+                  "lineageId": "Package\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[tailnum_clean]",
+                  "name": "tailnum_clean",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Derived Column 1",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_STR,260,1252)\"nyc_flights.csv\""
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_STR,260,1252)\"nyc_flights.csv\""
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_WSTR,4000)(\"year=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[year]} + \"|month=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[month]} + \"|day=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[day]} + \"|carrier=\" + (DT_WSTR,2)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]} + \"|flight=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[flight]} + \"|origin=\" + (DT_WSTR,3)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]} + \"|dest=\" + (DT_WSTR,3)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dest]} + \"|tailnum=\" + (DT_WSTR,10)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]} + \"|dep_time=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]} + \"|sched_dep_time=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_dep_time]} + \"|dep_delay=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]} + \"|arr_time=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]} + \"|sched_arr_time=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_arr_time]} + \"|arr_delay=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]} + \"|air_time=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]} + \"|distance=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[distance]} + \"|hour=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]} + \"|minute=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[minute]} + \"|time_hour=\" + (DT_WSTR,64)#{Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]})"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_WSTR,4000)(\"year=\" + (DT_WSTR,64)year + \"|month=\" + (DT_WSTR,64)month + \"|day=\" + (DT_WSTR,64)day + \"|carrier=\" + (DT_WSTR,2)carrier + \"|flight=\" + (DT_WSTR,64)flight + \"|origin=\" + (DT_WSTR,3)origin + \"|dest=\" + (DT_WSTR,3)dest + \"|tailnum=\" + (DT_WSTR,10)tailnum + \"|dep_time=\" + (DT_WSTR,64)dep_time + \"|sched_dep_time=\" + (DT_WSTR,64)sched_dep_time + \"|dep_delay=\" + (DT_WSTR,64)dep_delay + \"|arr_time=\" + (DT_WSTR,64)arr_time + \"|sched_arr_time=\" + (DT_WSTR,64)sched_arr_time + \"|arr_delay=\" + (DT_WSTR,64)arr_delay + \"|air_time=\" + (DT_WSTR,64)air_time + \"|distance=\" + (DT_WSTR,64)distance + \"|hour=\" + (DT_WSTR,64)hour + \"|minute=\" + (DT_WSTR,64)minute + \"|time_hour=\" + (DT_WSTR,64)time_hour)"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load flights\\Derived Column 1.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "dataType": "guid",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "lineageId": "Package\\Load flights\\Derived Column 1.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "name": "err_run_id",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column 1.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "260",
+                  "lineageId": "Package\\Load flights\\Derived Column 1.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "name": "err_source_file",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Derived Column 1.Outputs[Derived Column Output].Columns[err_payload]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "4000",
+                  "lineageId": "Package\\Load flights\\Derived Column 1.Outputs[Derived Column Output].Columns[err_payload]",
+                  "name": "err_payload",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Flat File Source",
+              "class": "Microsoft.FlatFileSource",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[year]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "name": "year",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[month]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "name": "month",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "name": "day",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dep_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]",
+                  "name": "dep_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_dep_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[sched_dep_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_dep_time]",
+                  "name": "sched_dep_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dep_delay]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]",
+                  "name": "dep_delay",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arr_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]",
+                  "name": "arr_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_arr_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[sched_arr_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_arr_time]",
+                  "name": "sched_arr_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arr_delay]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]",
+                  "name": "arr_delay",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[carrier]",
+                  "length": "2",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]",
+                  "name": "carrier",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[flight]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[flight]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[flight]",
+                  "name": "flight",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[tailnum]",
+                  "length": "10",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]",
+                  "name": "tailnum",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[origin]",
+                  "length": "3",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "name": "origin",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dest]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dest]",
+                  "length": "3",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dest]",
+                  "name": "dest",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[air_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]",
+                  "name": "air_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[distance]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[distance]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[distance]",
+                  "name": "distance",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "name": "hour",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[minute]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[minute]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[minute]",
+                  "name": "minute",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[time_hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "name": "time_hour",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "OLE DB Destination",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[staging].[flights]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "OLE DB Destination 1",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[meta].[ingest_error]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Row Count",
+              "class": "Microsoft.RowCount",
+              "expressions": [],
+              "dispositions": []
+            }
+          ],
+          "paths": [
+            {
+              "from": "Data Conversion",
+              "to": "Derived Column 1",
+              "error_path": true
+            },
+            {
+              "from": "Data Conversion",
+              "to": "Row Count",
+              "error_path": false
+            },
+            {
+              "from": "Derived Column",
+              "to": "Data Conversion",
+              "error_path": false
+            },
+            {
+              "from": "Derived Column 1",
+              "to": "OLE DB Destination 1",
+              "error_path": false
+            },
+            {
+              "from": "Flat File Source",
+              "to": "Derived Column",
+              "error_path": false
+            },
+            {
+              "from": "Row Count",
+              "to": "OLE DB Destination",
+              "error_path": false
+            }
+          ]
+        },
+        {
+          "name": "Load planes",
+          "components": [
+            {
+              "name": "Data Conversion",
+              "class": "Microsoft.DataConvert",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[manufacture_year_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[manufacture_year_num]",
+                  "name": "manufacture_year_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[engines_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[engines_num]",
+                  "name": "engines_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[seats_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[seats_num]",
+                  "name": "seats_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[speed_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load planes\\Data Conversion.Outputs[Data Conversion Output].Columns[speed_num]",
+                  "name": "speed_num",
+                  "truncationRowDisposition": "RedirectRow"
+                }
+              ]
+            },
+            {
+              "name": "Derived Column",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[year]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[year]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(year) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)year"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[speed]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[speed]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(speed) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)speed"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load planes\\Derived Column.Outputs[Derived Column Output].Columns[year_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load planes\\Derived Column.Outputs[Derived Column Output].Columns[year_clean]",
+                  "name": "year_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Derived Column.Outputs[Derived Column Output].Columns[speed_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load planes\\Derived Column.Outputs[Derived Column Output].Columns[speed_clean]",
+                  "name": "speed_clean",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Error Details",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_STR,260,1252)\"nyc_planes.csv\""
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_STR,260,1252)\"nyc_planes.csv\""
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_WSTR,4000)(\"tailnum=\" + (DT_WSTR,10)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]} + \"|year=\" + (DT_WSTR,64)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[year]} + \"|type=\" + (DT_WSTR,100)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[type]} + \"|manufacturer=\" + (DT_WSTR,100)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[manufacturer]} + \"|model=\" + (DT_WSTR,100)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[model]} + \"|engines=\" + (DT_WSTR,64)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[engines]} + \"|seats=\" + (DT_WSTR,64)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[seats]} + \"|speed=\" + (DT_WSTR,64)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[speed]} + \"|engine=\" + (DT_WSTR,100)#{Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[engine]} + \"|year_clean=\" + ([ISNULL](#{Package\\Load planes\\Derived Column.Outputs[Derived Column Output].Columns[year_clean]}) ? \"<NULL>\" : #{Package\\Load planes\\Derived Column.Outputs[Derived Column Output].Columns[year_clean]}))"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_WSTR,4000)(\"tailnum=\" + (DT_WSTR,10)tailnum + \"|year=\" + (DT_WSTR,64)year + \"|type=\" + (DT_WSTR,100)type + \"|manufacturer=\" + (DT_WSTR,100)manufacturer + \"|model=\" + (DT_WSTR,100)model + \"|engines=\" + (DT_WSTR,64)engines + \"|seats=\" + (DT_WSTR,64)seats + \"|speed=\" + (DT_WSTR,64)speed + \"|engine=\" + (DT_WSTR,100)engine + \"|year_clean=\" + (ISNULL(year_clean) ? \"<NULL>\" : year_clean))"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load planes\\Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "dataType": "guid",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "lineageId": "Package\\Load planes\\Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "name": "err_run_id",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "260",
+                  "lineageId": "Package\\Load planes\\Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "name": "err_source_file",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "4000",
+                  "lineageId": "Package\\Load planes\\Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "name": "err_payload",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Flat File Source",
+              "class": "Microsoft.FlatFileSource",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[tailnum]",
+                  "length": "10",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]",
+                  "name": "tailnum",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[year]",
+                  "length": "64",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "name": "year",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[type]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[type]",
+                  "length": "100",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[type]",
+                  "name": "type",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[manufacturer]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[manufacturer]",
+                  "length": "100",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[manufacturer]",
+                  "name": "manufacturer",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[model]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[model]",
+                  "length": "100",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[model]",
+                  "name": "model",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[engines]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[engines]",
+                  "length": "100",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[engines]",
+                  "name": "engines",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[seats]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[seats]",
+                  "length": "100",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[seats]",
+                  "name": "seats",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[speed]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[speed]",
+                  "length": "100",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[speed]",
+                  "name": "speed",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[engine]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[engine]",
+                  "length": "100",
+                  "lineageId": "Package\\Load planes\\Flat File Source.Outputs[Flat File Source Output].Columns[engine]",
+                  "name": "engine",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "OLE DB Destination",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[staging].[planes]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Row Count",
+              "class": "Microsoft.RowCount",
+              "expressions": [],
+              "dispositions": []
+            },
+            {
+              "name": "Save planes errors",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[meta].[ingest_error]"
+                }
+              ],
+              "dispositions": []
+            }
+          ],
+          "paths": [
+            {
+              "from": "Data Conversion",
+              "to": "Error Details",
+              "error_path": true
+            },
+            {
+              "from": "Data Conversion",
+              "to": "Row Count",
+              "error_path": false
+            },
+            {
+              "from": "Derived Column",
+              "to": "Data Conversion",
+              "error_path": false
+            },
+            {
+              "from": "Error Details",
+              "to": "Save planes errors",
+              "error_path": false
+            },
+            {
+              "from": "Flat File Source",
+              "to": "Derived Column",
+              "error_path": false
+            },
+            {
+              "from": "Row Count",
+              "to": "OLE DB Destination",
+              "error_path": false
+            }
+          ]
+        },
+        {
+          "name": "Load weather",
+          "components": [
+            {
+              "name": "Data Conversion",
+              "class": "Microsoft.DataConvert",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "dataType": "dbTimeStamp2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "name": "time_hour_dt",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[temp_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[temp_num]",
+                  "name": "temp_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[dewp_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[dewp_num]",
+                  "name": "dewp_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[humid_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[humid_num]",
+                  "name": "humid_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_dir_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_dir_num]",
+                  "name": "wind_dir_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_speed_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_speed_num]",
+                  "name": "wind_speed_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_gust_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_gust_num]",
+                  "name": "wind_gust_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[pressure_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[pressure_num]",
+                  "name": "pressure_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[visib_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[visib_num]",
+                  "name": "visib_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[precip_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[precip_num]",
+                  "name": "precip_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "name": "month_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "name": "day_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "name": "hour_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "name": "year_num",
+                  "truncationRowDisposition": "RedirectRow"
+                }
+              ]
+            },
+            {
+              "name": "Derived Column",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(temp) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)temp"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(dewp) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)dewp"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(humid) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)humid"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(wind_dir) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)wind_dir"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(wind_speed) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)wind_speed"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(wind_gust) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)wind_gust"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(pressure) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)pressure"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[REPLACE]([SUBSTRING](#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]},1,19),\"T\",\" \")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "REPLACE(SUBSTRING(time_hour,1,19),\"T\",\" \")"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[temp_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[temp_clean]",
+                  "name": "temp_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[dewp_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[dewp_clean]",
+                  "name": "dewp_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[humid_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[humid_clean]",
+                  "name": "humid_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_dir_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_dir_clean]",
+                  "name": "wind_dir_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_speed_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_speed_clean]",
+                  "name": "wind_speed_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_gust_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_gust_clean]",
+                  "name": "wind_gust_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[pressure_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[pressure_clean]",
+                  "name": "pressure_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "19",
+                  "lineageId": "Package\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "name": "time_hour_clean",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Flat File Source",
+              "class": "Microsoft.FlatFileSource",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[origin]",
+                  "length": "3",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "name": "origin",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[year]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "name": "year",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[month]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "name": "month",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "name": "day",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "name": "hour",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[temp]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]",
+                  "name": "temp",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dewp]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]",
+                  "name": "dewp",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[humid]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]",
+                  "name": "humid",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[wind_dir]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]",
+                  "name": "wind_dir",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[wind_speed]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]",
+                  "name": "wind_speed",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[wind_gust]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]",
+                  "name": "wind_gust",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[precip]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[precip]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[precip]",
+                  "name": "precip",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[pressure]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]",
+                  "name": "pressure",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[visib]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[visib]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[visib]",
+                  "name": "visib",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[time_hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "name": "time_hour",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "OLE DB Destination",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[staging].[weather]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Row Count",
+              "class": "Microsoft.RowCount",
+              "expressions": [],
+              "dispositions": []
+            },
+            {
+              "name": "Save weather errors",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[meta].[ingest_error]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Weather Error Details",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_STR,260,1252)\"nyc_weather.csv\""
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_STR,260,1252)\"nyc_weather.csv\""
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_WSTR,4000)(\"origin=\" + (DT_WSTR,3)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]} + \"|time_hour=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]} + \"|year=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[year]} + \"|month=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[month]} + \"|day=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[day]} + \"|hour=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]} + \"|temp=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]} + \"|dewp=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]} + \"|humid=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]} + \"|wind_dir=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]} + \"|wind_speed=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]} + \"|wind_gust=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]} + \"|precip=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[precip]} + \"|pressure=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]} + \"|visib=\" + (DT_WSTR,64)#{Package\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[visib]})"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_WSTR,4000)(\"origin=\" + (DT_WSTR,3)origin + \"|time_hour=\" + (DT_WSTR,64)time_hour + \"|year=\" + (DT_WSTR,64)year + \"|month=\" + (DT_WSTR,64)month + \"|day=\" + (DT_WSTR,64)day + \"|hour=\" + (DT_WSTR,64)hour + \"|temp=\" + (DT_WSTR,64)temp + \"|dewp=\" + (DT_WSTR,64)dewp + \"|humid=\" + (DT_WSTR,64)humid + \"|wind_dir=\" + (DT_WSTR,64)wind_dir + \"|wind_speed=\" + (DT_WSTR,64)wind_speed + \"|wind_gust=\" + (DT_WSTR,64)wind_gust + \"|precip=\" + (DT_WSTR,64)precip + \"|pressure=\" + (DT_WSTR,64)pressure + \"|visib=\" + (DT_WSTR,64)visib)"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "dataType": "guid",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "lineageId": "Package\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "name": "err_run_id",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "260",
+                  "lineageId": "Package\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "name": "err_source_file",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "4000",
+                  "lineageId": "Package\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "name": "err_payload",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            }
+          ],
+          "paths": [
+            {
+              "from": "Data Conversion",
+              "to": "Weather Error Details",
+              "error_path": true
+            },
+            {
+              "from": "Data Conversion",
+              "to": "Row Count",
+              "error_path": false
+            },
+            {
+              "from": "Derived Column",
+              "to": "Data Conversion",
+              "error_path": false
+            },
+            {
+              "from": "Weather Error Details",
+              "to": "Save weather errors",
+              "error_path": false
+            },
+            {
+              "from": "Flat File Source",
+              "to": "Derived Column",
+              "error_path": false
+            },
+            {
+              "from": "Row Count",
+              "to": "OLE DB Destination",
+              "error_path": false
+            }
+          ]
+        }
+      ],
+      "sql_tasks": [
+        {
+          "name": "Log Start",
+          "sql": "SET NOCOUNT ON;\n\nDECLARE @RunId UNIQUEIDENTIFIER = NEWID();\n\nDECLARE @PackageKey INT = (\n    SELECT package_key\n    FROM meta.package\n    WHERE package_name = '01_FullLoad.dtsx'\n);\n\nIF @PackageKey IS NULL\n    THROW 50001, 'Package not found in meta.package', 1;\n\nINSERT INTO meta.event_log (\n    run_id,\n    package_key,\n    event_type_key,\n    status_key,\n    message\n)\nVALUES (\n    @RunId,\n    @PackageKey,\n    1,\n    1,\n    N'Bat dau Full Load 5 bang'\n);\n\nSELECT CONVERT(VARCHAR(36), @RunId) AS run_id;",
+          "result_type": "ResultSetType_SingleRow",
+          "bypass_prepare": null
+        },
+        {
+          "name": "Log Success",
+          "sql": "SET NOCOUNT ON;\nSET XACT_ABORT ON;\n\nDECLARE @RunId UNIQUEIDENTIFIER;\nSET @RunId = CONVERT(UNIQUEIDENTIFIER, ?);\n\nDECLARE @PackageKey INT = (\n    SELECT package_key\n    FROM meta.package\n    WHERE package_name = '01_FullLoad.dtsx'\n);\n\nIF NOT EXISTS (\n    SELECT 1\n    FROM meta.event_log\n    WHERE run_id = @RunId\n      AND package_key = @PackageKey\n      AND event_type_key = 1\n)\n    THROW 50002, 'RunId does not match a START event', 1;\n\nDECLARE @Counts TABLE (\n    flow_name VARCHAR(150),\n    rows_loaded BIGINT,\n    expected_rows BIGINT\n);\n\nINSERT INTO @Counts\nSELECT 'full_airlines', COUNT_BIG(*), 16\nFROM staging.airlines\nUNION ALL\nSELECT 'full_airports', COUNT_BIG(*), 1458\nFROM staging.airports\nUNION ALL\nSELECT 'full_planes', COUNT_BIG(*), 3322\nFROM staging.planes\nUNION ALL\nSELECT 'full_weather', COUNT_BIG(*), 26115\nFROM staging.weather\nUNION ALL\nSELECT 'full_flights', COUNT_BIG(*), 336776\nFROM staging.flights;\n\nIF EXISTS (\n    SELECT 1 FROM @Counts\n    WHERE rows_loaded <> expected_rows\n)\n    THROW 50003, 'Staging row counts do not match source', 1;\n\nIF (\n    SELECT COUNT(*)\n    FROM meta.data_flow AS d\n    JOIN @Counts AS c ON c.flow_name = d.flow_name\n    WHERE d.package_key = @PackageKey\n) <> 5\n    THROW 50004, 'Missing Full Load metadata configuration', 1;\n\nBEGIN TRANSACTION;\n\nINSERT INTO meta.event_log (\n    run_id,\n    package_key,\n    data_flow_key,\n    event_type_key,\n    status_key,\n    rows_inserted,\n    message\n)\nSELECT\n    @RunId,\n    @PackageKey,\n    d.data_flow_key,\n    2,\n    2,\n    c.rows_loaded,\n    N'Doi chieu so dong sau Full Load thanh cong'\nFROM @Counts AS c\nJOIN meta.data_flow AS d\n    ON d.flow_name = c.flow_name\nWHERE d.package_key = @PackageKey;\n\nUPDATE d\nSET\n    last_status_key = 2,\n    last_finished_at_utc = SYSUTCDATETIME(),\n    last_rows_inserted = c.rows_loaded\nFROM meta.data_flow AS d\nJOIN @Counts AS c\n    ON c.flow_name = d.flow_name\nWHERE d.package_key = @PackageKey;\n\nINSERT INTO meta.event_log (\n    run_id,\n    package_key,\n    event_type_key,\n    status_key,\n    rows_inserted,\n    message\n)\nSELECT\n    @RunId,\n    @PackageKey,\n    2,\n    2,\n    SUM(rows_loaded),\n    N'Hoan tat Full Load 5 bang'\nFROM @Counts;\n\nCOMMIT TRANSACTION;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Prepare airlines",
+          "sql": "TRUNCATE TABLE staging.airlines;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Prepare airports",
+          "sql": "TRUNCATE TABLE staging.airports;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Prepare flights",
+          "sql": "TRUNCATE TABLE staging.flights;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Prepare planes",
+          "sql": "TRUNCATE TABLE staging.planes;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Prepare weather",
+          "sql": "TRUNCATE TABLE staging.weather;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Quality Audit",
+          "sql": "EXEC meta.usp_quality_audit\n    @PackageName = '01_FullLoad.dtsx',\n    @EmitJson = 0;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Log Error",
+          "sql": "SET NOCOUNT ON;\n\nDECLARE @RunId UNIQUEIDENTIFIER;\nDECLARE @SourceName NVARCHAR(256);\nDECLARE @ErrorDescription NVARCHAR(4000);\n\nSET @RunId = TRY_CONVERT(UNIQUEIDENTIFIER, ?);\nSET @SourceName = ?;\nSET @ErrorDescription = ?;\n\n-- Chua co RunId hop le thi khong ghi nham vao lan chay khac.\nIF @RunId IS NULL\n    RETURN;\n\nDECLARE @PackageKey INT = (\n    SELECT package_key\n    FROM meta.package\n    WHERE package_name = '01_FullLoad.dtsx'\n);\n\nINSERT INTO meta.event_log (\n    run_id,\n    package_key,\n    event_type_key,\n    status_key,\n    message\n)\nVALUES (\n    @RunId,\n    @PackageKey,\n    3,\n    3,\n    CONCAT(\n        N'Task: ', @SourceName,\n        N' | Error: ', @ErrorDescription\n    )\n);",
+          "result_type": null,
+          "bypass_prepare": null
+        }
+      ],
+      "loops": [],
+      "connections": [
+        {
+          "name": "CM_NYCFlightsBI",
+          "server": ".\\BI_LAB",
+          "database": "NYCFlightsBI",
+          "provider": "MSOLEDBSQL.1"
+        },
+        {
+          "name": "FF_Airlines"
+        },
+        {
+          "name": "FF_Airports"
+        },
+        {
+          "name": "FF_Flights"
+        },
+        {
+          "name": "FF_Planes"
+        },
+        {
+          "name": "FF_Weather"
+        }
+      ],
+      "warning_flags": []
+    },
+    {
+      "file": "02_IncrementalLoad.dtsx",
+      "data_flows": [
+        {
+          "name": "Load flights",
+          "components": [
+            {
+              "name": "Conditional Split",
+              "class": "Microsoft.ConditionalSplit",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[year]}) == \"2013\" && [TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[month]}) == (DT_WSTR,2)@[User::BatchMonth]"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(year) == \"2013\" && TRIM(month) == (DT_WSTR,2)@[User::BatchMonth]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Data Conversion",
+              "class": "Microsoft.DataConvert",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "name": "year_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "name": "month_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "name": "day_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_dep_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_dep_time_num]",
+                  "name": "sched_dep_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_arr_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[sched_arr_time_num]",
+                  "name": "sched_arr_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "name": "hour_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[minute_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[minute_num]",
+                  "name": "minute_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[distance_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[distance_num]",
+                  "name": "distance_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[flight_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[flight_num]",
+                  "name": "flight_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_time_num]",
+                  "name": "dep_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_delay_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[dep_delay_num]",
+                  "name": "dep_delay_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_time_num]",
+                  "name": "arr_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_delay_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[arr_delay_num]",
+                  "name": "arr_delay_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[air_time_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[air_time_num]",
+                  "name": "air_time_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "dataType": "dbTimeStamp2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "name": "time_hour_dt",
+                  "truncationRowDisposition": "RedirectRow"
+                }
+              ]
+            },
+            {
+              "name": "Derived Column",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(dep_time) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)dep_time"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(dep_delay) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)dep_delay"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(arr_time) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)arr_time"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(arr_delay) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)arr_delay"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(air_time) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)air_time"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[REPLACE]([SUBSTRING](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]},1,19),\"T\",\" \")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "REPLACE(SUBSTRING(time_hour,1,19),\"T\",\" \")"
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_STR,10,1252)([TRIM](#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]}) == \"NA\" ? NULL(DT_WSTR,10) : (DT_WSTR,10)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]})"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_STR,10,1252)(TRIM(tailnum) == \"NA\" ? NULL(DT_WSTR,10) : (DT_WSTR,10)tailnum)"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_time_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_time_clean]",
+                  "name": "dep_time_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_delay_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[dep_delay_clean]",
+                  "name": "dep_delay_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_time_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_time_clean]",
+                  "name": "arr_time_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_delay_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[arr_delay_clean]",
+                  "name": "arr_delay_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[air_time_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[air_time_clean]",
+                  "name": "air_time_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "19",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "name": "time_hour_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[tailnum_clean]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "10",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Derived Column.Outputs[Derived Column Output].Columns[tailnum_clean]",
+                  "name": "tailnum_clean",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Flat File Source",
+              "class": "Microsoft.FlatFileSource",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[year]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "name": "year",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[month]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "name": "month",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "name": "day",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dep_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]",
+                  "name": "dep_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_dep_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[sched_dep_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_dep_time]",
+                  "name": "sched_dep_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dep_delay]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]",
+                  "name": "dep_delay",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arr_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]",
+                  "name": "arr_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_arr_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[sched_arr_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_arr_time]",
+                  "name": "sched_arr_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arr_delay]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]",
+                  "name": "arr_delay",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[carrier]",
+                  "length": "2",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]",
+                  "name": "carrier",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[flight]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[flight]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[flight]",
+                  "name": "flight",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[tailnum]",
+                  "length": "10",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]",
+                  "name": "tailnum",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[origin]",
+                  "length": "3",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "name": "origin",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dest]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dest]",
+                  "length": "3",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dest]",
+                  "name": "dest",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[air_time]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]",
+                  "name": "air_time",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[distance]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[distance]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[distance]",
+                  "name": "distance",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "name": "hour",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[minute]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[minute]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[minute]",
+                  "name": "minute",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[time_hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "name": "time_hour",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Flights Error Details",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_STR,260,1252)\"nyc_flights.csv\""
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_STR,260,1252)\"nyc_flights.csv\""
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_WSTR,4000)(\"year=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[year]} + \"|month=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[month]} + \"|day=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[day]} + \"|carrier=\" + (DT_WSTR,2)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[carrier]} + \"|flight=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[flight]} + \"|origin=\" + (DT_WSTR,3)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]} + \"|dest=\" + (DT_WSTR,3)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dest]} + \"|tailnum=\" + (DT_WSTR,10)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[tailnum]} + \"|dep_time=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_time]} + \"|sched_dep_time=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_dep_time]} + \"|dep_delay=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[dep_delay]} + \"|arr_time=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_time]} + \"|sched_arr_time=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[sched_arr_time]} + \"|arr_delay=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[arr_delay]} + \"|air_time=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[air_time]} + \"|distance=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[distance]} + \"|hour=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]} + \"|minute=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[minute]} + \"|time_hour=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load flights\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]})"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_WSTR,4000)(\"year=\" + (DT_WSTR,64)year + \"|month=\" + (DT_WSTR,64)month + \"|day=\" + (DT_WSTR,64)day + \"|carrier=\" + (DT_WSTR,2)carrier + \"|flight=\" + (DT_WSTR,64)flight + \"|origin=\" + (DT_WSTR,3)origin + \"|dest=\" + (DT_WSTR,3)dest + \"|tailnum=\" + (DT_WSTR,10)tailnum + \"|dep_time=\" + (DT_WSTR,64)dep_time + \"|sched_dep_time=\" + (DT_WSTR,64)sched_dep_time + \"|dep_delay=\" + (DT_WSTR,64)dep_delay + \"|arr_time=\" + (DT_WSTR,64)arr_time + \"|sched_arr_time=\" + (DT_WSTR,64)sched_arr_time + \"|arr_delay=\" + (DT_WSTR,64)arr_delay + \"|air_time=\" + (DT_WSTR,64)air_time + \"|distance=\" + (DT_WSTR,64)distance + \"|hour=\" + (DT_WSTR,64)hour + \"|minute=\" + (DT_WSTR,64)minute + \"|time_hour=\" + (DT_WSTR,64)time_hour)"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flights Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "dataType": "guid",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flights Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "name": "err_run_id",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flights Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "260",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flights Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "name": "err_source_file",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load flights\\Flights Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "4000",
+                  "lineageId": "Package\\Load Remaining Months\\Load flights\\Flights Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "name": "err_payload",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "OLE DB Destination",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[staging].[flights_batch]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Row Count",
+              "class": "Microsoft.RowCount",
+              "expressions": [],
+              "dispositions": []
+            },
+            {
+              "name": "Save flights errors",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[meta].[ingest_error]"
+                }
+              ],
+              "dispositions": []
+            }
+          ],
+          "paths": [
+            {
+              "from": "Data Conversion",
+              "to": "Flights Error Details",
+              "error_path": true
+            },
+            {
+              "from": "Data Conversion",
+              "to": "Row Count",
+              "error_path": false
+            },
+            {
+              "from": "Derived Column",
+              "to": "Data Conversion",
+              "error_path": false
+            },
+            {
+              "from": "Flights Error Details",
+              "to": "Save flights errors",
+              "error_path": false
+            },
+            {
+              "from": "Flat File Source",
+              "to": "Conditional Split",
+              "error_path": false
+            },
+            {
+              "from": "Row Count",
+              "to": "OLE DB Destination",
+              "error_path": false
+            },
+            {
+              "from": "Conditional Split",
+              "to": "Derived Column",
+              "error_path": false
+            }
+          ]
+        },
+        {
+          "name": "Load weather",
+          "components": [
+            {
+              "name": "Conditional Split",
+              "class": "Microsoft.ConditionalSplit",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[year]}) == \"2013\" && [TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[month]}) == (DT_WSTR,2)@[User::BatchMonth]"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(year) == \"2013\" && TRIM(month) == (DT_WSTR,2)@[User::BatchMonth]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Data Conversion",
+              "class": "Microsoft.DataConvert",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "dataType": "dbTimeStamp2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[time_hour_dt]",
+                  "name": "time_hour_dt",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[temp_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[temp_num]",
+                  "name": "temp_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[dewp_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[dewp_num]",
+                  "name": "dewp_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[humid_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[humid_num]",
+                  "name": "humid_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_dir_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_dir_num]",
+                  "name": "wind_dir_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_speed_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_speed_num]",
+                  "name": "wind_speed_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_gust_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[wind_gust_num]",
+                  "name": "wind_gust_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[pressure_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[pressure_num]",
+                  "name": "pressure_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[visib_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[visib_num]",
+                  "name": "visib_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[precip_num]",
+                  "dataType": "r8",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[precip_num]",
+                  "name": "precip_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]",
+                  "name": "month_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]",
+                  "name": "day_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "dataType": "ui1",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[hour_num]",
+                  "name": "hour_num",
+                  "truncationRowDisposition": "RedirectRow"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "dataType": "i2",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "RedirectRow",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]",
+                  "name": "year_num",
+                  "truncationRowDisposition": "RedirectRow"
+                }
+              ]
+            },
+            {
+              "name": "Derived Column",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(temp) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)temp"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(dewp) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)dewp"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(humid) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)humid"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(wind_dir) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)wind_dir"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(wind_speed) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)wind_speed"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(wind_gust) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)wind_gust"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[TRIM](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]}) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]}"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "TRIM(pressure) == \"NA\" ? NULL(DT_WSTR,64) : (DT_WSTR,64)pressure"
+                },
+                {
+                  "property": "Expression",
+                  "text": "[REPLACE]([SUBSTRING](#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]},1,19),\"T\",\" \")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "REPLACE(SUBSTRING(time_hour,1,19),\"T\",\" \")"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[temp_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[temp_clean]",
+                  "name": "temp_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[dewp_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[dewp_clean]",
+                  "name": "dewp_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[humid_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[humid_clean]",
+                  "name": "humid_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_dir_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_dir_clean]",
+                  "name": "wind_dir_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_speed_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_speed_clean]",
+                  "name": "wind_speed_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_gust_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[wind_gust_clean]",
+                  "name": "wind_gust_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[pressure_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[pressure_clean]",
+                  "name": "pressure_clean",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "19",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Derived Column.Outputs[Derived Column Output].Columns[time_hour_clean]",
+                  "name": "time_hour_clean",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "Flat File Source",
+              "class": "Microsoft.FlatFileSource",
+              "expressions": [],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[origin]",
+                  "length": "3",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]",
+                  "name": "origin",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[year]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[year]",
+                  "name": "year",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[month]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[month]",
+                  "name": "month",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[day]",
+                  "name": "day",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]",
+                  "name": "hour",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[temp]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]",
+                  "name": "temp",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dewp]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]",
+                  "name": "dewp",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[humid]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]",
+                  "name": "humid",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[wind_dir]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]",
+                  "name": "wind_dir",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[wind_speed]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]",
+                  "name": "wind_speed",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[wind_gust]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]",
+                  "name": "wind_gust",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[precip]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[precip]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[precip]",
+                  "name": "precip",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[pressure]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]",
+                  "name": "pressure",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[visib]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[visib]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[visib]",
+                  "name": "visib",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Conversion",
+                  "errorRowDisposition": "FailComponent",
+                  "externalMetadataColumnId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[time_hour]",
+                  "length": "64",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]",
+                  "name": "time_hour",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            },
+            {
+              "name": "OLE DB Destination",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[staging].[weather_batch]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Row Count",
+              "class": "Microsoft.RowCount",
+              "expressions": [],
+              "dispositions": []
+            },
+            {
+              "name": "Save weather errors",
+              "class": "Microsoft.OLEDBDestination",
+              "expressions": [
+                {
+                  "property": "OpenRowset",
+                  "text": "[meta].[ingest_error]"
+                }
+              ],
+              "dispositions": []
+            },
+            {
+              "name": "Weather Error Details",
+              "class": "Microsoft.DerivedColumn",
+              "expressions": [
+                {
+                  "property": "Expression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_GUID)(\"{\" + @[User::RunId] + \"}\")"
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_STR,260,1252)\"nyc_weather.csv\""
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_STR,260,1252)\"nyc_weather.csv\""
+                },
+                {
+                  "property": "Expression",
+                  "text": "(DT_WSTR,4000)(\"origin=\" + (DT_WSTR,3)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[origin]} + \"|time_hour=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[time_hour]} + \"|year=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[year]} + \"|month=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[month]} + \"|day=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[day]} + \"|hour=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[hour]} + \"|temp=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[temp]} + \"|dewp=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[dewp]} + \"|humid=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[humid]} + \"|wind_dir=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_dir]} + \"|wind_speed=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_speed]} + \"|wind_gust=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[wind_gust]} + \"|precip=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[precip]} + \"|pressure=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[pressure]} + \"|visib=\" + (DT_WSTR,64)#{Package\\Load Remaining Months\\Load weather\\Flat File Source.Outputs[Flat File Source Output].Columns[visib]})"
+                },
+                {
+                  "property": "FriendlyExpression",
+                  "text": "(DT_WSTR,4000)(\"origin=\" + (DT_WSTR,3)origin + \"|time_hour=\" + (DT_WSTR,64)time_hour + \"|year=\" + (DT_WSTR,64)year + \"|month=\" + (DT_WSTR,64)month + \"|day=\" + (DT_WSTR,64)day + \"|hour=\" + (DT_WSTR,64)hour + \"|temp=\" + (DT_WSTR,64)temp + \"|dewp=\" + (DT_WSTR,64)dewp + \"|humid=\" + (DT_WSTR,64)humid + \"|wind_dir=\" + (DT_WSTR,64)wind_dir + \"|wind_speed=\" + (DT_WSTR,64)wind_speed + \"|wind_gust=\" + (DT_WSTR,64)wind_gust + \"|precip=\" + (DT_WSTR,64)precip + \"|pressure=\" + (DT_WSTR,64)pressure + \"|visib=\" + (DT_WSTR,64)visib)"
+                }
+              ],
+              "dispositions": [
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "dataType": "guid",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_run_id]",
+                  "name": "err_run_id",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "codePage": "1252",
+                  "dataType": "str",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "260",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_source_file]",
+                  "name": "err_source_file",
+                  "truncationRowDisposition": "FailComponent"
+                },
+                {
+                  "refId": "Package\\Load Remaining Months\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "dataType": "wstr",
+                  "errorOrTruncationOperation": "Computation",
+                  "errorRowDisposition": "FailComponent",
+                  "length": "4000",
+                  "lineageId": "Package\\Load Remaining Months\\Load weather\\Weather Error Details.Outputs[Derived Column Output].Columns[err_payload]",
+                  "name": "err_payload",
+                  "truncationRowDisposition": "FailComponent"
+                }
+              ]
+            }
+          ],
+          "paths": [
+            {
+              "from": "Data Conversion",
+              "to": "Weather Error Details",
+              "error_path": true
+            },
+            {
+              "from": "Data Conversion",
+              "to": "Row Count",
+              "error_path": false
+            },
+            {
+              "from": "Derived Column",
+              "to": "Data Conversion",
+              "error_path": false
+            },
+            {
+              "from": "Weather Error Details",
+              "to": "Save weather errors",
+              "error_path": false
+            },
+            {
+              "from": "Flat File Source",
+              "to": "Conditional Split",
+              "error_path": false
+            },
+            {
+              "from": "Row Count",
+              "to": "OLE DB Destination",
+              "error_path": false
+            },
+            {
+              "from": "Conditional Split",
+              "to": "Derived Column",
+              "error_path": false
+            }
+          ]
+        }
+      ],
+      "sql_tasks": [
+        {
+          "name": "Begin Incremental",
+          "sql": "EXEC meta.usp_begin_incremental ?;",
+          "result_type": "ResultSetType_SingleRow",
+          "bypass_prepare": null
+        },
+        {
+          "name": "Commit Batch",
+          "sql": "EXEC meta.usp_commit_incremental ?, ?;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Prepare flights",
+          "sql": "TRUNCATE TABLE staging.flights_batch;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Prepare weather",
+          "sql": "TRUNCATE TABLE staging.weather_batch;",
+          "result_type": null,
+          "bypass_prepare": null
+        },
+        {
+          "name": "Read Next Month",
+          "sql": "/* Paste this query into SSIS Execute SQL Task \"Read Next Month\".\n   Connection = CM_NYCFlightsBI; ResultSet = Single row; no parameters.\n   Result Name 0 -> User::BatchMonth (Int32).\n   Do not include USE or GO inside the SSIS task.\n   This query does not modify any checkpoint or staging table.\n*/\nSET NOCOUNT ON;\n\nDECLARE @WeatherLset DATE=(\n    SELECT lset FROM meta.data_flow WHERE flow_name='inc_weather'\n);\nDECLARE @FlightsLset DATE=(\n    SELECT lset FROM meta.data_flow WHERE flow_name='inc_flights'\n);\n\nIF @WeatherLset IS NULL OR @FlightsLset IS NULL OR @WeatherLset<>@FlightsLset\n    THROW 50310, 'Incremental checkpoints are missing or inconsistent', 1;\nIF @WeatherLset<CONVERT(DATE,'20130101',112)\n   OR @WeatherLset>CONVERT(DATE,'20140101',112)\n   OR DAY(@WeatherLset)<>1\n    THROW 50311, 'Checkpoint is outside the configured monthly range', 1;\n\nSELECT CASE WHEN @WeatherLset=CONVERT(DATE,'20140101',112)\n            THEN 13 ELSE MONTH(@WeatherLset) END AS next_month;\n",
+          "result_type": "ResultSetType_SingleRow",
+          "bypass_prepare": null
+        },
+        {
+          "name": "Log Incremental Error",
+          "sql": "EXEC meta.usp_log_incremental_error ?, ?, ?, ?;",
+          "result_type": null,
+          "bypass_prepare": null
+        }
+      ],
+      "loops": [
+        {
+          "name": "Load Remaining Months",
+          "InitExpression": null,
+          "EvalExpression": "@[User::BatchMonth] <= 12",
+          "AssignExpression": "@[User::BatchMonth] = @[User::BatchMonth] + 1"
+        }
+      ],
+      "connections": [
+        {
+          "name": "CM_NYCFlightsBI",
+          "server": ".\\BI_LAB",
+          "database": "NYCFlightsBI",
+          "provider": "MSOLEDBSQL.1"
+        },
+        {
+          "name": "CM_NYCFlightsBI 1",
+          "server": ".\\BI_LAB",
+          "database": "NYCFlightsBI",
+          "provider": "MSOLEDBSQL.1"
+        },
+        {
+          "name": "FF_Airlines"
+        },
+        {
+          "name": "FF_Airports"
+        },
+        {
+          "name": "FF_Flights"
+        },
+        {
+          "name": "FF_Planes"
+        },
+        {
+          "name": "FF_Weather"
+        }
+      ],
+      "warning_flags": []
+    }
+  ],
+  "missing_references": []
+}
