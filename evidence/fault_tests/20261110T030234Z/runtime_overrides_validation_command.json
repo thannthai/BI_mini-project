@@ -1,0 +1,22 @@
+[
+  "C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\DTExec.exe",
+  "/FILE",
+  "C:\\School\\BI\\BI_mini-project\\ssis\\NYCFlights_ETL\\NYCFlights_ETL\\02_IncrementalLoad.dtsx",
+  "/REPORTING",
+  "EW",
+  "/CONNECTION",
+  "CM_NYCFlightsBI;Data Source=lpc:localhost\\BI_LAB;Initial Catalog=NYCFlightsBI_TV1_TEST_20261110T030234Z;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;",
+  "/CONNECTION",
+  "CM_NYCFlightsBI 1;Data Source=lpc:localhost\\BI_LAB;Initial Catalog=NYCFlightsBI_TV1_TEST_20261110T030234Z;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;",
+  "/CONNECTION",
+  "FF_Airlines;C:\\School\\BI\\BI_mini-project\\data\\nyc_airlines.csv",
+  "/CONNECTION",
+  "FF_Airports;C:\\School\\BI\\BI_mini-project\\data\\nyc_airports.csv",
+  "/CONNECTION",
+  "FF_Planes;C:\\School\\BI\\BI_mini-project\\data\\nyc_planes.csv",
+  "/CONNECTION",
+  "FF_Flights;C:\\School\\BI\\BI_mini-project\\data\\nyc_flights.csv",
+  "/CONNECTION",
+  "FF_Weather;C:\\School\\BI\\BI_mini-project\\data\\nyc_weather.csv",
+  "/VALIDATE"
+]

@@ -1,0 +1,554 @@
+{
+  "row_error": [
+    {
+      "run_id": "C3FF87AF-04CC-40CE-B9D5-2E2FC80E52FF",
+      "source_file": "nyc_weather.csv",
+      "error_code": -1071607681,
+      "error_column": 35,
+      "raw_payload": "origin=EWR|time_hour=2013-01-01T06:00:00Z|year=2013|month=1|day=1|hour=1|temp=BAD_TEMP_TV1|dewp=26.06|humid=59.37|wind_dir=270|wind_speed=10.357019999999999|wind_gust=NA|precip=0|pressure=1012|visib=10",
+      "error_at_utc": "2026-11-10T03:02:43"
+    }
+  ],
+  "test_events": [
+    {
+      "event_log_key": 218,
+      "run_id": "C3FF87AF-04CC-40CE-B9D5-2E2FC80E52FF",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 219,
+      "run_id": "C3FF87AF-04CC-40CE-B9D5-2E2FC80E52FF",
+      "event_type_key": 3,
+      "status_key": 3,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "message": "Batch counts differ from CSV controls; nothing was committed"
+    },
+    {
+      "event_log_key": 220,
+      "run_id": "5FFA6B0E-9B86-4F93-8A6A-8FB31A820479",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 221,
+      "run_id": "5FFA6B0E-9B86-4F93-8A6A-8FB31A820479",
+      "event_type_key": 3,
+      "status_key": 3,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "message": "Task: Load weather | Error: Data conversion failed. The data conversion for column \"temp\" returned status value 4 and status text \"Text was truncated or one or more characters had no match in the target code page.\".\r\n"
+    },
+    {
+      "event_log_key": 222,
+      "run_id": "3AF7F6C4-8844-4364-99F3-68E3C78B4D5C",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 223,
+      "run_id": "3AF7F6C4-8844-4364-99F3-68E3C78B4D5C",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "rows_read": 2226,
+      "rows_inserted": 2226,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 224,
+      "run_id": "3AF7F6C4-8844-4364-99F3-68E3C78B4D5C",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "rows_read": 27004,
+      "rows_inserted": 27004,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 225,
+      "run_id": "3AF7F6C4-8844-4364-99F3-68E3C78B4D5C",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-01-01",
+      "batch_end_exclusive": "2013-02-01",
+      "rows_read": 29230,
+      "rows_inserted": 29230,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 226,
+      "run_id": "3EAA2DB5-2207-4A91-BE91-1F5AD7D6166D",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-02-01",
+      "batch_end_exclusive": "2013-03-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 227,
+      "run_id": "3EAA2DB5-2207-4A91-BE91-1F5AD7D6166D",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-02-01",
+      "batch_end_exclusive": "2013-03-01",
+      "rows_read": 2010,
+      "rows_inserted": 2010,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 228,
+      "run_id": "3EAA2DB5-2207-4A91-BE91-1F5AD7D6166D",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-02-01",
+      "batch_end_exclusive": "2013-03-01",
+      "rows_read": 24951,
+      "rows_inserted": 24951,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 229,
+      "run_id": "3EAA2DB5-2207-4A91-BE91-1F5AD7D6166D",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-02-01",
+      "batch_end_exclusive": "2013-03-01",
+      "rows_read": 26961,
+      "rows_inserted": 26961,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 230,
+      "run_id": "034361AB-7E90-4FF9-93DD-C22C85D59989",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-03-01",
+      "batch_end_exclusive": "2013-04-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 231,
+      "run_id": "034361AB-7E90-4FF9-93DD-C22C85D59989",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-03-01",
+      "batch_end_exclusive": "2013-04-01",
+      "rows_read": 2227,
+      "rows_inserted": 2227,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 232,
+      "run_id": "034361AB-7E90-4FF9-93DD-C22C85D59989",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-03-01",
+      "batch_end_exclusive": "2013-04-01",
+      "rows_read": 28834,
+      "rows_inserted": 28834,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 233,
+      "run_id": "034361AB-7E90-4FF9-93DD-C22C85D59989",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-03-01",
+      "batch_end_exclusive": "2013-04-01",
+      "rows_read": 31061,
+      "rows_inserted": 31061,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 234,
+      "run_id": "2F219848-2D33-4E57-AC91-8B0452B246FE",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-04-01",
+      "batch_end_exclusive": "2013-05-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 235,
+      "run_id": "2F219848-2D33-4E57-AC91-8B0452B246FE",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-04-01",
+      "batch_end_exclusive": "2013-05-01",
+      "rows_read": 2159,
+      "rows_inserted": 2159,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 236,
+      "run_id": "2F219848-2D33-4E57-AC91-8B0452B246FE",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-04-01",
+      "batch_end_exclusive": "2013-05-01",
+      "rows_read": 28330,
+      "rows_inserted": 28330,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 237,
+      "run_id": "2F219848-2D33-4E57-AC91-8B0452B246FE",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-04-01",
+      "batch_end_exclusive": "2013-05-01",
+      "rows_read": 30489,
+      "rows_inserted": 30489,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 238,
+      "run_id": "407A86D5-5347-41AE-9174-B4F51FA61410",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-05-01",
+      "batch_end_exclusive": "2013-06-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 239,
+      "run_id": "407A86D5-5347-41AE-9174-B4F51FA61410",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-05-01",
+      "batch_end_exclusive": "2013-06-01",
+      "rows_read": 2232,
+      "rows_inserted": 2232,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 240,
+      "run_id": "407A86D5-5347-41AE-9174-B4F51FA61410",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-05-01",
+      "batch_end_exclusive": "2013-06-01",
+      "rows_read": 28796,
+      "rows_inserted": 28796,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 241,
+      "run_id": "407A86D5-5347-41AE-9174-B4F51FA61410",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-05-01",
+      "batch_end_exclusive": "2013-06-01",
+      "rows_read": 31028,
+      "rows_inserted": 31028,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 242,
+      "run_id": "847DA3FD-801F-4946-9DF8-325ECDF4137F",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-06-01",
+      "batch_end_exclusive": "2013-07-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 243,
+      "run_id": "847DA3FD-801F-4946-9DF8-325ECDF4137F",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-06-01",
+      "batch_end_exclusive": "2013-07-01",
+      "rows_read": 2160,
+      "rows_inserted": 2160,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 244,
+      "run_id": "847DA3FD-801F-4946-9DF8-325ECDF4137F",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-06-01",
+      "batch_end_exclusive": "2013-07-01",
+      "rows_read": 28243,
+      "rows_inserted": 28243,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 245,
+      "run_id": "847DA3FD-801F-4946-9DF8-325ECDF4137F",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-06-01",
+      "batch_end_exclusive": "2013-07-01",
+      "rows_read": 30403,
+      "rows_inserted": 30403,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 246,
+      "run_id": "98724251-8EBA-40EC-B96A-037BC8312D17",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-07-01",
+      "batch_end_exclusive": "2013-08-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 247,
+      "run_id": "98724251-8EBA-40EC-B96A-037BC8312D17",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-07-01",
+      "batch_end_exclusive": "2013-08-01",
+      "rows_read": 2228,
+      "rows_inserted": 2228,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 248,
+      "run_id": "98724251-8EBA-40EC-B96A-037BC8312D17",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-07-01",
+      "batch_end_exclusive": "2013-08-01",
+      "rows_read": 29425,
+      "rows_inserted": 29425,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 249,
+      "run_id": "98724251-8EBA-40EC-B96A-037BC8312D17",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-07-01",
+      "batch_end_exclusive": "2013-08-01",
+      "rows_read": 31653,
+      "rows_inserted": 31653,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 250,
+      "run_id": "9A074968-97A0-4B38-8BD7-1DECCB2EC2F8",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-08-01",
+      "batch_end_exclusive": "2013-09-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 251,
+      "run_id": "9A074968-97A0-4B38-8BD7-1DECCB2EC2F8",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-08-01",
+      "batch_end_exclusive": "2013-09-01",
+      "rows_read": 2217,
+      "rows_inserted": 2217,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 252,
+      "run_id": "9A074968-97A0-4B38-8BD7-1DECCB2EC2F8",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-08-01",
+      "batch_end_exclusive": "2013-09-01",
+      "rows_read": 29327,
+      "rows_inserted": 29327,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 253,
+      "run_id": "9A074968-97A0-4B38-8BD7-1DECCB2EC2F8",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-08-01",
+      "batch_end_exclusive": "2013-09-01",
+      "rows_read": 31544,
+      "rows_inserted": 31544,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 254,
+      "run_id": "B0BCAF86-6E62-4077-A2D6-6C32317EF724",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-09-01",
+      "batch_end_exclusive": "2013-10-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 255,
+      "run_id": "B0BCAF86-6E62-4077-A2D6-6C32317EF724",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-09-01",
+      "batch_end_exclusive": "2013-10-01",
+      "rows_read": 2159,
+      "rows_inserted": 2159,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 256,
+      "run_id": "B0BCAF86-6E62-4077-A2D6-6C32317EF724",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-09-01",
+      "batch_end_exclusive": "2013-10-01",
+      "rows_read": 27574,
+      "rows_inserted": 27574,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 257,
+      "run_id": "B0BCAF86-6E62-4077-A2D6-6C32317EF724",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-09-01",
+      "batch_end_exclusive": "2013-10-01",
+      "rows_read": 29733,
+      "rows_inserted": 29733,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 258,
+      "run_id": "37BCA62D-33ED-4525-B3A0-CEE1C53F7160",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-10-01",
+      "batch_end_exclusive": "2013-11-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 259,
+      "run_id": "37BCA62D-33ED-4525-B3A0-CEE1C53F7160",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-10-01",
+      "batch_end_exclusive": "2013-11-01",
+      "rows_read": 2212,
+      "rows_inserted": 2212,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 260,
+      "run_id": "37BCA62D-33ED-4525-B3A0-CEE1C53F7160",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-10-01",
+      "batch_end_exclusive": "2013-11-01",
+      "rows_read": 28889,
+      "rows_inserted": 28889,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 261,
+      "run_id": "37BCA62D-33ED-4525-B3A0-CEE1C53F7160",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-10-01",
+      "batch_end_exclusive": "2013-11-01",
+      "rows_read": 31101,
+      "rows_inserted": 31101,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 262,
+      "run_id": "5B868B78-E52E-40E0-A87A-CE15013D35A8",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-11-01",
+      "batch_end_exclusive": "2013-12-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 263,
+      "run_id": "5B868B78-E52E-40E0-A87A-CE15013D35A8",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-11-01",
+      "batch_end_exclusive": "2013-12-01",
+      "rows_read": 2141,
+      "rows_inserted": 2141,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 264,
+      "run_id": "5B868B78-E52E-40E0-A87A-CE15013D35A8",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-11-01",
+      "batch_end_exclusive": "2013-12-01",
+      "rows_read": 27268,
+      "rows_inserted": 27268,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 265,
+      "run_id": "5B868B78-E52E-40E0-A87A-CE15013D35A8",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-11-01",
+      "batch_end_exclusive": "2013-12-01",
+      "rows_read": 29409,
+      "rows_inserted": 29409,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    },
+    {
+      "event_log_key": 266,
+      "run_id": "B1E68D43-21DE-44F3-84C2-E1266858300F",
+      "event_type_key": 1,
+      "status_key": 1,
+      "batch_start": "2013-12-01",
+      "batch_end_exclusive": "2014-01-01",
+      "message": "Bat dau Incremental Load theo thang"
+    },
+    {
+      "event_log_key": 267,
+      "run_id": "B1E68D43-21DE-44F3-84C2-E1266858300F",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-12-01",
+      "batch_end_exclusive": "2014-01-01",
+      "rows_read": 2144,
+      "rows_inserted": 2144,
+      "message": "weather: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 268,
+      "run_id": "B1E68D43-21DE-44F3-84C2-E1266858300F",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-12-01",
+      "batch_end_exclusive": "2014-01-01",
+      "rows_read": 28135,
+      "rows_inserted": 28135,
+      "message": "flights: rows_read la so dong trong batch, khong phai ca CSV"
+    },
+    {
+      "event_log_key": 269,
+      "run_id": "B1E68D43-21DE-44F3-84C2-E1266858300F",
+      "event_type_key": 2,
+      "status_key": 2,
+      "batch_start": "2013-12-01",
+      "batch_end_exclusive": "2014-01-01",
+      "rows_read": 30279,
+      "rows_inserted": 30279,
+      "message": "Commit hai bang va watermark thanh cong; dong da co duoc bo qua"
+    }
+  ]
+}

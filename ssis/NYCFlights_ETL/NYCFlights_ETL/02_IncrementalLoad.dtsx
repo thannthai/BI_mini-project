@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="02_IncrementalLoad"
   DTS:PackageType="5"
-  DTS:VersionBuild="51"
-  DTS:VersionGUID="{F26E238F-73C8-48D0-AA11-E3EED37CAFE3}">
+  DTS:VersionBuild="52"
+  DTS:VersionGUID="{6DC0ED30-D4E0-4970-B983-20DD73BFB0D2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -2506,30 +2506,6 @@
                       name="OLE DB Destination Input">
                       <inputColumns>
                         <inputColumn
-                          refId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[year]"
-                          cachedCodepage="1252"
-                          cachedDataType="str"
-                          cachedLength="64"
-                          cachedName="year"
-                          externalMetadataColumnId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[year]"
-                          lineageId="Package\Load Remaining Months\Load flights\Flat File Source.Outputs[Flat File Source Output].Columns[year]" />
-                        <inputColumn
-                          refId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[month]"
-                          cachedCodepage="1252"
-                          cachedDataType="str"
-                          cachedLength="64"
-                          cachedName="month"
-                          externalMetadataColumnId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[month]"
-                          lineageId="Package\Load Remaining Months\Load flights\Flat File Source.Outputs[Flat File Source Output].Columns[month]" />
-                        <inputColumn
-                          refId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[day]"
-                          cachedCodepage="1252"
-                          cachedDataType="str"
-                          cachedLength="64"
-                          cachedName="day"
-                          externalMetadataColumnId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day]"
-                          lineageId="Package\Load Remaining Months\Load flights\Flat File Source.Outputs[Flat File Source Output].Columns[day]" />
-                        <inputColumn
                           refId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[carrier]"
                           cachedCodepage="1252"
                           cachedDataType="str"
@@ -2633,6 +2609,24 @@
                           cachedName="tailnum_clean"
                           externalMetadataColumnId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[tailnum]"
                           lineageId="Package\Load Remaining Months\Load flights\Derived Column.Outputs[Derived Column Output].Columns[tailnum_clean]" />
+                        <inputColumn
+                          refId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[year_num]"
+                          cachedDataType="i2"
+                          cachedName="year_num"
+                          externalMetadataColumnId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[year]"
+                          lineageId="Package\Load Remaining Months\Load flights\Data Conversion.Outputs[Data Conversion Output].Columns[year_num]" />
+                        <inputColumn
+                          refId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[month_num]"
+                          cachedDataType="ui1"
+                          cachedName="month_num"
+                          externalMetadataColumnId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[month]"
+                          lineageId="Package\Load Remaining Months\Load flights\Data Conversion.Outputs[Data Conversion Output].Columns[month_num]" />
+                        <inputColumn
+                          refId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[day_num]"
+                          cachedDataType="ui1"
+                          cachedName="day_num"
+                          externalMetadataColumnId="Package\Load Remaining Months\Load flights\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day]"
+                          lineageId="Package\Load Remaining Months\Load flights\Data Conversion.Outputs[Data Conversion Output].Columns[day_num]" />
                       </inputColumns>
                       <externalMetadataColumns
                         isUsed="True">
@@ -5205,13 +5199,29 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164,42"
-          Id="Package\Read Next Month"
-          TopLeft="479.444444444444,33.1111111111112" />
-        <NodeLayout
           Size="168,42"
           Id="Package\Load Remaining Months\Begin Incremental"
           TopLeft="215.999999999999,117.888888888889" />
+        <NodeLayout
+          Size="148,42"
+          Id="Package\Load Remaining Months\Commit Batch"
+          TopLeft="442.11111111111,332.777777777779" />
+        <NodeLayout
+          Size="135,42"
+          Id="Package\Load Remaining Months\Load flights"
+          TopLeft="239.11111111111,332.777777777779" />
+        <NodeLayout
+          Size="146,42"
+          Id="Package\Load Remaining Months\Load weather"
+          TopLeft="7.99999999999955,232.88888888889" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Load Remaining Months\Prepare flights"
+          TopLeft="2.11111111111086,332.777777777779" />
+        <NodeLayout
+          Size="160,42"
+          Id="Package\Load Remaining Months\Prepare weather"
+          TopLeft="225.11111111111,228.777777777778" />
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint]"
           TopLeft="302.555555555555,159.888888888889">
@@ -5234,10 +5244,28 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="146,42"
-          Id="Package\Load Remaining Months\Load weather"
-          TopLeft="7.99999999999955,232.88888888889" />
+        <EdgeLayout
+          Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 1]"
+          TopLeft="374.111111111111,353.777777777779">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="67.9999999999999,0"
+              Start="0,0"
+              End="60.4999999999999,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="60.4999999999999,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 6]"
           TopLeft="225.11111111111,251.833333333334">
@@ -5282,14 +5310,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="160,42"
-          Id="Package\Load Remaining Months\Prepare weather"
-          TopLeft="225.11111111111,228.777777777778" />
-        <NodeLayout
-          Size="150,42"
-          Id="Package\Load Remaining Months\Prepare flights"
-          TopLeft="2.11111111111086,332.777777777779" />
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 8]"
           TopLeft="152.11111111111,353.777777777779">
@@ -5312,36 +5332,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="135,42"
-          Id="Package\Load Remaining Months\Load flights"
-          TopLeft="239.11111111111,332.777777777779" />
-        <EdgeLayout
-          Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 1]"
-          TopLeft="374.111111111111,353.777777777779">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="67.9999999999999,0"
-              Start="0,0"
-              End="60.4999999999999,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="60.4999999999999,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="148,42"
-          Id="Package\Load Remaining Months\Commit Batch"
-          TopLeft="442.11111111111,332.777777777779" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
@@ -5349,6 +5339,10 @@
           Size="595,473"
           Id="Package\Load Remaining Months"
           TopLeft="269.666666666667,107.666666666667" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Read Next Month"
+          TopLeft="479.444444444444,33.1111111111112" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="564.305555555555,75.1111111111112">
@@ -5392,13 +5386,17 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="177,42"
+          Id="Package\Load Remaining Months\Load flights\OLE DB Destination"
+          TopLeft="403,569" />
+        <NodeLayout
           Size="161,42"
           Id="Package\Load Remaining Months\Load flights\Data Conversion"
           TopLeft="413,419" />
         <NodeLayout
-          Size="177,42"
-          Id="Package\Load Remaining Months\Load flights\OLE DB Destination"
-          TopLeft="403,569" />
+          Size="176,42"
+          Id="Package\Load Remaining Months\Load flights\Flights Error Details"
+          TopLeft="758,418" />
         <NodeLayout
           Size="156,42"
           Id="Package\Load Remaining Months\Load flights\Flat File Source"
@@ -5408,6 +5406,10 @@
           Id="Package\Load Remaining Months\Load flights\Derived Column"
           TopLeft="414,336" />
         <NodeLayout
+          Size="167,42"
+          Id="Package\Load Remaining Months\Load flights\Save flights errors"
+          TopLeft="760,512" />
+        <NodeLayout
           Size="159,42"
           Id="Package\Load Remaining Months\Load flights\Conditional Split"
           TopLeft="412,253" />
@@ -5416,25 +5418,27 @@
           Id="Package\Load Remaining Months\Load flights\Row Count"
           TopLeft="430,499" />
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Flat File Source Output]"
-          TopLeft="491.25,179">
+          Id="Package\Load Remaining Months\Load flights.Paths[Data Conversion Error Output]"
+          TopLeft="574,439.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,74"
+              EndConnector="184,0"
               Start="0,0"
-              End="0,66.5">
+              End="176.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,66.5" />
+                    End="176.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="22.16361328125,5,132.1727734375,11.43359375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -5459,6 +5463,72 @@
             <mssgm:EdgeLabel
               BoundingBox="-32.87759765625,11.87548828125,65.7551953125,9.7490234375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Remaining Months\Load flights.Paths[Row Count Output 1]"
+          TopLeft="494,541">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28"
+              Start="0,0"
+              End="0,20.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Remaining Months\Load flights.Paths[Flat File Source Output]"
+          TopLeft="491.25,179">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74"
+              Start="0,0"
+              End="0,66.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,66.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
+          TopLeft="844.75,460">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -5505,87 +5575,24 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Row Count Output 1]"
-          TopLeft="494,541">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,28"
-              Start="0,0"
-              End="0,20.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,20.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="176,42"
-          Id="Package\Load Remaining Months\Load flights\Flights Error Details"
-          TopLeft="758,418" />
-        <NodeLayout
-          Size="167,42"
-          Id="Package\Load Remaining Months\Load flights\Save flights errors"
-          TopLeft="760,512" />
-        <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
-          TopLeft="844.75,460">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,52"
-              Start="0,0"
-              End="0,44.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,44.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Data Conversion Error Output]"
-          TopLeft="574,439.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="184,0"
-              Start="0,0"
-              End="176.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="176.5,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="22.16361328125,5,132.1727734375,11.43359375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\Load Remaining Months\Load flights\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Remaining Months\Load flights\Save flights errors">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -5810,19 +5817,6 @@
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load Remaining Months\Load weather\Save weather errors">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Remaining Months\Load flights\Save flights errors">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

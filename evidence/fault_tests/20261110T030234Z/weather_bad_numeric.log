@@ -1,0 +1,24 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  10:02:42 AM
+Error: 2026-11-10 10:02:44.35
+   Code: 0xC002F210
+   Source: Commit Batch Execute SQL Task
+   Description: Executing the query "EXEC meta.usp_commit_incremental ?, ?;" failed with the following error: "Batch counts differ from CSV controls; nothing was committed". Possible failure reasons: Problems with the query, "ResultSet" property not set correctly, parameters not set correctly, or connection not established correctly.
+End Error
+Warning: 2026-11-10 10:02:44.35
+   Code: 0x80019002
+   Source: Load Remaining Months
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (1) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+Warning: 2026-11-10 10:02:44.35
+   Code: 0x80019002
+   Source: 02_IncrementalLoad
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (1) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+DTExec: The package execution returned DTSER_FAILURE (1).
+Started:  10:02:42 AM
+Finished: 10:02:44 AM
+Elapsed:  1.407 seconds
