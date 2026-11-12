@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: nyc_staging
+    database: NYCFlightsBI
+    schema: staging
+    tables:
+      - name: airlines
+      - name: airports
+      - name: flights
+      - name: planes
+      - name: weather

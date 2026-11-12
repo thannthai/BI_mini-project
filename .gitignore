@@ -1,21 +1,48 @@
+```gitignore
+# Environment variables
 .env
-*.bak
-profiling_output.md
-.DS_Store
-__pycache__/
+.env.*
+!.env.example
 
-# TV1 local IDE, builds and temporary evidence
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# dbt generated files
+**/target/
+**/dbt_packages/
+**/logs/
+
+# IDE and local build files
 **/.vs/
+.vscode/
+.idea/
 **/bin/
 **/obj/
 *.dtproj.user
 *.suo
 *.user
-*.pyc
-.env.*
-!.env.example
-tmp/
-handoff/
-evidence/*_raw.json
+
+# Database local files
+*.bak
 *.mdf
 *.ldf
+
+# Temporary files
+tmp/
+*.tmp
+.DS_Store
+
+# Project-specific generated files
+profiling_output.md
+handoff/
+evidence/*_raw.json
+```

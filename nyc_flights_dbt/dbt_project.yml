@@ -1,0 +1,22 @@
+
+name: 'nyc_flights_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'nyc_flights_dbt'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  nyc_flights_dbt:
+    staging:
+      +materialized: view
+
+    marts:
+      +materialized: table

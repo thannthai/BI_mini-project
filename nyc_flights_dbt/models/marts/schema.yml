@@ -1,0 +1,155 @@
+
+version: 2
+
+models:
+  - name: dim_date
+    description: "Date dimension for scheduled NYC flights"
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_time_of_day
+    description: "24 scheduled departure hours"
+    columns:
+      - name: sched_dep_hour_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_airline
+    description: "Airline dimension"
+    columns:
+      - name: airline_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: carrier
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_airport
+    description: "Airport dimension with Unknown member"
+    columns:
+      - name: airport_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: faa
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_plane
+    description: "Aircraft dimension with age groups"
+    columns:
+      - name: plane_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tailnum
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_weather
+    description: "Hourly departure-airport weather"
+    columns:
+      - name: weather_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_flight_status
+    description: "Four flight status categories"
+    columns:
+      - name: flight_status_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_flight
+    description: "One row per scheduled flight"
+
+    columns:
+      - name: flight_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: sched_dep_hour_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time_of_day')
+                field: sched_dep_hour_key
+
+      - name: airline_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_airline')
+                field: airline_key
+
+      - name: origin_airport_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_airport')
+                field: airport_key
+
+      - name: dest_airport_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_airport')
+                field: airport_key
+
+      - name: plane_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_plane')
+                field: plane_key
+
+      - name: weather_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_weather')
+                field: weather_key
+
+      - name: flight_status_key
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+          - relationships:
+              arguments:
+                to: ref('dim_flight_status')
+                field: flight_status_key
