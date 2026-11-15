@@ -1,4 +1,3 @@
-```gitignore
 # Environment variables
 .env
 .env.*
@@ -8,6 +7,12 @@
 .venv/
 venv/
 env/
+.virtualenv/
+ENV/
+
+# Personal dbt connection settings
+profiles.yml
+profiles.yaml
 
 # Python cache
 __pycache__/
@@ -45,4 +50,3 @@ tmp/
 profiling_output.md
 handoff/
 evidence/*_raw.json
-```
