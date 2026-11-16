@@ -29,9 +29,11 @@ Nếu SQLCMD đã có trong PATH, bỏ `-SqlcmdPath`. Script chạy lần lượ
 | 2 | `sql/03_create_incremental_buffers.sql` | Hai bảng đệm batch |
 | 3 | `sql/04_incremental_procedures.sql` | Control counts theo tháng, Begin/Commit Incremental |
 | 4 | `sql/09_incremental_error_handler.sql` | Procedure ghi lỗi Incremental |
-| 5 | `sql/12_quality_audit_v2.sql` | Procedure audit v2 đúng R1–R5 của outline, cộng P1/P2 |
+| 5 | `sql/17_meta_extension_ddl.sql` | Bảng metadata của TV4 và cột audit mới trong `meta.event_log` |
+| 6 | `sql/18_meta_seed.sql` | Nạp quy tắc R1–R5 và các tham số metadata |
+| 7 | `sql/12_quality_audit_v2.sql` | Procedure audit R1–R5 gắn `rule_key`, cộng P1/P2 |
 
-Cũng có thể mở từng file trong SSMS và Execute theo thứ tự này. Setup chỉ tạo cấu trúc/procedure, chưa nạp CSV. Không chạy tất cả file SQL theo số thứ tự: file 05–06 phục vụ demo có reset dữ liệu, không thuộc setup thường ngày.
+Có thể mở từng file trong SSMS và Execute theo thứ tự trong bảng. Setup tạo cấu trúc, nạp metadata và cài procedure. Chạy `sql/21_check_meta_extension.sql` để kiểm tra metadata sau setup. File 05–06 dành cho demo reset dữ liệu.
 
 ## 3. Cấu hình SSIS trên máy mới
 
@@ -99,7 +101,7 @@ EXEC meta.usp_quality_audit
     @EmitJson = 1;
 ```
 
-Procedure v2 ghi 7 event VALIDATION vào `meta.event_log` (R1–R5 và P1–P2). Nếu cần liên kết với một lượt nạp cụ thể, truyền thêm `@RunIdText` là run_id thật của lượt đó; để trống sẽ tạo run_id audit riêng. Full Load đã có task Quality Audit tự gọi procedure trước Log Success; lệnh SQL trên dùng khi muốn audit lại thủ công. DB cũ chỉ cần Execute file 12 để nâng cấp; không cài lại file 11 legacy sau file 12.
+Procedure ghi 7 event `VALIDATION` có `event_category = 'DQ'`. R1–R5 lấy `rule_key` từ `meta.dq_rule` theo mã luật. P1/P2 có `rule_key = NULL`. Nếu có nhiều phiên bản cùng mở (`valid_to IS NULL`), procedure chọn phiên bản có `valid_from` mới nhất. Có thể truyền `@RunIdText` để liên kết với lượt nạp cụ thể. Bỏ trống tham số sẽ tạo run ID audit riêng. Full Load gọi procedure trước Log Success. Với DB cũ, chạy 17 → 18 → 12 để nâng cấp, rồi dùng 21 để kiểm tra metadata.
 
 Audit v2 đã đúng mã outline: R1 khóa NULL; R2 khóa trùng đủ 5 bảng; R3 lịch flights/weather, HHMM, độ ẩm và hướng gió; R4 gió >200 mph; R5 tham chiếu thiếu, gồm tailnum NULL. Tổng dòng và NULL profile tách riêng P1/P2. Snapshot thật có 30 PASS, 5 WARN, 0 FAIL trên 35 phép kiểm tra. WARN ở staging chỉ ghi nhận, không xóa chuyến bay; Status SUCCEEDED của event nghĩa phép kiểm tra đã chạy, phải đọc checks/result. Xem `docs/KIEM_THU_LOI_VA_AUDIT_V2.md` để chạy lại bài thử lỗi trên clone và đối chiếu bằng chứng.
 
@@ -132,7 +134,7 @@ Repo nhóm hiện đã theo dõi đủ 5 CSV gốc (file flights khoảng 31 MB)
 
 Mỗi thành viên clone code (đã gồm CSV) + setup DB + đổi Connection Managers + Full Load; audit tự chạy trong Full Load. Không thể dùng file `.dtsx` thay cho database; không thể chỉ gửi screenshot để người khác có dữ liệu. Nếu gửi `.bak`, hướng dẫn restore và đổi server trên máy nhận, đồng thời kiểm tra khả năng tương thích phiên bản SQL Server. Bản backup TV1 chỉ chứa staging/meta và snapshot demo, không được gọi là DW hoàn chỉnh của TV2.
 
-TV2 nhận schema contract trong `evidence/sql_handoff.json` và staging. TV4 mở rộng metadata dựa trên các bảng tối thiểu hiện có; thiết kế mở rộng có trong outline GitHub nhưng chưa được triển khai/tích hợp với metadata TV1; xem bảng đối chiếu. TV2 là người review phần TV1; cần chạy lại trên máy khác trước khi nghiệm thu cuối.
+TV2 nhận staging và hợp đồng schema trong `evidence/sql_handoff.json`. Phần metadata mở rộng đã được đưa vào setup và audit SSIS đã tra `rule_key` từ danh mục của TV4. TV2 review phần TV1 và chạy thử trên máy khác trước khi nghiệm thu cuối.
 
 ## 9. Sự cố thường gặp
 

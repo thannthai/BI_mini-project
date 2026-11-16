@@ -92,9 +92,11 @@ Data Conversion của Incremental weather đã đặt RedirectRow cho lỗi và 
 
 ## 5.6. Audit phía SSIS và hợp đồng metadata
 
-SQL setup tạo metadata tối thiểu; audit chất lượng dùng bảng `meta.event_log` hiện có để tránh tự đặt schema mở rộng của TV4. Kết quả chi tiết và schema contract xuất tại `evidence/sql_handoff.json`, `evidence/quality_audit.json`. Không coi các bảng `ds_*`, `data_mapping`, `dq_rule`, `dq_reject` hoặc audit dbt là đã được hoàn thành khi chưa có triển khai tương ứng.
+SQL setup cài metadata của TV4 và seed quy tắc trước khi cài `meta.usp_quality_audit`. Mỗi lượt audit ghi 7 event `VALIDATION` với `event_category = 'DQ'`. Các nhóm R1–R5 liên kết với `meta.dq_rule` qua `rule_key` của phiên bản còn mở. P1/P2 dùng khóa `NULL`.
 
-TV4 cần chốt migration metadata mở rộng và mapping R1–R5 sang rule_key chính thức. TV2 review staging, biến đổi DW và audit dbt. Audit v2 đã tự chạy từ Full Load và vẫn có thể chạy độc lập bằng SQL; chưa coi dbt reject/meta.dq_reject là hoàn thành.
+Trên bản restore `NYCFlightsBI_MetaTest2`, kiểm tra metadata đạt 19/19. Đối chiếu trước/sau cho thấy 168 dòng log cũ và trạng thái các luồng khớp nhau. Gọi procedure trực tiếp trên DB thử và `NYCFlightsBI` đều trả đúng 7 dòng log với khóa như trên. Hai lượt kiểm tra audit được rollback sau khi đọc kết quả.
+
+`meta.batch_control` điều khiển phạm vi và số dòng dự kiến của từng batch Incremental. `meta.ingest_error` lưu lỗi chuyển đổi trong lúc nạp CSV. TV2 dùng `meta.dq_reject` cho các dòng vi phạm luật bị loại tại dbt. TV4 phụ trách nạp danh mục bảng/cột và `data_mapping`.
 
 ## Bằng chứng và điều kiện nghiệm thu
 
@@ -106,4 +108,4 @@ TV4 cần chốt migration metadata mở rộng và mapping R1–R5 sang rule_ke
 - `evidence/config_audit.json`: kiểm kê CSV, SHA-256 và cấu hình package đọc từ file đã lưu.
 - Ảnh `evidence/06_incremental_noop_success.png`: lần chạy Incremental đã hoàn tất năm; không thay thế ảnh 12 batch.
 
-Cần bổ sung ảnh Control Flow/Data Flow rõ toàn bộ, tích hợp metadata mở rộng theo TV4, chạy lại từ setup trên máy thành viên và review của TV2. Audit R1–R5 và các bài thử lỗi weather/OnError/retry đã có bằng chứng. Chưa đánh dấu toàn bộ mảng TV1 nghiệm thu khi chưa có review nhóm.
+Cần bổ sung ảnh Control Flow/Data Flow rõ toàn bộ và chạy lại từ setup trên máy thành viên để TV2 review. Audit R1–R5 đã được đối chiếu với metadata của TV4. Các bài thử lỗi weather/OnError/retry đã có bằng chứng.

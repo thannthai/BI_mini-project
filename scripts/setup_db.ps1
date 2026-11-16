@@ -4,12 +4,14 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
-# Only schema/procedure setup. Never run snapshot/reset scripts automatically.
+# Install schema, seed metadata, then install the audit procedure.
 $setupFiles = @(
     '01_create_staging_meta.sql',
     '03_create_incremental_buffers.sql',
     '04_incremental_procedures.sql',
     '09_incremental_error_handler.sql',
+    '17_meta_extension_ddl.sql',
+    '18_meta_seed.sql',
     '12_quality_audit_v2.sql'
 )
 foreach ($setupFile in $setupFiles) {

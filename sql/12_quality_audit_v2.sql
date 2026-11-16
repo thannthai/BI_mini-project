@@ -1,6 +1,7 @@
 /* Audit v2 theo docs/report_outline.md:5.4. Không sửa log lịch sử.
    R1-R5 ghi nhận ở staging; hành động từ chối DW do dbt thực hiện.
    P1/P2 là kiểm tra snapshot bổ sung, không thay mã rule nghiệp vụ.
+   Cài sau 17_meta_extension_ddl.sql và 18_meta_seed.sql.
    Chạy sau Full Load hoặc sau khi đủ snapshot 2013, không chạy giữa các tháng.
 */
 USE NYCFlightsBI;
@@ -114,8 +115,9 @@ BEGIN
     -- SUCCESS của event nghĩa audit đã chạy; chất lượng nằm trong checks/result.
     BEGIN TRY
         BEGIN TRANSACTION;
-        INSERT INTO meta.event_log(run_id,package_key,event_type_key,status_key,message)
-        SELECT @RunId,@PackageKey,4,2,
+        INSERT INTO meta.event_log
+            (run_id,package_key,event_type_key,status_key,event_category,rule_key,message)
+        SELECT @RunId,@PackageKey,4,2,'DQ',dr.rule_key,
           (SELECT '2.0' AS audit_version,r.rule_code,
              CASE r.rule_code WHEN 'R1' THEN 'E' WHEN 'R2' THEN 'E' WHEN 'R4' THEN 'E'
                               WHEN 'R3' THEN 'W' WHEN 'R5' THEN 'W' ELSE 'PIPELINE' END AS rule_type,
@@ -123,7 +125,14 @@ BEGIN
              JSON_QUERY((SELECT q.check_name,q.observed,q.expected,q.result,q.detail FROM @Q q
                          WHERE q.rule_code=r.rule_code FOR JSON PATH)) AS checks
            FOR JSON PATH,WITHOUT_ARRAY_WRAPPER)
-        FROM (SELECT DISTINCT rule_code FROM @Q)r;
+        FROM (SELECT DISTINCT rule_code FROM @Q) AS r
+        OUTER APPLY (
+            SELECT TOP (1) d.rule_key
+            FROM meta.dq_rule AS d
+            WHERE r.rule_code IN ('R1','R2','R3','R4','R5')
+              AND d.rule_code=r.rule_code AND d.valid_to IS NULL
+            ORDER BY d.valid_from DESC, d.rule_key DESC
+        ) AS dr;
         COMMIT TRANSACTION;
     END TRY
     BEGIN CATCH
