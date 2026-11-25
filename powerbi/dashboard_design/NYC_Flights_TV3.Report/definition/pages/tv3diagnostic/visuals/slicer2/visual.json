@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer2",
   "position": {
     "x": 960,
     "y": 15,
     "z": 0,
-    "width": 450,
-    "height": 100
+    "height": 100,
+    "width": 450
   },
   "visual": {
     "visualType": "slicer",
@@ -26,7 +26,8 @@
                 }
               },
               "queryRef": "dim_origin_airport.origin_faa",
-              "nativeQueryRef": "origin_faa"
+              "nativeQueryRef": "origin_faa",
+              "active": true
             }
           ]
         }

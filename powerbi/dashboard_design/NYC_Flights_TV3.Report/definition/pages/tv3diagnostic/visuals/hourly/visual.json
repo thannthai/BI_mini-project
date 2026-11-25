@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "hourly",
   "position": {
     "x": 20,
     "y": 130,
     "z": 0,
-    "width": 680,
-    "height": 320
+    "height": 320,
+    "width": 680
   },
   "visual": {
     "visualType": "lineChart",
@@ -26,7 +26,8 @@
                 }
               },
               "queryRef": "dim_time_of_day.hour",
-              "nativeQueryRef": "hour"
+              "nativeQueryRef": "hour",
+              "active": true
             }
           ]
         },

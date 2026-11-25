@@ -286,6 +286,272 @@
           }
         ],
         "lineageTag": "edaa3ebc-10a2-4357-9928-83d588c5169d",
+        "measures": [
+          {
+            "name": "Total Flights",
+            "expression": "SUM(fact_flight[flight_count])",
+            "formatString": "#,0",
+            "lineageTag": "23349811-da1d-4914-acdc-2731f72aace7"
+          },
+          {
+            "name": "Valid Arrivals",
+            "expression": "COUNT(fact_flight[arr_delay_min])",
+            "formatString": "#,0",
+            "lineageTag": "377a2d49-9fc4-4c9a-8128-33bb3a112299"
+          },
+          {
+            "name": "On-Time Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[is_on_time] = TRUE()))",
+            "formatString": "#,0",
+            "lineageTag": "922c6aa0-bf59-497d-b518-810f90e6befd"
+          },
+          {
+            "name": "Late Arrivals",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[is_late] = TRUE()))",
+            "formatString": "#,0",
+            "lineageTag": "3a3e991e-5baa-4795-b2d5-6ee0b18526e2"
+          },
+          {
+            "name": "Cancelled Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[is_cancelled] = TRUE()))",
+            "formatString": "#,0",
+            "lineageTag": "8af7899d-43ca-4e5a-a45c-9a0b7b5ad633"
+          },
+          {
+            "name": "Valid Departures",
+            "expression": "COUNT(fact_flight[dep_delay_min])",
+            "formatString": "#,0",
+            "lineageTag": "2979caa5-21d2-496b-a4f5-d1ac770bd802"
+          },
+          {
+            "name": "Late Departures",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[dep_delay_min] >= 15))",
+            "formatString": "#,0",
+            "lineageTag": "455a8064-98be-4a68-ad3a-7e3da237de47"
+          },
+          {
+            "name": "On-Time Rate",
+            "expression": "DIVIDE([On-Time Flights] + 0, [Valid Arrivals])",
+            "formatString": "0.00%",
+            "lineageTag": "e95e291f-54bb-4b97-8c52-f9a01e1ffdce"
+          },
+          {
+            "name": "Late Arrival Rate",
+            "expression": "DIVIDE([Late Arrivals] + 0, [Valid Arrivals])",
+            "formatString": "0.00%",
+            "lineageTag": "331cfd55-bfbe-4780-8596-54d531156019"
+          },
+          {
+            "name": "Cancellation Rate",
+            "expression": "DIVIDE([Cancelled Flights] + 0, [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "fd9998a5-cfc7-491e-8346-59a41b4a728d"
+          },
+          {
+            "name": "Late Departure Rate",
+            "expression": "DIVIDE([Late Departures] + 0, [Valid Departures])",
+            "formatString": "0.00%",
+            "lineageTag": "4c0649e4-e904-4c6e-b920-8202ac3f4cf5"
+          },
+          {
+            "name": "Avg Arrival Delay",
+            "expression": "AVERAGE(fact_flight[arr_delay_min])",
+            "formatString": "0.00",
+            "lineageTag": "bf94c9e3-682e-4e4f-8732-e995499a0a9f"
+          },
+          {
+            "name": "Median Arrival Delay",
+            "expression": "MEDIAN(fact_flight[arr_delay_min])",
+            "formatString": "0.00",
+            "lineageTag": "69bce3ad-434b-4c69-945a-201d116c0141"
+          },
+          {
+            "name": "P95 Arrival Delay",
+            "expression": "PERCENTILE.INC(fact_flight[arr_delay_min], 0.95)",
+            "formatString": "0.00",
+            "lineageTag": "561b073f-5c78-4ce2-b192-2049aaad009a"
+          },
+          {
+            "name": "Abnormal Day",
+            "expression": "IF([Cancellation Rate] >= 0.10 || (NOT ISBLANK([On-Time Rate]) && [On-Time Rate] < 0.50), 1, 0)",
+            "formatString": "0",
+            "lineageTag": "eb72b991-5adf-4c12-b6e3-c772806d5a4d"
+          },
+          {
+            "name": "Rain Coverage",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in]))), [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "c7b375c5-f4c9-4d24-973f-40de44363ae7"
+          },
+          {
+            "name": "Visibility Coverage",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi]))), [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "2e39fd66-16b3-4672-b071-e61d098d1bd6"
+          },
+          {
+            "name": "Wind Coverage",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200)), [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "975863af-f30f-4bc5-85dd-aa8106e3b8f0"
+          },
+          {
+            "name": "New Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
+            "formatString": "#,0",
+            "lineageTag": "bd3311b4-0ba6-4202-b0c4-24c081427db2"
+          },
+          {
+            "name": "New Valid Arrivals",
+            "expression": "CALCULATE([Valid Arrivals], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
+            "formatString": "#,0",
+            "lineageTag": "b9db3e3c-b6ee-49ad-ae3f-01452db273a8"
+          },
+          {
+            "name": "New Late Arrival Rate",
+            "expression": "CALCULATE([Late Arrival Rate], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
+            "formatString": "0.00%",
+            "lineageTag": "5d3b7c4c-08c0-443a-8401-6cb7040b955f"
+          },
+          {
+            "name": "Old Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
+            "formatString": "#,0",
+            "lineageTag": "98358385-cfbc-44f4-990c-bab443485d22"
+          },
+          {
+            "name": "Old Valid Arrivals",
+            "expression": "CALCULATE([Valid Arrivals], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
+            "formatString": "#,0",
+            "lineageTag": "f85e30e6-510d-4859-a92e-a9d00face972"
+          },
+          {
+            "name": "Old Late Arrival Rate",
+            "expression": "CALCULATE([Late Arrival Rate], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
+            "formatString": "0.00%",
+            "lineageTag": "1422b72e-af0c-4e6d-b4d3-6da9afef1556"
+          },
+          {
+            "name": "Age Difference pp",
+            "expression": "IF([New Total Flights] >= 500 && [Old Total Flights] >= 500 && NOT ISBLANK([New Late Arrival Rate]) && NOT ISBLANK([Old Late Arrival Rate]), 100 * ([Old Late Arrival Rate] - [New Late Arrival Rate]))",
+            "formatString": "0.00",
+            "lineageTag": "52a46ce8-3579-41a8-99e8-e1c0d1a9ed19"
+          },
+          {
+            "name": "Age CI Margin pp",
+            "expression": "IF(NOT ISBLANK([Age Difference pp]), 195.9964 * SQRT(DIVIDE([New Late Arrival Rate] * (1 - [New Late Arrival Rate]), [New Valid Arrivals]) + DIVIDE([Old Late Arrival Rate] * (1 - [Old Late Arrival Rate]), [Old Valid Arrivals])))",
+            "formatString": "0.00",
+            "lineageTag": "860ee6bf-dfea-4c47-beb9-e84bbe930ec3"
+          },
+          {
+            "name": "Age CI Low pp",
+            "expression": "IF(NOT ISBLANK([Age Difference pp]), [Age Difference pp] - [Age CI Margin pp])",
+            "formatString": "0.00",
+            "lineageTag": "ea7c2dd8-f3cd-4ab9-a4ff-a665418dc855"
+          },
+          {
+            "name": "Age CI High pp",
+            "expression": "IF(NOT ISBLANK([Age Difference pp]), [Age Difference pp] + [Age CI Margin pp])",
+            "formatString": "0.00",
+            "lineageTag": "8db1e89c-c1ce-4076-b80b-c52de3ffa7bd"
+          },
+          {
+            "name": "Rain Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
+            "formatString": "#,0",
+            "lineageTag": "c31833c1-e24b-4da1-9051-53b28ddf9f60"
+          },
+          {
+            "name": "Rain Late Departure Rate",
+            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
+            "formatString": "0.00%",
+            "lineageTag": "c4ff29a0-84ca-437a-b01c-0f6bd135c91e"
+          },
+          {
+            "name": "Rain Cancellation Rate",
+            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
+            "formatString": "0.00%",
+            "lineageTag": "1f77f2c5-db7d-4989-83ad-8de8f8b3af00"
+          },
+          {
+            "name": "Rain Exposure Rate",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])), KEEPFILTERS(dim_weather[is_raining] = TRUE())) + 0, [Rain Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "d6742801-8eb2-4565-bc41-956181b2a7c0"
+          },
+          {
+            "name": "Visibility Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
+            "formatString": "#,0",
+            "lineageTag": "6880896c-9f6e-415c-a6c2-8d02a29f5fea"
+          },
+          {
+            "name": "Visibility Late Departure Rate",
+            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
+            "formatString": "0.00%",
+            "lineageTag": "f14cd6cc-75fa-4a9f-80b0-e6ca1cc04e67"
+          },
+          {
+            "name": "Visibility Cancellation Rate",
+            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
+            "formatString": "0.00%",
+            "lineageTag": "2e8b6b58-0680-4ed1-ba07-62dfa41106f8"
+          },
+          {
+            "name": "Visibility Exposure Rate",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])), KEEPFILTERS(dim_weather[is_low_visibility] = TRUE())) + 0, [Visibility Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "01d41192-da44-4924-aa97-a7cd9049ea5a"
+          },
+          {
+            "name": "Wind Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
+            "formatString": "#,0",
+            "lineageTag": "b032e365-313b-492c-843b-18564767f008"
+          },
+          {
+            "name": "Wind Late Departure Rate",
+            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
+            "formatString": "0.00%",
+            "lineageTag": "e86f205a-b78c-40b0-b460-4ecd984f8911"
+          },
+          {
+            "name": "Wind Cancellation Rate",
+            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
+            "formatString": "0.00%",
+            "lineageTag": "8114544d-fbd2-4c78-89e3-c59474990658"
+          },
+          {
+            "name": "Wind Exposure Rate",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200), KEEPFILTERS(dim_weather[is_strong_wind] = TRUE())) + 0, [Wind Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "d7c30bb5-6dcf-4a5a-ab6e-784eec39c126"
+          },
+          {
+            "name": "Eligible On-Time Rate",
+            "expression": "IF([Total Flights] >= 500, [On-Time Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "40171b9a-0b0e-4c7a-a9de-bf6751663d63"
+          },
+          {
+            "name": "Eligible Late Departure Rate",
+            "expression": "IF([Total Flights] >= 500, [Late Departure Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "ec240e64-b8e6-4a1f-b94f-cad2922d45d5"
+          },
+          {
+            "name": "Eligible Late Arrival Rate",
+            "expression": "IF([Total Flights] >= 500, [Late Arrival Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "3698adcc-1642-4097-8c6e-691ee7a7e28b"
+          },
+          {
+            "name": "Eligible Cancellation Rate",
+            "expression": "IF([Total Flights] >= 500, [Cancellation Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "41fdd20b-38e1-4c71-9c1c-3807044a936a"
+          }
+        ],
         "partitions": [
           {
             "name": "fact_flight",
@@ -301,228 +567,6 @@
               ],
               "type": "m"
             }
-          }
-        ],
-        "measures": [
-          {
-            "name": "Total Flights",
-            "expression": "SUM(fact_flight[flight_count])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Valid Arrivals",
-            "expression": "COUNT(fact_flight[arr_delay_min])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "On-Time Flights",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[is_on_time] = TRUE()))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Late Arrivals",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[is_late] = TRUE()))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Cancelled Flights",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[is_cancelled] = TRUE()))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Valid Departures",
-            "expression": "COUNT(fact_flight[dep_delay_min])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Late Departures",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(fact_flight[dep_delay_min] >= 15))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "On-Time Rate",
-            "expression": "DIVIDE([On-Time Flights] + 0, [Valid Arrivals])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Late Arrival Rate",
-            "expression": "DIVIDE([Late Arrivals] + 0, [Valid Arrivals])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Cancellation Rate",
-            "expression": "DIVIDE([Cancelled Flights] + 0, [Total Flights])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Late Departure Rate",
-            "expression": "DIVIDE([Late Departures] + 0, [Valid Departures])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Avg Arrival Delay",
-            "expression": "AVERAGE(fact_flight[arr_delay_min])",
-            "formatString": "0.00"
-          },
-          {
-            "name": "Median Arrival Delay",
-            "expression": "MEDIAN(fact_flight[arr_delay_min])",
-            "formatString": "0.00"
-          },
-          {
-            "name": "P95 Arrival Delay",
-            "expression": "PERCENTILE.INC(fact_flight[arr_delay_min], 0.95)",
-            "formatString": "0.00"
-          },
-          {
-            "name": "Abnormal Day",
-            "expression": "IF([Cancellation Rate] >= 0.10 || (NOT ISBLANK([On-Time Rate]) && [On-Time Rate] < 0.50), 1, 0)",
-            "formatString": "0"
-          },
-          {
-            "name": "Rain Coverage",
-            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in]))), [Total Flights])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Visibility Coverage",
-            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi]))), [Total Flights])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Wind Coverage",
-            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200)), [Total Flights])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "New Total Flights",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "New Valid Arrivals",
-            "expression": "CALCULATE([Valid Arrivals], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "New Late Arrival Rate",
-            "expression": "CALCULATE([Late Arrival Rate], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Old Total Flights",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Old Valid Arrivals",
-            "expression": "CALCULATE([Valid Arrivals], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Old Late Arrival Rate",
-            "expression": "CALCULATE([Late Arrival Rate], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Age Difference pp",
-            "expression": "IF([New Total Flights] >= 500 && [Old Total Flights] >= 500 && NOT ISBLANK([New Late Arrival Rate]) && NOT ISBLANK([Old Late Arrival Rate]), 100 * ([Old Late Arrival Rate] - [New Late Arrival Rate]))",
-            "formatString": "0.00"
-          },
-          {
-            "name": "Age CI Margin pp",
-            "expression": "IF(NOT ISBLANK([Age Difference pp]), 195.9964 * SQRT(DIVIDE([New Late Arrival Rate] * (1 - [New Late Arrival Rate]), [New Valid Arrivals]) + DIVIDE([Old Late Arrival Rate] * (1 - [Old Late Arrival Rate]), [Old Valid Arrivals])))",
-            "formatString": "0.00"
-          },
-          {
-            "name": "Age CI Low pp",
-            "expression": "IF(NOT ISBLANK([Age Difference pp]), [Age Difference pp] - [Age CI Margin pp])",
-            "formatString": "0.00"
-          },
-          {
-            "name": "Age CI High pp",
-            "expression": "IF(NOT ISBLANK([Age Difference pp]), [Age Difference pp] + [Age CI Margin pp])",
-            "formatString": "0.00"
-          },
-          {
-            "name": "Rain Total Flights",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Rain Late Departure Rate",
-            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Rain Cancellation Rate",
-            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Rain Exposure Rate",
-            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])), KEEPFILTERS(dim_weather[is_raining] = TRUE())) + 0, [Rain Total Flights])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Visibility Total Flights",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Visibility Late Departure Rate",
-            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Visibility Cancellation Rate",
-            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Visibility Exposure Rate",
-            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])), KEEPFILTERS(dim_weather[is_low_visibility] = TRUE())) + 0, [Visibility Total Flights])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Wind Total Flights",
-            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Wind Late Departure Rate",
-            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Wind Cancellation Rate",
-            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Wind Exposure Rate",
-            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200), KEEPFILTERS(dim_weather[is_strong_wind] = TRUE())) + 0, [Wind Total Flights])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Eligible On-Time Rate",
-            "expression": "IF([Total Flights] >= 500, [On-Time Rate])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Eligible Late Departure Rate",
-            "expression": "IF([Total Flights] >= 500, [Late Departure Rate])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Eligible Late Arrival Rate",
-            "expression": "IF([Total Flights] >= 500, [Late Arrival Rate])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Eligible Cancellation Rate",
-            "expression": "IF([Total Flights] >= 500, [Cancellation Rate])",
-            "formatString": "0.00%"
           }
         ]
       },
@@ -606,9 +650,9 @@
             "name": "month_name",
             "dataType": "string",
             "lineageTag": "e2ad26aa-9958-4a2f-b2cf-1b7afc1d4420",
+            "sortByColumn": "month",
             "sourceColumn": "month_name",
-            "summarizeBy": "none",
-            "sortByColumn": "month"
+            "summarizeBy": "none"
           },
           {
             "name": "day_of_month",

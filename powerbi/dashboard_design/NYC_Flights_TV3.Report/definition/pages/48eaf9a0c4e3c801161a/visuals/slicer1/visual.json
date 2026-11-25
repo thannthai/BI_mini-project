@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer1",
   "position": {
     "x": 490,
     "y": 15,
     "z": 0,
-    "width": 450,
-    "height": 100
+    "height": 100,
+    "width": 450
   },
   "visual": {
     "visualType": "slicer",
@@ -26,11 +26,19 @@
                 }
               },
               "queryRef": "dim_airline.carrier",
-              "nativeQueryRef": "carrier"
+              "nativeQueryRef": "carrier",
+              "active": true
             }
           ]
         }
       }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -54,5 +62,23 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "037699344e76a2b93efe",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_airline"
+              }
+            },
+            "Property": "carrier"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

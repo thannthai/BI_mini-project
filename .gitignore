@@ -47,6 +47,8 @@ tmp/
 .DS_Store
 
 # Project-specific generated files
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
 profiling_output.md
 handoff/
 evidence/*_raw.json

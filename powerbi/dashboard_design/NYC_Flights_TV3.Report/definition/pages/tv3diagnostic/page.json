@@ -4,5 +4,46 @@
   "displayName": "Diagnostic",
   "displayOption": "FitToPage",
   "height": 1250,
-  "width": 1440
+  "width": 1440,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "34965200ef591b3420eb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "full_date"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "261ce7d8720be4bcb33f",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "4314b99c6f883a954b13",
+        "boundFilter": "34965200ef591b3420eb",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "full_date"
+          }
+        }
+      }
+    ]
+  }
 }
