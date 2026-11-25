@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "hourly",
+  "position": {
+    "x": 20,
+    "y": 130,
+    "z": 0,
+    "width": 680,
+    "height": 320
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_time_of_day"
+                    }
+                  },
+                  "Property": "hour"
+                }
+              },
+              "queryRef": "dim_time_of_day.hour",
+              "nativeQueryRef": "hour"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_origin_airport"
+                    }
+                  },
+                  "Property": "origin_faa"
+                }
+              },
+              "queryRef": "dim_origin_airport.origin_faa",
+              "nativeQueryRef": "origin_faa"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Eligible Late Departure Rate"
+                }
+              },
+              "queryRef": "fact_flight.Eligible Late Departure Rate",
+              "nativeQueryRef": "Eligible Late Departure Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'H1 | Departure delay by scheduled hour'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

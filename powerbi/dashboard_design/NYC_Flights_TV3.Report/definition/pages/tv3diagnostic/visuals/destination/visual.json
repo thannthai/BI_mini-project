@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "destination",
+  "position": {
+    "x": 1065,
+    "y": 130,
+    "z": 0,
+    "width": 335,
+    "height": 320
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_dest_airport"
+                    }
+                  },
+                  "Property": "dest_faa"
+                }
+              },
+              "queryRef": "dim_dest_airport.dest_faa",
+              "nativeQueryRef": "dest_faa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Eligible Late Arrival Rate"
+                }
+              },
+              "queryRef": "fact_flight.Eligible Late Arrival Rate",
+              "nativeQueryRef": "Eligible Late Arrival Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q5 | Late arrivals by destination'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

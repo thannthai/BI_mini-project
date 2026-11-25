@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "NYC_Flights_DW"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "23e98763-7cc4-4912-87f7-4a98c7ca2791"
+  }
+}

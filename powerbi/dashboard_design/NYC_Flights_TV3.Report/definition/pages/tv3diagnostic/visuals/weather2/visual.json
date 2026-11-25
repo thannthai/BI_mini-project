@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "weather2",
+  "position": {
+    "x": 952,
+    "y": 465,
+    "z": 0,
+    "width": 448,
+    "height": 235
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_weather"
+                    }
+                  },
+                  "Property": "is_strong_wind"
+                }
+              },
+              "queryRef": "dim_weather.is_strong_wind",
+              "nativeQueryRef": "is_strong_wind"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Wind Total Flights"
+                }
+              },
+              "queryRef": "fact_flight.Wind Total Flights",
+              "nativeQueryRef": "Wind Total Flights"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Wind Late Departure Rate"
+                }
+              },
+              "queryRef": "fact_flight.Wind Late Departure Rate",
+              "nativeQueryRef": "Wind Late Departure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Wind Cancellation Rate"
+                }
+              },
+              "queryRef": "fact_flight.Wind Cancellation Rate",
+              "nativeQueryRef": "Wind Cancellation Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'H2 | Strong wind'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
