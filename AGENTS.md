@@ -27,3 +27,7 @@ Run `dbt test` against built models. Add generic checks such as `unique` and `no
 Commit each completed, verified change on the current branch before ending the task. Keep commits focused, stage only files related to the change, and leave local caches, credentials, and unrelated work out of the commit.
 
 Use concise, action-oriented subjects. History includes `Add origin and destination airport dimensions` and scoped prefixes such as `feat(meta):`. In pull requests, describe affected pipeline stages, link related issues when available, and include validation results or relevant logs.
+
+## Flag Issues in Requests
+
+If a request contains a mistake, likely misunderstanding, conflicting instructions, or a concrete risk, tell the user promptly. Identify the issue, explain its likely impact, and suggest a correction or safer approach. Continue independent work where possible. Ask for clarification before taking a step if the unresolved issue could materially change the outcome or make the action unsafe.
