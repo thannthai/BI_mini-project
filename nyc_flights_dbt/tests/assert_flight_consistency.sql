@@ -13,8 +13,9 @@ FROM {{ ref('fact_flight') }}
 WHERE
     flight_count <> 1
 
-    OR has_arrival_data
-       <> is_on_time + is_late
+    OR CAST(has_arrival_data AS INT)
+       <> CAST(is_on_time AS INT)
+          + CAST(is_late AS INT)
 
     OR (
         is_cancelled = 1
