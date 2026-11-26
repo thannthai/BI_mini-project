@@ -94,6 +94,8 @@ Data Conversion của Incremental weather đã đặt RedirectRow cho lỗi và 
 
 SQL setup cài metadata của TV4 và seed quy tắc trước khi cài `meta.usp_quality_audit`. Mỗi lượt audit ghi 7 event `VALIDATION` với `event_category = 'DQ'`. Các nhóm R1–R5 liên kết với `meta.dq_rule` qua `rule_key` của phiên bản còn mở. P1/P2 dùng khóa `NULL`.
 
+Audit R4 đọc khóa và ngưỡng gió từ cùng phiên bản luật đang hoạt động, ghi ngưỡng đã dùng (`threshold_mph`) và số dòng vượt ngưỡng (`observed`) vào log. Trên `NYCFlightsBI_MetaTest2`, cùng bộ dữ liệu cho 1 dòng vượt 200 mph và 5 dòng vượt 40 mph. File `sql/demo_r4_threshold.sql` chạy hai lượt trong một giao dịch rồi rollback. Nếu thiếu luật đang hoạt động hoặc ngưỡng không hợp lệ, procedure báo lỗi cấu hình.
+
 Trên bản restore `NYCFlightsBI_MetaTest2`, kiểm tra metadata đạt 19/19. Đối chiếu trước/sau cho thấy 168 dòng log cũ và trạng thái các luồng khớp nhau. Gọi procedure trực tiếp trên DB thử và `NYCFlightsBI` đều trả đúng 7 dòng log với khóa như trên. Hai lượt kiểm tra audit được rollback sau khi đọc kết quả.
 
 `meta.batch_control` điều khiển phạm vi và số dòng dự kiến của từng batch Incremental. `meta.ingest_error` lưu lỗi chuyển đổi trong lúc nạp CSV. TV2 dùng `meta.dq_reject` cho các dòng vi phạm luật bị loại tại dbt. TV4 phụ trách nạp danh mục bảng/cột và `data_mapping`.

@@ -82,6 +82,8 @@ Nếu DTExec không ở đường dẫn mặc định, truyền `-DtexecPath` tr
 
 ## 5. Kiểm tra và audit sau nạp
 
+**Demo R4 trên máy Đạt.** Trong SSMS, kết nối tới `.\BI_LAB`, mở `sql/demo_r4_threshold.sql` trong cửa sổ query mới và nhấn **F5** cho toàn bộ file. Database thử `NYCFlightsBI_MetaTest2` cần có staging đủ năm 2013, metadata và procedure của file 12 đã cập nhật. R4 đọc ngưỡng từ phiên bản đang hoạt động trong `meta.dq_rule`. Kết quả đầu tiên lấy từ log của hai lượt audit: ở 200 mph có 1 dòng vượt ngưỡng, ở 40 mph có 5 dòng. Kết quả thứ hai xác nhận ngưỡng đã về 200 và số event demo còn lại bằng 0 sau rollback. Ngưỡng 40 mph chỉ phục vụ thử nghiệm.
+
 Chạy `sql/02_check_staging.sql`. Số dòng kỳ vọng:
 
 | Bảng | Số dòng |

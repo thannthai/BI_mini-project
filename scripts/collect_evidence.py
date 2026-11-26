@@ -18,7 +18,10 @@ assert quality.get('audit_version') == '2.0', 'Install sql/12_quality_audit_v2.s
 assert {r['rule_code'] for r in quality['checks']} == {'R1','R2','R3','R4','R5','P1','P2'}
 assert len([r for r in quality['checks'] if r['rule_code']=='R1']) == 5
 assert len([r for r in quality['checks'] if r['rule_code']=='R2']) == 5
-assert next(r['observed'] for r in quality['checks'] if r['check_name']=='wind_speed_above_200') == 1
+r4, = (r for r in quality['checks'] if r['rule_code'] == 'R4')
+if r4.get('threshold_mph', 200) == 200:  # Older v2 exports used a fixed 200 mph.
+    assert r4['observed'] == 1
+assert r4['result'] == ('WARN' if r4['observed'] else 'PASS')
 assert all(r['actual_rows'] == r['expected_rows'] for r in handoff['row_counts'])
 assert len(handoff['monthly_counts']) == 12
 assert all(r['actual_weather'] == r['expected_weather'] and

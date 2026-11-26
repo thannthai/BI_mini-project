@@ -20,6 +20,18 @@ BEGIN
     DECLARE @PackageKey INT=(SELECT package_key FROM meta.package WHERE package_name=@PackageName);
     IF @RunId IS NULL OR @PackageKey IS NULL
         THROW 50501,'Quality audit requires a valid RunId and registered package',1;
+
+    DECLARE @R4Key INT, @R4ThresholdText VARCHAR(50), @R4Threshold FLOAT;
+    SELECT TOP (1) @R4Key=rule_key, @R4ThresholdText=LTRIM(RTRIM(threshold))
+    FROM meta.dq_rule
+    WHERE rule_code='R4' AND [status]='A' AND valid_to IS NULL
+      AND valid_from<=CONVERT(DATE,@CheckedAt)
+    ORDER BY valid_from DESC, rule_key DESC;
+    IF @R4Key IS NULL
+        THROW 50502,'No active R4 wind-speed rule is in effect',1;
+    SET @R4Threshold=TRY_CONVERT(FLOAT,NULLIF(@R4ThresholdText,''));
+    IF @R4Threshold IS NULL OR @R4Threshold<0 OR @R4ThresholdText NOT LIKE '%[0-9]%'
+        THROW 50503,'R4 threshold must be a non-negative numeric wind speed in mph',1;
     DECLARE @Q TABLE(rule_code VARCHAR(2),check_name VARCHAR(100),observed BIGINT,
                      expected BIGINT NULL,result VARCHAR(10),detail NVARCHAR(1000));
 
@@ -70,9 +82,9 @@ BEGIN
       FROM staging.weather WHERE wind_dir<0 OR wind_dir>360;
 
     INSERT INTO @Q
-    SELECT 'R4','wind_speed_above_200',COUNT_BIG(*),0,'PASS',
-      N'Ngưỡng outline: >200 mph; staging giữ dòng, dbt từ chối khỏi DW và ghi dq_reject'
-      FROM staging.weather WHERE wind_speed>200;
+    SELECT 'R4',CONCAT('wind_speed_above_',@R4ThresholdText),COUNT_BIG(*),0,'PASS',
+      CONCAT(N'Tốc độ gió vượt ',@R4ThresholdText,N' mph. Giữ dòng trong staging để đối chiếu.')
+      FROM staging.weather WHERE wind_speed>@R4Threshold;
 
     INSERT INTO @Q
     SELECT 'R5','missing_weather_reference',COUNT_BIG(*),0,'PASS',N'Giữ chuyến bay; nối origin + time_hour UTC'
@@ -117,19 +129,20 @@ BEGIN
         BEGIN TRANSACTION;
         INSERT INTO meta.event_log
             (run_id,package_key,event_type_key,status_key,event_category,rule_key,message)
-        SELECT @RunId,@PackageKey,4,2,'DQ',dr.rule_key,
+        SELECT @RunId,@PackageKey,4,2,'DQ',CASE WHEN r.rule_code='R4' THEN @R4Key ELSE dr.rule_key END,
           (SELECT '2.0' AS audit_version,r.rule_code,
              CASE r.rule_code WHEN 'R1' THEN 'E' WHEN 'R2' THEN 'E' WHEN 'R4' THEN 'E'
                               WHEN 'R3' THEN 'W' WHEN 'R5' THEN 'W' ELSE 'PIPELINE' END AS rule_type,
              CASE WHEN r.rule_code IN ('R1','R2','R4') THEN 'R' ELSE 'A' END AS dw_action,
-             JSON_QUERY((SELECT q.check_name,q.observed,q.expected,q.result,q.detail FROM @Q q
+             JSON_QUERY((SELECT q.check_name,q.observed,q.expected,q.result,q.detail,
+                                CASE WHEN q.rule_code='R4' THEN @R4Threshold END AS threshold_mph FROM @Q q
                          WHERE q.rule_code=r.rule_code FOR JSON PATH)) AS checks
            FOR JSON PATH,WITHOUT_ARRAY_WRAPPER)
         FROM (SELECT DISTINCT rule_code FROM @Q) AS r
         OUTER APPLY (
             SELECT TOP (1) d.rule_key
             FROM meta.dq_rule AS d
-            WHERE r.rule_code IN ('R1','R2','R3','R4','R5')
+            WHERE r.rule_code IN ('R1','R2','R3','R5')
               AND d.rule_code=r.rule_code AND d.valid_to IS NULL
             ORDER BY d.valid_from DESC, d.rule_key DESC
         ) AS dr;
@@ -143,7 +156,8 @@ BEGIN
       SELECT '2.0' AS audit_version,'docs/report_outline.md:5.4' AS rule_contract,
              CONVERT(VARCHAR(36),@RunId) AS audit_run_id,@PackageName AS package_name,
              CONVERT(VARCHAR(33),@CheckedAt,126) AS checked_at_utc,
-             JSON_QUERY((SELECT rule_code,check_name,observed,expected,result,detail
+             JSON_QUERY((SELECT rule_code,check_name,observed,expected,result,detail,
+                                CASE WHEN rule_code='R4' THEN @R4Threshold END AS threshold_mph
                          FROM @Q ORDER BY rule_code,check_name FOR JSON PATH)) AS checks
       FOR JSON PATH,WITHOUT_ARRAY_WRAPPER;
 END;
