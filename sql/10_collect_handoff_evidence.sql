@@ -89,7 +89,9 @@ SELECT
          (SELECT COUNT_BIG(*) FROM meta.ingest_error i WHERE i.run_id=s.run_id) AS conversion_error_rows
   FROM meta.package p
   OUTER APPLY(SELECT TOP(1) run_id,event_at_utc FROM meta.event_log l
-              WHERE l.package_key=p.package_key AND l.event_type_key=1 ORDER BY l.event_log_key DESC) s
+              WHERE l.package_key=p.package_key AND l.event_type_key=1
+                AND (p.package_name<>'02_IncrementalLoad.dtsx' OR l.batch_start IS NOT NULL)
+              ORDER BY l.event_log_key DESC) s
   OUTER APPLY(SELECT TOP(1) event_at_utc,status_key FROM meta.event_log l
               WHERE l.run_id=s.run_id AND l.package_key=p.package_key AND l.event_type_key=2
                 AND l.data_flow_key IS NULL ORDER BY l.event_log_key DESC) e

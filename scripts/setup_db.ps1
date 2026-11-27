@@ -12,7 +12,8 @@ $setupFiles = @(
     '09_incremental_error_handler.sql',
     '17_meta_extension_ddl.sql',
     '18_meta_seed.sql',
-    '12_quality_audit_v2.sql'
+    '12_quality_audit_v2.sql',
+    '22_sync_reference_data.sql'
 )
 foreach ($setupFile in $setupFiles) {
     Write-Host "Installing $setupFile"

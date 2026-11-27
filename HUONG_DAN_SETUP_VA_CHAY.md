@@ -32,6 +32,7 @@ Nếu SQLCMD đã có trong PATH, bỏ `-SqlcmdPath`. Script chạy lần lượ
 | 5 | `sql/17_meta_extension_ddl.sql` | Bảng metadata của TV4 và cột audit mới trong `meta.event_log` |
 | 6 | `sql/18_meta_seed.sql` | Nạp quy tắc R1–R5 và các tham số metadata |
 | 7 | `sql/12_quality_audit_v2.sql` | Procedure audit R1–R5 gắn `rule_key`, cộng P1/P2 |
+| 8 | `sql/22_sync_reference_data.sql` | Đồng bộ Incremental cho airlines, airports và planes |
 
 Có thể mở từng file trong SSMS và Execute theo thứ tự trong bảng. Setup tạo cấu trúc, nạp metadata và cài procedure. Chạy `sql/21_check_meta_extension.sql` để kiểm tra metadata sau setup. File 05–06 dành cho demo reset dữ liệu.
 
@@ -80,6 +81,46 @@ Package đọc LSET để xác định tháng tiếp theo, nạp weather trướ
 
 Nếu DTExec không ở đường dẫn mặc định, truyền `-DtexecPath` trỏ đến runtime cùng phiên bản phù hợp. Log từng lần chạy nằm trong `evidence/runs`; `latest_run.json` ghi exit code. Mã 0 là package thành công, không đồng nghĩa không còn warning.
 
+### Đặt lịch Incremental cho cả năm bảng
+
+Mở PowerShell tại thư mục dự án. Trên database đã setup trước đây, mở file `sql/22_sync_reference_data.sql` trong SSMS, chọn đúng database đích rồi chạy toàn bộ file. SQL Server và tài khoản chạy task cần đọc được thư mục CSV, tài khoản chạy cần quyền thực thi procedure, đọc bằng BULK INSERT và ghi staging.
+
+```powershell
+.\scripts\register_incremental_schedule.ps1 -At '07:00'
+Get-ScheduledTaskInfo -TaskName 'NYCFlightsBI ETL - NYCFlightsBI'
+```
+
+Task dùng tài khoản Windows đang đăng nhập, theo giờ của máy. Để chạy ngay, mở **Task Scheduler → Task Scheduler Library → NYCFlightsBI ETL - NYCFlightsBI → Run**. Trong **Triggers** xem giờ chạy. Trong **Last Run Result**, `0x0` là thành công. Log mới nhất nằm trong `logs/incremental/NYCFlightsBI/latest.json` và trỏ tới file log chi tiết. Có thể **Disable** task từ Task Scheduler để tạm dừng lịch.
+
+Task gọi `scripts/run_incremental_etl.ps1` để chạy `02_IncrementalLoad.dtsx` qua DTExec. Trong Control Flow, **Read Next Month** đọc checkpoint và **Load Remaining Months** chứa trực tiếp cả năm task nạp. Ở vòng đầu, **Load airlines**, **Load airports** và **Load planes** lần lượt gọi `meta.usp_sync_reference_data` theo khóa `carrier`, `faa` và `tailnum`. Từng task ghi số dòng đọc, thêm và `rows_updated` trong JSON `message` của `meta.event_log`. **Load weather** và **Load flights** chạy từng tháng đến giới hạn `ThroughMonth`. Nếu checkpoint đã qua giới hạn, package vẫn vào vòng đầu để đồng bộ ba danh mục, rồi kết thúc lượt chạy.
+
+Để chạy ngay, bấm **Execute Package** trong Visual Studio hoặc dùng `.\scripts\run_incremental_etl.ps1`. Trong Visual Studio, đặt biến `User::ReferenceDataRoot` trỏ tới thư mục chứa ba CSV danh mục trên máy. Phần weather và flights dùng các Flat File Connection Managers như trước. Runner dùng `-DataRoot` cho cả năm CSV và tự truyền biến này.
+
+### Demo nạp hai lượt 6 tháng
+
+Dùng một database demo bắt đầu từ checkpoint `2013-01-01`. Trong Visual Studio, mở package Incremental, chọn **SSIS → Variables** và đặt `User::ThroughMonth` bằng **6** cho lượt đầu. Checkpoint của flights và weather dừng ở **2013-07-01**. Đổi `ThroughMonth` thành **12** cho lượt thứ hai. Package đọc lại checkpoint, chạy từ tháng 7 và dừng ở **2014-01-01**. Mỗi lượt đồng bộ ba bảng danh mục một lần và mỗi tháng vẫn được kiểm tra rồi commit riêng.
+
+```powershell
+.\scripts\run_incremental_etl.ps1 -Database NYCFlightsBI_SplitDemo -ThroughMonth 6
+.\scripts\run_incremental_etl.ps1 -Database NYCFlightsBI_SplitDemo -ThroughMonth 12
+```
+
+Trên máy Đạt, `NYCFlightsBI_SplitDemo` đã được dựng để demo. Chạy từng lệnh rồi xem checkpoint và số dòng trong SSMS. Nếu demo trực tiếp từ Visual Studio trên DB này, đổi **cả hai** Connection Managers SQL sang `NYCFlightsBI_SplitDemo` trước khi chạy. Kiểm chứng trên nguồn 2013 cho **166.158 chuyến và 13.014 dòng thời tiết sau tháng 6**, sau tháng 12 là **336.776 chuyến và 26.115 dòng thời tiết**. Scheduler dùng mặc định `ThroughMonth = 12`.
+
+```sql
+USE NYCFlightsBI_SplitDemo;
+SELECT flow_name, lset, last_rows_inserted
+FROM meta.data_flow
+WHERE load_mode = 'INCREMENTAL'
+ORDER BY flow_name;
+
+SELECT 'airlines' AS table_name, COUNT_BIG(*) AS total FROM staging.airlines
+UNION ALL SELECT 'airports', COUNT_BIG(*) FROM staging.airports
+UNION ALL SELECT 'planes', COUNT_BIG(*) FROM staging.planes
+UNION ALL SELECT 'weather', COUNT_BIG(*) FROM staging.weather
+UNION ALL SELECT 'flights', COUNT_BIG(*) FROM staging.flights;
+```
+
 ## 5. Kiểm tra và audit sau nạp
 
 **Demo R4 trên máy Đạt.** Trong SSMS, kết nối tới `.\BI_LAB`, mở `sql/demo_r4_threshold.sql` trong cửa sổ query mới và nhấn **F5** cho toàn bộ file. Database thử `NYCFlightsBI_MetaTest2` cần có staging đủ năm 2013, metadata và procedure của file 12 đã cập nhật. R4 đọc ngưỡng từ phiên bản đang hoạt động trong `meta.dq_rule`. Kết quả đầu tiên lấy từ log của hai lượt audit: ở 200 mph có 1 dòng vượt ngưỡng, ở 40 mph có 5 dòng. Kết quả thứ hai xác nhận ngưỡng đã về 200 và số event demo còn lại bằng 0 sau rollback. Ngưỡng 40 mph chỉ phục vụ thử nghiệm.
@@ -125,7 +166,7 @@ Audit v2 đã đúng mã outline: R1 khóa NULL; R2 khóa trùng đủ 5 bảng;
 - `time_hour` là thời điểm UTC lưu bằng DATETIME2 không kèm timezone; `year/month/day/hour` của nguồn là lịch địa phương New York. Nối flights–weather theo `origin,time_hour`; không tự cộng/trừ cố định vài giờ vì có DST.
 - HHMM 2400 được giữ nguyên. Staging giữ outlier gió; TV2 xử lý theo quy tắc đã chốt ở lớp biến đổi, giữ khả năng truy vết.
 - Khi thiếu weather/plane/airport lookup: giữ chuyến bay, dùng Unknown/cờ độ phủ ở DW; không inner join làm mất chuyến. Công bố mẫu phân tích đủ dữ liệu.
-- Incremental hiện là insert-if-missing cho snapshot 2013 cố định; không xử lý update/delete như CDC. Nguồn thay đổi phải khảo sát lại, cập nhật batch controls và quyết định chiến lược reload/upsert.
+- Luồng weather và flights thêm các khóa còn thiếu theo 12 tháng của snapshot 2013. Ba bảng danh mục thêm hoặc cập nhật theo khóa và giữ các khóa vắng trong CSV.
 - Buffer dùng chung, chỉ chạy một pipeline tại một thời điểm.
 
 ## 8. Chia sẻ với nhóm

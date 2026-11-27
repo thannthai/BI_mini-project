@@ -1,4 +1,4 @@
-﻿<?xml version="1.0"?>
+<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="11/9/2026 12:56:36 PM"
@@ -7,12 +7,12 @@
   DTS:CreatorName="YUNO\vando"
   DTS:DTSID="{DAA55EA3-3AFD-4F84-800E-0BD8191771BF}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
   DTS:LocaleID="1033"
   DTS:ObjectName="02_IncrementalLoad"
   DTS:PackageType="5"
   DTS:VersionBuild="52"
-  DTS:VersionGUID="{6DC0ED30-D4E0-4970-B983-20DD73BFB0D2}">
+  DTS:VersionGUID="{59EC2A62-530F-4DA7-AEE0-7B93F3C8BDDD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -54,7 +54,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\School\BI\MiniProject\data\nyc_airlines.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_airlines.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -92,7 +92,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\School\BI\MiniProject\data\nyc_airports.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_airports.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -184,7 +184,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\School\BI\MiniProject\data\nyc_flights.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_flights.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -375,7 +375,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\School\BI\MiniProject\data\nyc_planes.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_planes.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -476,7 +476,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\School\BI\MiniProject\data\nyc_weather.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_weather.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -648,6 +648,15 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
+      DTS:DTSID="{737BD747-2047-4BE7-8D8B-707D875C9F76}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FirstMonth">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
       DTS:DTSID="{BAD433DF-433C-4436-BBAF-626FD07E609E}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
@@ -666,6 +675,15 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
+      DTS:DTSID="{53896A1D-4F10-49A9-9E52-0FAB0C8FEDCB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ReferenceDataRoot">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\School\BI\BI_mini-project\data</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
       DTS:DTSID="{8E46A7B3-9810-4A29-AECC-882597F7AEF5}"
       DTS:IncludeInDebugDump="2345"
       DTS:Namespace="User"
@@ -673,6 +691,15 @@
       <DTS:VariableValue
         DTS:DataType="8"
         xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{28BB2E50-9851-4CA7-B53A-DBEECE6FCA2A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ThroughMonth">
+      <DTS:VariableValue
+        DTS:DataType="3">12</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -691,8 +718,9 @@
       DTS:CreationName="STOCK:FORLOOP"
       DTS:Description="For Loop Container"
       DTS:DTSID="{082ADD6A-75AB-49A7-A580-11D4599D751F}"
-      DTS:EvalExpression="@[User::BatchMonth] &lt;= 12"
+      DTS:EvalExpression="@[User::BatchMonth] == @[User::FirstMonth] || @[User::BatchMonth] &lt;= @[User::ThroughMonth]"
       DTS:ExecutableType="STOCK:FORLOOP"
+      DTS:InitExpression="@[User::BatchMonth] = @[User::FirstMonth]"
       DTS:LocaleID="-1"
       DTS:MaxConcurrent="1"
       DTS:ObjectName="Load Remaining Months">
@@ -707,7 +735,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="Begin Incremental"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
+          DTS:ThreadHint="1">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -727,6 +755,30 @@
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
+          DTS:refId="Package\Load Remaining Months\Check load window"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Validate the selected month and route reference or monthly loads."
+          DTS:DTSID="{13980ADC-50C3-4696-B62D-FA8136C31C3A}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Check load window"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;DECLARE @BatchMonth INT = ?;&#xA;IF @BatchMonth IS NULL OR @BatchMonth NOT BETWEEN 1 AND 13&#xA;    THROW 50609, 'The resume month is outside the 2013 load window', 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::BatchMonth"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
           DTS:refId="Package\Load Remaining Months\Commit Batch"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
@@ -735,7 +787,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="Commit Batch"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
+          DTS:ThreadHint="1">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -753,6 +805,62 @@
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="3"
                 SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load Remaining Months\Load airlines"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Incrementally load nyc_airlines.csv by carrier."
+          DTS:DTSID="{BEBB5909-0800-4EA2-8C3F-6453621AAA6C}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load airlines"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;DECLARE @ThroughMonth INT = ?;&#xA;IF @ThroughMonth IS NULL OR @ThroughMonth NOT BETWEEN 1 AND 12&#xA;    THROW 50607, 'ThroughMonth must be between 1 and 12', 1;&#xA;EXEC meta.usp_sync_reference_data @DataRoot = ?, @Target = 'airlines';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ThroughMonth"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::ReferenceDataRoot"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="2048" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load Remaining Months\Load airports"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Incrementally load nyc_airports.csv by faa."
+          DTS:DTSID="{F954F2A1-AC97-4BE8-A8A7-BAC5AD700A51}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load airports"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}"
+              SQLTask:SqlStatementSource="EXEC meta.usp_sync_reference_data @DataRoot = ?, @Target = 'airports';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ReferenceDataRoot"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="2048" />
             </SQLTask:SqlTaskData>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -2950,12 +3058,12 @@
                   name="Data Conversion Output"
                   startId="Package\Load Remaining Months\Load flights\Data Conversion.Outputs[Data Conversion Output]" />
                 <path
-                  refId="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
+                  refId="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
                   endId="Package\Load Remaining Months\Load flights\Data Conversion.Inputs[Data Conversion Input]"
                   name="Derived Column Output"
                   startId="Package\Load Remaining Months\Load flights\Derived Column.Outputs[Derived Column Output]" />
                 <path
-                  refId="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
+                  refId="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
                   endId="Package\Load Remaining Months\Load flights\Save flights errors.Inputs[OLE DB Destination Input]"
                   name="Derived Column Output"
                   startId="Package\Load Remaining Months\Load flights\Flights Error Details.Outputs[Derived Column Output]" />
@@ -2976,6 +3084,31 @@
                   startId="Package\Load Remaining Months\Load flights\Conditional Split.Outputs[SelectedMonth]" />
               </paths>
             </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load Remaining Months\Load planes"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Incrementally load nyc_planes.csv by tailnum."
+          DTS:DTSID="{EAD48F21-445D-46EA-A8B6-20905BBEA9F8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load planes"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}"
+              SQLTask:SqlStatementSource="EXEC meta.usp_sync_reference_data @DataRoot = ?, @Target = 'planes';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ReferenceDataRoot"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="2048" />
+            </SQLTask:SqlTaskData>
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
@@ -4980,12 +5113,12 @@
                   name="Data Conversion Output"
                   startId="Package\Load Remaining Months\Load weather\Data Conversion.Outputs[Data Conversion Output]" />
                 <path
-                  refId="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
+                  refId="Package\Load Remaining Months\Load weather.Paths[Derived Column Output1]"
                   endId="Package\Load Remaining Months\Load weather\Data Conversion.Inputs[Data Conversion Input]"
                   name="Derived Column Output"
                   startId="Package\Load Remaining Months\Load weather\Derived Column.Outputs[Derived Column Output]" />
                 <path
-                  refId="Package\Load Remaining Months\Load weather.Paths[Derived Column Output1]"
+                  refId="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
                   endId="Package\Load Remaining Months\Load weather\Save weather errors.Inputs[OLE DB Destination Input]"
                   name="Derived Column Output"
                   startId="Package\Load Remaining Months\Load weather\Weather Error Details.Outputs[Derived Column Output]" />
@@ -5017,7 +5150,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="Prepare flights"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
+          DTS:ThreadHint="1">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -5034,7 +5167,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="Prepare weather"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
+          DTS:ThreadHint="1">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -5084,6 +5217,50 @@
           DTS:LogicalAnd="True"
           DTS:ObjectName="Constraint 8"
           DTS:To="Package\Load Remaining Months\Load flights" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load Remaining Months.PrecedenceConstraints[{0D19EB45-AE7E-4379-A837-A0D1B615C6FE\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{0D19EB45-AE7E-4379-A837-A0D1B615C6FE}"
+          DTS:EvalOp="3"
+          DTS:Expression="@[User::BatchMonth] == @[User::FirstMonth]"
+          DTS:From="Package\Load Remaining Months\Check load window"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{0D19EB45-AE7E-4379-A837-A0D1B615C6FE}"
+          DTS:To="Package\Load Remaining Months\Load airlines" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load Remaining Months.PrecedenceConstraints[{258B3F47-DA2A-476C-8599-E2B2796D0A6D\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{258B3F47-DA2A-476C-8599-E2B2796D0A6D}"
+          DTS:From="Package\Load Remaining Months\Load airports"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{258B3F47-DA2A-476C-8599-E2B2796D0A6D}"
+          DTS:To="Package\Load Remaining Months\Load planes" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load Remaining Months.PrecedenceConstraints[{6ECFB0F7-FAC5-44DF-AC5B-0579CB1CE63B\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{6ECFB0F7-FAC5-44DF-AC5B-0579CB1CE63B}"
+          DTS:EvalOp="3"
+          DTS:Expression="@[User::BatchMonth] &lt;= @[User::ThroughMonth]"
+          DTS:From="Package\Load Remaining Months\Load planes"
+          DTS:ObjectName="{6ECFB0F7-FAC5-44DF-AC5B-0579CB1CE63B}"
+          DTS:To="Package\Load Remaining Months\Begin Incremental" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load Remaining Months.PrecedenceConstraints[{C18B1478-8127-46E9-91D6-50648D9EBDF2\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{C18B1478-8127-46E9-91D6-50648D9EBDF2}"
+          DTS:From="Package\Load Remaining Months\Load airlines"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{C18B1478-8127-46E9-91D6-50648D9EBDF2}"
+          DTS:To="Package\Load Remaining Months\Load airports" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load Remaining Months.PrecedenceConstraints[{C53BA772-23D9-499D-A3F9-F97515E2DFD4\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{C53BA772-23D9-499D-A3F9-F97515E2DFD4}"
+          DTS:EvalOp="3"
+          DTS:Expression="@[User::BatchMonth] != @[User::FirstMonth] &amp;&amp; @[User::BatchMonth] &lt;= @[User::ThroughMonth]"
+          DTS:From="Package\Load Remaining Months\Check load window"
+          DTS:ObjectName="{C53BA772-23D9-499D-A3F9-F97515E2DFD4}"
+          DTS:To="Package\Load Remaining Months\Begin Incremental" />
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
     <DTS:Executable
@@ -5104,19 +5281,19 @@
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
             SQLTask:ResultName="0"
-            SQLTask:DtsVariableName="User::BatchMonth" />
+            SQLTask:DtsVariableName="User::FirstMonth" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:refId="Package.PrecedenceConstraints[{18C3C550-13FB-4B36-853E-9B3713963ECF\}]"
       DTS:CreationName=""
-      DTS:DTSID="{8AA4A8B7-56B1-42F5-A388-088115CC3753}"
+      DTS:DTSID="{18C3C550-13FB-4B36-853E-9B3713963ECF}"
       DTS:From="Package\Read Next Month"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="Constraint"
+      DTS:ObjectName="{18C3C550-13FB-4B36-853E-9B3713963ECF}"
       DTS:To="Package\Load Remaining Months" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
@@ -5344,7 +5521,7 @@
           Id="Package\Read Next Month"
           TopLeft="479.444444444444,33.1111111111112" />
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint]"
+          Id="{8AA4A8B7-56B1-42F5-A388-088115CC3753}"
           TopLeft="564.305555555555,75.1111111111112">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -5510,7 +5687,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
+          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
           TopLeft="844.75,460">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -5532,7 +5709,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
+          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
           TopLeft="493.25,378">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -5702,7 +5879,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
+          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output1]"
           TopLeft="562.75,390">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -5754,7 +5931,7 @@
           Id="Package\Load Remaining Months\Load weather\Save weather errors"
           TopLeft="784,530" />
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output1]"
+          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
           TopLeft="873.25,488">
           <EdgeLayout.Curve>
             <mssgle:Curve

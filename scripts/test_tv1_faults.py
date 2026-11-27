@@ -94,6 +94,7 @@ try:
     script=(ROOT/'sql'/'12_quality_audit_v2.sql').read_text(encoding='utf-8-sig')
     assert script.count('USE NYCFlightsBI;')==1
     sql(script.replace('USE NYCFlightsBI;',f'USE [{DB}];'))
+    sql((ROOT/'sql'/'22_sync_reference_data.sql').read_text(encoding='utf-8-sig'),DB)
     record('isolated_clone_created',source='NYCFlightsBI',target=DB)
 
     def audit(mutation=''):
@@ -159,7 +160,8 @@ try:
     connection=f'Data Source={args.server};Initial Catalog={DB};Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;'
 
     def execute(name,weather_path,validate=False):
-        command=[args.dtexec,'/FILE',str(package),'/REPORTING','EW']
+        command=[args.dtexec,'/FILE',str(package),'/REPORTING','EW',
+                 '/SET',rf'\Package.Variables[User::ReferenceDataRoot].Properties[Value];{ROOT / "data"}']
         for manager in sql_managers:
             command+=['/CONNECTION',manager+';'+connection]
         for manager,filename in [('FF_Airlines','airlines'),('FF_Airports','airports'),('FF_Planes','planes'),('FF_Flights','flights'),('FF_Weather','weather')]:

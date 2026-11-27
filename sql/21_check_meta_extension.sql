@@ -69,8 +69,9 @@ FROM meta.event_type WHERE event_type_key IN (1,2,3,4,10,11,12,13);
 INSERT #r(check_name, expected, actual)
 SELECT N'meta.status vẫn đủ 3 trạng thái (1,2,3)', 3, COUNT(*) FROM meta.status WHERE status_key IN (1,2,3);
 INSERT #r(check_name, expected, actual)
-SELECT N'Luồng INCREMENTAL không bị mất watermark (lset NOT NULL)', 0, COUNT(*)
-FROM meta.data_flow WHERE load_mode = 'INCREMENTAL' AND lset IS NULL;
+SELECT N'Hai luồng Incremental theo tháng có watermark', 2, COUNT(*)
+FROM meta.data_flow
+WHERE load_mode = 'INCREMENTAL' AND flow_name IN ('inc_weather', 'inc_flights') AND lset IS NOT NULL;
 
 -- 9. Mọi khóa ngoại trong meta đều tin cậy (không có dòng mồ côi)
 INSERT #r(check_name, expected, actual)
