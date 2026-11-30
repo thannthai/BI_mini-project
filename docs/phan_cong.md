@@ -69,7 +69,7 @@ Chưa gán tuần; nhóm chọn tuần. Chi tiết ở `docs/plan.md` mục 5.2.
 | N7 | Publish dataset lên Power BI Service, cấp quyền cho TV4; TV4 thử `executeQueries` | TV3, TV4 | N5 |
 | N8 | AI chuyển sang đọc qua Power BI (hoặc dùng dự phòng đọc SQL từ `dw`) | TV4 | N7 |
 | N9 | SQL đối chiếu độc lập cho KPI (với DAX và với số AI); dbt tests, docs, bảng ngoại lệ | TV2 | N1 |
-| N10 | Phần `meta` còn lại: `sql/19`, `sql/20`, ERD, mô tả cột; TV1 chạy lại `sql/17`, `18`, `21` | TV4, TV1 | TV2 xác nhận `data_mapping` phần staging → dw |
+| N10 | Phần `meta` còn lại: `sql/19`, `sql/20` (phần CSV → staging) **đã xong**; còn ánh xạ staging → dw, ERD, mô tả cột; TV1 chạy lại `sql/17`, `18`, `21`, rồi `19`, `20` | TV4, TV1 | TV2 xác nhận `data_mapping` phần staging → dw |
 
 ### Thứ tự các bước (lịch gốc; ■ là tuần làm việc đó)
 
@@ -237,7 +237,7 @@ TV4 đã chạy thử SQL này trên `dw` hiện tại: ra 365 dòng, tổng 336
 ### Cần từ người khác
 
 - **TV1:** staging đã nạp xong (Full Load và Incremental Load); cách chạy lại ở `HUONG_DAN_SETUP_VA_CHAY.md`.
-- **TV4:** các bảng `meta` để hook audit dbt ghi vào: `sql/17`, `18`, `21` đã có; `sql/19`, `20` (mô tả cột, ánh xạ) TV4 đang làm.
+- **TV4:** các bảng `meta` để hook audit dbt ghi vào: `sql/17`, `18`, `21` đã có; `sql/19`, `20` (từ điển dữ liệu, ánh xạ CSV → staging) cũng đã có; ánh xạ staging → dw làm sau khi TV2 xong.
 - **TV4:** bản nháp `mart_day_features` đã có ở `mining/dbt_draft/` (xem README ở đó); TV2 đưa vào dbt và review.
 
 ---
@@ -298,7 +298,7 @@ Chưa thấy file `.pbix` trong repo.
 
 ### Trạng thái (theo repo, 30/11/2026)
 
-- `meta` mở rộng: đã có `sql/17`, `18`, `21`; chưa có `sql/19`, `sql/20`, ERD, bảng mô tả cột.
+- `meta` mở rộng: đã có `sql/17`, `18`, `21`; `sql/19` và `sql/20` (phần CSV → staging) đã xong và kiểm chứng; chưa có ánh xạ staging → dw, ERD, bảng mô tả cột.
 - AI: có code trong `ai/` (đọc SQL từ `dw`, chưa commit); chưa chuyển sang đọc qua Power BI.
 - Data mining: script đã chạy trên CSV (`mining/`), có số; chưa có `mart_day_features`, schema `mining`, trang Power BI.
 
@@ -326,7 +326,7 @@ Chưa thấy file `.pbix` trong repo.
 9. **Data mining, bước 3 (đã xong và kiểm chứng):** `sql/23_mining_schema.sql` (schema `mining`, 5 bảng, đăng ký 2 gói trong `meta.package`) đã chạy thật trên container; hai script ghi kết quả bằng `--write-sql` (module `mining/sql_writer.py`): truncate-and-load trong một giao dịch, ghi `meta.event_log` (START rồi END hoặc ERROR). Đã kiểm chứng: số dòng 364, 6, 7, 3, 13; nội dung khớp CSV; chạy lại lần 2 không trùng; cố tình gây lỗi thì hoàn tác và ghi ERROR. Cần biến môi trường `SQL_MINING_USER`, `SQL_MINING_PASSWORD` (xem `.env.example`). Còn lại: đổi nguồn đọc sang `mart_day_features` khi TV2 xong dbt. `scikit-learn` đã thêm vào `requirements.txt`. Hướng dẫn chạy (macOS/docker đã kiểm chứng; SSMS/Windows chưa chạy thử): `mining/README.md`.
 10. Phối hợp TV3 nối `mining.*` vào semantic model và dựng trang 9.7.
 11. Cho AI đọc được kết quả mining qua semantic model; prompt chỉ dùng "liên quan/đi cùng", cấm khẳng định nhân quả; thêm câu hỏi kiểm tra về Q9 vào `ai/eval`.
-12. Hoàn tất phần `meta` còn lại: `sql/19`, `sql/20`, ERD, bảng mô tả cột (mục 5.6).
+12. **Phần `meta` còn lại:** `sql/19` (`ds_table`, `ds_column`, nạp tự động từ danh mục SQL Server) và `sql/20` (`data_mapping`, phần CSV → staging) **đã xong và kiểm chứng** (40 bảng, 357 cột, 53 dòng ánh xạ; `sql/21` 24 PASS). `sql/18` và `sql/21` có đổi (thêm danh mục `Mining`, `result`; thêm kiểm tra) nên TV1 chạy lại 18, 21 rồi 19, 20; trong `sql/19` sửa hai dòng `@stage_db`, `@dw_db` nếu staging hoặc dw nằm ở database khác. Còn lại: ánh xạ staging → dw (sau khi TV2 xong M2c và xác nhận; chạy lại `sql/19` sau mỗi lần dbt đổi cấu trúc dw), ERD và bảng mô tả cột cho mục 5.6.
 
 ### Nguồn dữ liệu của script mining: hiện tại và đích
 
