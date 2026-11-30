@@ -1,0 +1,105 @@
+{
+ "n_days": 365,
+ "days_used": 364,
+ "days_missing_weather": 1,
+ "weather_dropped_wind": 1,
+ "k": 6,
+ "stability": {
+  "ari_min": 1.0,
+  "ari_mean": 1.0
+ },
+ "compare_q8": {
+  "annual_late_rate": 0.2446952154600942,
+  "heavy_clusters": [
+   3,
+   4,
+   5
+  ],
+  "q8_days": 36,
+  "heavy_days": 74,
+  "overlap_days": 32,
+  "q8_not_in_heavy": 4,
+  "heavy_not_q8": 42,
+  "jaccard": 0.41025641025641024
+ },
+ "profile": [
+  {
+   "cluster": 0,
+   "days": 182,
+   "flights": 167011,
+   "cancel_rate": 0.0069396627,
+   "late_rate": 0.1630853295,
+   "ontime_rate": 0.8369146705,
+   "rain_share_mean": 0.0139041514,
+   "visib_mean": 9.791993581,
+   "wind_mean": 8.4159328475,
+   "q8_anomaly_days": 0,
+   "share_flights": 0.4970565476
+  },
+  {
+   "cluster": 1,
+   "days": 88,
+   "flights": 80091,
+   "cancel_rate": 0.0124733116,
+   "late_rate": 0.2128261035,
+   "ontime_rate": 0.7871738965,
+   "rain_share_mean": 0.0248347445,
+   "visib_mean": 9.8745969162,
+   "wind_mean": 14.7796403328,
+   "q8_anomaly_days": 1,
+   "share_flights": 0.2383660714
+  },
+  {
+   "cluster": 2,
+   "days": 20,
+   "flights": 18343,
+   "cancel_rate": 0.041650766,
+   "late_rate": 0.3058163499,
+   "ontime_rate": 0.6941836501,
+   "rain_share_mean": 0.0972906886,
+   "visib_mean": 5.4654696792,
+   "wind_mean": 7.1226235949,
+   "q8_anomaly_days": 3,
+   "share_flights": 0.0545922619
+  },
+  {
+   "cluster": 3,
+   "days": 27,
+   "flights": 25349,
+   "cancel_rate": 0.0621326285,
+   "late_rate": 0.481486178,
+   "ontime_rate": 0.518513822,
+   "rain_share_mean": 0.4507621863,
+   "visib_mean": 6.8332794297,
+   "wind_mean": 12.9522780256,
+   "q8_anomaly_days": 11,
+   "share_flights": 0.0754434524
+  },
+  {
+   "cluster": 4,
+   "days": 45,
+   "flights": 43592,
+   "cancel_rate": 0.0659983483,
+   "late_rate": 0.4732841438,
+   "ontime_rate": 0.5267158562,
+   "rain_share_mean": 0.1032649912,
+   "visib_mean": 9.1438040123,
+   "wind_mean": 10.0644311406,
+   "q8_anomaly_days": 19,
+   "share_flights": 0.1297380952
+  },
+  {
+   "cluster": 5,
+   "days": 2,
+   "flights": 1614,
+   "cancel_rate": 0.5359355638,
+   "late_rate": 0.3967828418,
+   "ontime_rate": 0.6032171582,
+   "rain_share_mean": 0.4305555556,
+   "visib_mean": 6.6267361111,
+   "wind_mean": 18.5643190278,
+   "q8_anomaly_days": 2,
+   "share_flights": 0.0048035714
+  }
+ ]
+}

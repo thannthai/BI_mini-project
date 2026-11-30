@@ -1,0 +1,113 @@
+{
+ "source": "dw",
+ "n_flights": 327346,
+ "no_weather_match": 1544,
+ "n_train": 244737,
+ "n_test": 82609,
+ "late_rate_train": 0.24977016143860553,
+ "late_rate_test": 0.22966020651502864,
+ "auc_full": 0.6874965520773394,
+ "metrics": [
+  {
+   "model": "1. lịch bay (giờ, thứ, khoảng cách)",
+   "n_features": 3,
+   "auc_test": 0.6243836967,
+   "avg_precision_test": 0.3239021829,
+   "baseline_late_rate_test": 0.2296602065
+  },
+  {
+   "model": "2. + hãng, sân bay đi",
+   "n_features": 5,
+   "auc_test": 0.6380392065,
+   "avg_precision_test": 0.3432177981,
+   "baseline_late_rate_test": 0.2296602065
+  },
+  {
+   "model": "3. + thời tiết",
+   "n_features": 10,
+   "auc_test": 0.6874965521,
+   "avg_precision_test": 0.4211086818,
+   "baseline_late_rate_test": 0.2296602065
+  }
+ ],
+ "importance": [
+  {
+   "feature": "[nhóm] lịch bay",
+   "group": "nhóm",
+   "auc_drop": 0.0939407956,
+   "auc_drop_sd": 0.0020434955
+  },
+  {
+   "feature": "hour",
+   "group": "lịch bay",
+   "auc_drop": 0.0822159232,
+   "auc_drop_sd": 0.0008027199
+  },
+  {
+   "feature": "[nhóm] thời tiết (5 cột)",
+   "group": "nhóm",
+   "auc_drop": 0.0815628377,
+   "auc_drop_sd": 0.0007289109
+  },
+  {
+   "feature": "[nhóm] hãng + sân bay đi",
+   "group": "nhóm",
+   "auc_drop": 0.0378929278,
+   "auc_drop_sd": 0.00043831
+  },
+  {
+   "feature": "humid",
+   "group": "thời tiết",
+   "auc_drop": 0.0335829888,
+   "auc_drop_sd": 0.0006085226
+  },
+  {
+   "feature": "carrier",
+   "group": "hãng/sân bay",
+   "auc_drop": 0.0297554449,
+   "auc_drop_sd": 0.0008790701
+  },
+  {
+   "feature": "temp",
+   "group": "thời tiết",
+   "auc_drop": 0.0172669255,
+   "auc_drop_sd": 0.0009428743
+  },
+  {
+   "feature": "dow",
+   "group": "lịch bay",
+   "auc_drop": 0.0138622066,
+   "auc_drop_sd": 0.0003357967
+  },
+  {
+   "feature": "precip",
+   "group": "thời tiết",
+   "auc_drop": 0.007521572,
+   "auc_drop_sd": 0.0006676773
+  },
+  {
+   "feature": "wind_speed",
+   "group": "thời tiết",
+   "auc_drop": 0.0072312104,
+   "auc_drop_sd": 0.000653261
+  },
+  {
+   "feature": "distance",
+   "group": "lịch bay",
+   "auc_drop": 0.0057618261,
+   "auc_drop_sd": 0.0005469463
+  },
+  {
+   "feature": "origin",
+   "group": "hãng/sân bay",
+   "auc_drop": 0.0037495823,
+   "auc_drop_sd": 0.0003730821
+  },
+  {
+   "feature": "visib",
+   "group": "thời tiết",
+   "auc_drop": 0.0036329177,
+   "auc_drop_sd": 0.0002084832
+  }
+ ]
+}

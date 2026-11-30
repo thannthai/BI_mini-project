@@ -1,0 +1,8 @@
+# Phần AI (thư mục ai/), script nạp dw và data mining (thư mục mining/). Cài: .venv/bin/python -m pip install -r requirements.txt
+pymssql>=2.4
+google-genai>=3.5
+python-dotenv>=1.2
+streamlit>=1.67
+pytest>=9.2
+pandas>=3.0
+scikit-learn>=1.9

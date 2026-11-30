@@ -1,0 +1,22 @@
+# BẢN NHÁP cho TV2: đoạn này dán vào nyc_flights_dbt/models/marts/schema.yml (hoặc schema riêng của thư mục chứa model).
+# Cùng dạng với các model khác trong schema.yml (data_tests: unique, not_null).
+
+  - name: mart_day_features
+    description: >
+      Đặc trưng theo ngày cho data mining (câu hỏi Q9). Một dòng một ngày (365 dòng).
+      Tỷ lệ hủy tính trên mọi chuyến; tỷ lệ trễ tính trên chuyến có dữ liệu đến (Mục 1.5 báo cáo).
+      Ngày 31/12 không có dữ liệu thời tiết nên các cột thời tiết của ngày đó là NULL (has_weather = 0).
+    columns:
+      - name: full_date
+        data_tests:
+          - unique
+          - not_null
+      - name: flights
+        data_tests:
+          - not_null
+      - name: cancel_rate
+        data_tests:
+          - not_null
+      - name: late_rate
+        data_tests:
+          - not_null
