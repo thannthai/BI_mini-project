@@ -9,7 +9,7 @@ Tài liệu này cụ thể hóa bảng phân công ở `docs/plan.md` (mục 3 
 > - **Data mining (câu hỏi Q9, mục tiêu M7) do TV4 đảm nhận.** Làm ngay được trên CSV (đã có số, thư mục `mining/`); chỉ phải chờ TV2 và TV3 ở các bước nối vào dbt và Power BI.
 > - **Fact và dimension đổi theo góp ý của cô** (xem mục TV2): bỏ cờ trạng thái, `flight_count`, giờ gốc, `tailnum`, `dest_code` khỏi `fact_flight`; thêm thành viên suy ra (`is_inferred`). **Code dbt chưa khớp**, TV2 cần căn chỉnh (mốc **M2c**).
 > - **AI đọc số liệu từ Power BI** qua `executeQueries` (chưa kiểm chứng); TV2 chuyển sang viết SQL đối chiếu độc lập thay vì "bộ truy vấn KPI cho AI"; TV3 phải publish dataset lên Power BI Service.
-> - **Báo cáo hiện hành là bản trên Google Docs của nhóm**; `report.md` không còn cập nhật.
+> - **Báo cáo hiện hành là bản trên Google Docs của nhóm**; `report.md` không còn cập nhật. Link: **[CẦN BỔ SUNG: dán link Google Docs]**. Chương 1–4 chỉ nằm ở đó, không nằm trong repo.
 > - Các bảng lịch theo tuần bên dưới là **lịch gốc**; việc mới sắp theo phụ thuộc ở mục "Việc mới" và `docs/plan.md` mục 5.2.
 
 ## Quy ước chung
@@ -159,7 +159,9 @@ Tuần 8 có Test 2 nên chỉ giao việc nhẹ (tests, đối chiếu, thiết
 
 ### Trạng thái (theo repo, 30/11/2026)
 
-Đã có model dbt và DW nạp đủ (`fact_flight` 336.776 dòng). **Code chưa khớp báo cáo Chương 4 bản mới**: xem mục "Căn chỉnh code dbt (M2c)" bên dưới. Chưa có dbt tests mới và dbt docs.
+**Đã có (theo repo):** dự án dbt kết nối SQL Server, các model dimension và fact, hai view sân bay, `dw` nạp đủ (`fact_flight` 336.776 dòng).
+
+**Chưa có:** code khớp Chương 4 bản mới (xem "Căn chỉnh code dbt (M2c)" bên dưới); audit dbt (không thấy hook `on-run-end` hay `meta.event_log` trong dbt); dbt tests mới (hiện có 2 test tùy chỉnh và khoảng 20 test trong `schema.yml`) và dbt docs (chưa thấy `target/` hay lineage).
 
 ### Báo cáo
 
@@ -169,18 +171,17 @@ Tuần 8 có Test 2 nên chỉ giao việc nhẹ (tests, đối chiếu, thiết
 ### Đầu vào đã có
 
 - Thiết kế ở Chương 4: grain, 7 dimension, `fact_flight` (cột, kiểu dữ liệu, ràng buộc nhất quán, bảng kiểm tra sau khi nạp).
-- Định nghĩa trạng thái chuyến và KPI ở Chương 1; bảng vấn đề dữ liệu ở Chương 2.
-- Staging từ TV1.
+- Định nghĩa trạng thái chuyến và KPI ở Chương 1; bảng vấn đề dữ liệu ở Chương 2 (báo cáo: link ở đầu tài liệu).
+- Staging từ TV1 (đã nạp xong: Full Load và Incremental Load).
 
-### Việc cần làm
+### Việc cần làm ngay (theo thứ tự)
 
-1. Rà lại thiết kế và tên bảng, cột đã chốt ở Chương 4 trước khi bắt đầu; nếu thấy vấn đề thì báo nhóm.
-2. **Tuần 6:** dựng dự án dbt kết nối SQL Server. **Kiểm tra model ghi đúng vào schema `dw`**: dbt mặc định ghép tên schema đích với tên schema tùy chọn nên có thể phải ghi đè macro đặt tên schema. Thử audit dbt ngay: hook `on-run-end` có chạy khi model lỗi không, adapter SQL Server có trả số dòng không; nếu không được thì đọc `target/run_results.json`.
-3. **Tuần 6–7:** khi có Full Load (M1a), viết các model làm sạch trên staging và các model dimension, fact. Xử lý các vấn đề dữ liệu đã nêu: từ chối dòng weather có `wind_speed` bất thường (quy tắc R4) và ghi vào `meta.dq_reject`; chuẩn hóa tên hãng sản xuất; thành viên Unknown (khóa −1); tính trạng thái chuyến; thành viên suy ra (`is_inferred`) cho mã thiếu ở `planes` và `airports`; không giữ `dest_code`, `tailnum` ở fact.
-4. **Cuối tuần 7:** nạp kho dữ liệu lần đầu (dimension và fact, chưa cần tests) để TV3 và TV4 dùng (mốc **M2a**).
-5. **Tuần 7–8:** ghi audit dbt vào `meta` (mục 5.6 phần dbt), dùng các bảng `meta` đầy đủ của TV4. Ghi dòng bị từ chối vào `meta.dq_reject` (kèm `rule_key`) và mã quy tắc vào `event_log`; đọc tham số nghiệp vụ (ngưỡng 15 phút, nhóm tuổi) từ `meta.business_rule`.
-6. **Tuần 8 (việc nhẹ vì có Test 2):** viết dbt tests (khóa không trùng, quan hệ, các ràng buộc ở mục 4.4.4) và dbt docs; đối chiếu số dòng sau 12 batch với bảng kiểm tra ở Chương 4; lập bảng ngoại lệ; phát hành file `.bak` bản hoàn chỉnh (mốc **M2**).
-7. **Tuần 9–10:** viết bộ truy vấn SQL độc lập trên kho dữ liệu cho các KPI (theo bảng KPI ở mục 4.4.3) để đối chiếu với số AI lấy từ Power BI; kiểm tra các measure DAX của TV3 bằng truy vấn SQL tương ứng.
+1. **Căn chỉnh code dbt với Chương 4 bản mới (mốc M2c):** bảng 9 việc ở mục "Căn chỉnh code dbt" bên dưới (việc 4 đã xong). Làm trước vì TV3 dựng semantic model theo tên bảng và cột này.
+2. **Đưa `mart_day_features` vào dbt và chạy:** TV4 đã chuẩn bị sẵn, xem mục "Việc với data mining" bên dưới. **Không phải chờ việc 1.**
+3. **Audit dbt:** ghi mỗi lần chạy vào `meta.event_log` (hook `on-run-end` đọc biến `results`; nếu adapter không hỗ trợ thì đọc `target/run_results.json`); ghi dòng weather bị từ chối vào `meta.dq_reject` (quy tắc R4; hiện `stg_weather.sql` mới chỉ lọc trong model); đọc ngưỡng nghiệp vụ (15 phút, nhóm tuổi) từ `meta.business_rule`. Cần các bảng `meta` của TV4 (`sql/17`, `18`). Thiết kế ở mục 5.6 của báo cáo (xem `docs/report_outline.md`). **Hiện chưa có trong code.**
+4. **dbt tests và dbt docs:** test cho các ràng buộc ở mục 4.4.4 và cho các dimension mới; chạy `dbt docs generate` và chụp lineage. Đối chiếu số dòng bằng `COUNT(*)` (bảng ở mục 4.6) và lập bảng ngoại lệ.
+5. **Xuất `dw` cho TV3 và TV4:** file `.bak`; thêm CSV từng bảng nếu `.bak` không khôi phục được trên máy khác (bản `.bak` của SQL Server 2022 từng không khôi phục được trên Azure SQL Edge của TV4). Báo TV3 và TV4 khi xong (mốc **M2**).
+6. **SQL đối chiếu độc lập cho KPI** (theo bảng KPI ở mục 4.4.3): để so với measure DAX của TV3 và số AI lấy từ Power BI. Làm sau khi TV3 có measure.
 
 ### Căn chỉnh code dbt với Chương 4 bản mới (mốc M2c)
 
@@ -235,8 +236,8 @@ TV4 đã chạy thử SQL này trên `dw` hiện tại: ra 365 dòng, tổng 336
 
 ### Cần từ người khác
 
-- **TV1:** Full Load 5 bảng và tên bảng staging (M1a, cuối tuần 6); đủ 12 batch (M1b, giữa tuần 7).
-- **TV4:** các bảng `meta` đầy đủ (tuần 7) để hook audit dbt ghi vào.
+- **TV1:** staging đã nạp xong (Full Load và Incremental Load); cách chạy lại ở `HUONG_DAN_SETUP_VA_CHAY.md`.
+- **TV4:** các bảng `meta` để hook audit dbt ghi vào: `sql/17`, `18`, `21` đã có; `sql/19`, `20` (mô tả cột, ánh xạ) TV4 đang làm.
 - **TV4:** bản nháp `mart_day_features` đã có ở `mining/dbt_draft/` (xem README ở đó); TV2 đưa vào dbt và review.
 
 ---
@@ -258,18 +259,18 @@ Chưa thấy file `.pbix` trong repo.
 ### Đầu vào đã có
 
 - 5 tệp CSV; Chương 1 (Q1–Q9, KPI, ngưỡng); Chương 4 (cột của bảng fact và các dimension).
-- Kho dữ liệu từ TV2: bản đầu cuối tuần 7 (M2a), bản hoàn chỉnh tuần 8 (M2); trước đó làm trên CSV bằng pandas.
+- Kho dữ liệu `dw` từ TV2: hiện đã nạp đủ nhưng theo thiết kế cũ; bản đúng thiết kế mới sau mốc M2c; trước đó làm trên CSV bằng pandas.
 
-### Việc cần làm
+### Việc cần làm ngay (theo thứ tự)
 
-1. **Tuần 6–7:** EDA bằng pandas trên CSV: phân bố độ trễ, theo thời gian, hãng, sân bay, outlier; rút ra giả thuyết có mã (H1, H2…) cho phần chẩn đoán.
-2. **Tuần 8 (bắt đầu được từ cuối tuần 7):** dựng semantic model (quan hệ fact–dimension, hierarchy) và các measure DAX khớp với định nghĩa ở mục 1.5 và 4.4.3, trên kho bản đầu của TV2.
-3. **Tuần 9:** Dashboard 1 (tổng quan): KPI, xu hướng, phân bố, bộ lọc.
-4. **Tuần 9:** Dashboard 2 (chẩn đoán): drill-down, drill-through, các yếu tố đi kèm trễ (thời tiết, giờ bay, hãng, điểm đến, tuổi máy bay), kèm số liệu định lượng.
-5. **Tuần 9:** viết insight theo mẫu (giả thuyết, số liệu, kết luận, lưu ý tương quan không phải nhân quả), rồi khuyến nghị cho từng đối tượng.
-6. **Việc mới (chưa gán tuần):** publish dataset lên Power BI Service và cấp quyền cho TV4 để AI gọi `executeQueries`. Chưa kiểm chứng được tài khoản; báo nhóm sớm nếu bị chặn.
-7. **Việc mới:** nối bảng `mining.*` (nhóm của từng ngày, hồ sơ nhóm, mức quan trọng của yếu tố) vào semantic model qua `dim_date`; dựng trang 3 data mining (mục 9.7). TV4 cung cấp bảng và nội dung; TV3 hoặc TV4 dựng, người kia review. **Cách lấy dữ liệu:** nhập các tệp CSV trong `mining/output/` (không cần SQL) hoặc đọc bảng ở schema `mining`; bảng cột và cách nối với `dim_date` ở `mining/README.md` mục 5.
-8. **Việc mới:** review phương pháp data mining của TV4 (mục 8.6–8.9): cách chia huấn luyện/kiểm tra theo thời gian, cách chọn số nhóm, cách diễn giải (chỉ nói mối liên hệ).
+1. **Đọc Chương 1 (Q1–Q9, KPI, ngưỡng) và Chương 4 bản mới** (link báo cáo ở đầu tài liệu). Chương 4 đã đổi theo góp ý của cô: fact không còn cờ trạng thái; KPI tính qua `dim_flight_status`.
+2. **EDA bằng pandas trên CSV** (mục 8.1–8.5): phân bố độ trễ, theo thời gian, hãng, sân bay, outlier; rút ra giả thuyết có mã (H1, H2…) cho phần chẩn đoán. Làm được ngay, không chờ ai; để script trong `scripts/`.
+3. **Semantic model và DAX:** quan hệ fact–dimension, hierarchy, các measure khớp mục 1.5 và 4.4.3. Dựng theo tên bảng và cột ở Chương 4 bản mới; kết nối vào `dw` sau khi TV2 xong căn chỉnh dbt (mốc **M2c**). Chờ bản đó, đừng dựng measure dựa trên các cột cờ trạng thái của fact hiện tại vì sắp bị bỏ.
+4. **Dashboard 1 (tổng quan) và Dashboard 2 (chẩn đoán):** Dashboard 1 gồm KPI, xu hướng, phân bố, bộ lọc. Dashboard 2 gồm drill-down, drill-through, các yếu tố đi kèm trễ (thời tiết, giờ bay, hãng, điểm đến, tuổi máy bay) kèm số liệu định lượng.
+5. **Trang 3 data mining (mục 9.7):** **bắt đầu được ngay** với các tệp CSV trong `mining/output/` (cách nối với `dim_date` ở `mining/README.md` mục 5), không phải chờ TV2 hay TV4. TV4 cung cấp bảng và nội dung; TV3 hoặc TV4 dựng, người kia review. Khi `dw` bản mới xong, chuyển sang đọc bảng ở schema `mining` nếu nối được.
+6. **Publish lên Power BI Service và cấp quyền cho TV4** (để AI gọi `executeQueries`): chưa kiểm chứng được tài khoản, **nên thử sớm** với một bản mẫu nhỏ; báo nhóm nếu bị chặn (khi đó AI dùng phương án dự phòng, phải sửa mục 3.2 và 10.1 của báo cáo).
+7. **Insight và khuyến nghị:** theo mẫu giả thuyết, số liệu, kết luận, lưu ý tương quan không phải nhân quả; rồi khuyến nghị cho từng đối tượng.
+8. **Review phương pháp data mining của TV4** (mục 8.6–8.9): cách chia huấn luyện/kiểm tra theo thời gian, cách chọn số nhóm, cách diễn giải (chỉ nói mối liên hệ).
 
 ### Sản phẩm phải nộp
 
@@ -285,8 +286,8 @@ Chưa thấy file `.pbix` trong repo.
 
 ### Cần từ người khác
 
-- **TV2:** kho dữ liệu bản đầu (M2a) và bản hoàn chỉnh kèm file `.bak` (M2); tên cột đã chốt ở Chương 4 để làm song song.
-- **TV2:** kiểm tra các measure DAX bằng truy vấn SQL (tuần 9) để đối chiếu kết quả.
+- **TV2:** `dw` đúng thiết kế mới (M2c) và `.bak` hoặc CSV từng bảng (M2); tên cột đã chốt ở Chương 4 để làm song song.
+- **TV2:** kiểm tra các measure DAX bằng truy vấn SQL độc lập để đối chiếu kết quả.
 - **TV4:** bảng `mining.*` và nội dung trang 3 (từ mốc M3m).
 
 ---
