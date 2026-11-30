@@ -11,7 +11,8 @@ SELECT v.n, v.d FROM (VALUES
  ('Source', N'Năm tệp CSV nguồn (nyc_flights, nyc_weather, nyc_planes, nyc_airports, nyc_airlines)'),
  ('Stage',  N'Schema staging trong SQL Server, bản sao gần như nguyên gốc của CSV'),
  ('DDS',    N'Schema dw, kho dữ liệu đa chiều do dbt dựng'),
- ('Meta',   N'Schema meta, metadata ETL và audit')
+ ('Meta',   N'Schema meta, metadata ETL và audit'),
+ ('Mining', N'Schema mining, kết quả data mining do Python ghi (không lẫn với dw)')
 ) v(n, d)
 WHERE NOT EXISTS (SELECT 1 FROM meta.ds_data_store t WHERE t.data_store_name = v.n);
 
@@ -21,7 +22,8 @@ SELECT v.n, v.d FROM (VALUES
  ('stage',     N'Bảng staging'),
  ('dimension', N'Bảng chiều của kho dữ liệu'),
  ('fact',      N'Bảng sự kiện của kho dữ liệu'),
- ('meta',      N'Bảng metadata và audit')
+ ('meta',      N'Bảng metadata và audit'),
+ ('result',    N'Bảng kết quả mô hình data mining')
 ) v(n, d)
 WHERE NOT EXISTS (SELECT 1 FROM meta.ds_table_type t WHERE t.table_type = v.n);
 

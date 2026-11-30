@@ -3,7 +3,7 @@
    Cách dùng:
      1. Chạy 17, 18, 21 -> mọi dòng phải PASS.
      2. Chạy lại 17, 18, 21 lần hai -> kết quả và bảng số dòng cuối phải y hệt lần một (chạy lại không sinh trùng).
-   Chưa kiểm tra ds_table, ds_column, data_mapping vì sql/19, sql/20 chưa viết. */
+   Phần cuối (ds_table, ds_column, data_mapping) chỉ chạy sau khi đã chạy sql/19 và sql/20; chưa chạy thì được bỏ qua, không báo FAIL. */
 USE NYCFlightsBI;
 GO
 SET NOCOUNT ON;
@@ -56,8 +56,8 @@ SELECT N'late_threshold_min = 15', 1, COUNT(*)
 FROM meta.business_rule WHERE rule_name = 'late_threshold_min' AND rule_value = '15' AND valid_to IS NULL;
 
 -- 6. Danh mục ds_*
-INSERT #r(check_name, expected, actual) SELECT N'ds_data_store có 4 dòng', 4, COUNT(*) FROM meta.ds_data_store;
-INSERT #r(check_name, expected, actual) SELECT N'ds_table_type có 5 dòng', 5, COUNT(*) FROM meta.ds_table_type;
+INSERT #r(check_name, expected, actual) SELECT N'ds_data_store có 5 dòng (Source, Stage, DDS, Meta, Mining)', 5, COUNT(*) FROM meta.ds_data_store;
+INSERT #r(check_name, expected, actual) SELECT N'ds_table_type có 6 dòng (source, stage, dimension, fact, meta, result)', 6, COUNT(*) FROM meta.ds_table_type;
 INSERT #r(check_name, expected, actual) SELECT N'ds_column_type có 7 dòng', 7, COUNT(*) FROM meta.ds_column_type;
 
 -- 7. event_type: mã của TV1 (1-4) vẫn còn, mã mới (10-13) đã thêm
@@ -123,6 +123,33 @@ INSERT #r(check_name, expected, actual)
 SELECT N'Thử nghiệm không để lại dòng nào trong dq_reject', 0, (SELECT COUNT(*) FROM meta.dq_reject) - @before;
 GO
 
+-- 7. ds_table, ds_column, data_mapping (chỉ kiểm tra sau khi đã chạy sql/19; phần ánh xạ sau khi đã chạy sql/20)
+IF EXISTS (SELECT 1 FROM meta.ds_table)
+BEGIN
+    INSERT #r(check_name, expected, actual)
+    SELECT N'ds_table có đủ 5 tệp CSV nguồn', 5, COUNT(*) FROM meta.ds_table WHERE table_name LIKE 'nyc[_]%.csv';
+    INSERT #r(check_name, expected, actual)
+    SELECT N'ds_table có đủ 5 bảng staging', 5, COUNT(*) FROM meta.ds_table WHERE table_name LIKE 'staging.%';
+    INSERT #r(check_name, expected, actual)
+    SELECT N'ds_column: mọi bảng đều có ít nhất một cột (số bảng không có cột)', 0,
+           (SELECT COUNT(*) FROM meta.ds_table t WHERE NOT EXISTS (SELECT 1 FROM meta.ds_column c WHERE c.table_key = t.table_key));
+    IF EXISTS (SELECT 1 FROM meta.data_mapping)
+    BEGIN
+        INSERT #r(check_name, expected, actual)
+        SELECT N'data_mapping: số dòng CSV -> staging bằng số cột staging', 
+               (SELECT COUNT(*) FROM meta.ds_column c JOIN meta.ds_table t ON t.table_key = c.table_key WHERE t.table_name LIKE 'staging.%'),
+               (SELECT COUNT(*) FROM meta.data_mapping dm JOIN meta.ds_column c ON c.column_key = dm.column_key
+                JOIN meta.ds_table t ON t.table_key = c.table_key JOIN meta.ds_column sc ON sc.column_key = dm.source_column_key
+                JOIN meta.ds_table st ON st.table_key = sc.table_key
+                WHERE t.table_name LIKE 'staging.%' AND st.table_name LIKE 'nyc[_]%.csv');
+        INSERT #r(check_name, expected, actual)
+        SELECT N'data_mapping: số cột staging chưa có ánh xạ', 0,
+               (SELECT COUNT(*) FROM meta.ds_column c JOIN meta.ds_table t ON t.table_key = c.table_key
+                WHERE t.table_name LIKE 'staging.%' AND NOT EXISTS (SELECT 1 FROM meta.data_mapping dm WHERE dm.column_key = c.column_key));
+    END
+END
+GO
+
 -- Kết quả
 SELECT check_no, check_name, expected, actual,
        CASE WHEN actual = expected THEN 'PASS' ELSE 'FAIL' END AS result
@@ -139,5 +166,8 @@ UNION ALL SELECT 'dq_reject', COUNT(*) FROM meta.dq_reject
 UNION ALL SELECT 'ds_data_store', COUNT(*) FROM meta.ds_data_store
 UNION ALL SELECT 'ds_table_type', COUNT(*) FROM meta.ds_table_type
 UNION ALL SELECT 'ds_column_type', COUNT(*) FROM meta.ds_column_type
-UNION ALL SELECT 'event_type', COUNT(*) FROM meta.event_type;
+UNION ALL SELECT 'event_type', COUNT(*) FROM meta.event_type
+UNION ALL SELECT 'ds_table', COUNT(*) FROM meta.ds_table
+UNION ALL SELECT 'ds_column', COUNT(*) FROM meta.ds_column
+UNION ALL SELECT 'data_mapping', COUNT(*) FROM meta.data_mapping;
 GO
