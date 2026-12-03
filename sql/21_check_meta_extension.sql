@@ -126,10 +126,17 @@ GO
 -- 7. ds_table, ds_column, data_mapping (chỉ kiểm tra sau khi đã chạy sql/19; phần ánh xạ sau khi đã chạy sql/20)
 IF EXISTS (SELECT 1 FROM meta.ds_table)
 BEGIN
+    -- SQL 19 also catalogs the technical batch tables. CSV mapping covers these five targets.
+    DECLARE @CsvStagingTargets TABLE (table_key INT PRIMARY KEY);
+    INSERT @CsvStagingTargets (table_key)
+    SELECT table_key FROM meta.ds_table
+    WHERE table_name IN ('staging.airlines', 'staging.airports', 'staging.planes',
+                         'staging.weather', 'staging.flights');
+
     INSERT #r(check_name, expected, actual)
     SELECT N'ds_table có đủ 5 tệp CSV nguồn', 5, COUNT(*) FROM meta.ds_table WHERE table_name LIKE 'nyc[_]%.csv';
     INSERT #r(check_name, expected, actual)
-    SELECT N'ds_table có đủ 5 bảng staging', 5, COUNT(*) FROM meta.ds_table WHERE table_name LIKE 'staging.%';
+    SELECT N'ds_table có đủ 5 bảng đích nạp CSV', 5, COUNT(*) FROM @CsvStagingTargets;
     INSERT #r(check_name, expected, actual)
     SELECT N'ds_column: mọi bảng đều có ít nhất một cột (số bảng không có cột)', 0,
            (SELECT COUNT(*) FROM meta.ds_table t WHERE NOT EXISTS (SELECT 1 FROM meta.ds_column c WHERE c.table_key = t.table_key));
@@ -137,15 +144,15 @@ BEGIN
     BEGIN
         INSERT #r(check_name, expected, actual)
         SELECT N'data_mapping: số dòng CSV -> staging bằng số cột staging', 
-               (SELECT COUNT(*) FROM meta.ds_column c JOIN meta.ds_table t ON t.table_key = c.table_key WHERE t.table_name LIKE 'staging.%'),
+               (SELECT COUNT(*) FROM meta.ds_column c JOIN @CsvStagingTargets t ON t.table_key = c.table_key),
                (SELECT COUNT(*) FROM meta.data_mapping dm JOIN meta.ds_column c ON c.column_key = dm.column_key
-                JOIN meta.ds_table t ON t.table_key = c.table_key JOIN meta.ds_column sc ON sc.column_key = dm.source_column_key
+                JOIN @CsvStagingTargets t ON t.table_key = c.table_key JOIN meta.ds_column sc ON sc.column_key = dm.source_column_key
                 JOIN meta.ds_table st ON st.table_key = sc.table_key
-                WHERE t.table_name LIKE 'staging.%' AND st.table_name LIKE 'nyc[_]%.csv');
+                WHERE st.table_name LIKE 'nyc[_]%.csv');
         INSERT #r(check_name, expected, actual)
         SELECT N'data_mapping: số cột staging chưa có ánh xạ', 0,
-               (SELECT COUNT(*) FROM meta.ds_column c JOIN meta.ds_table t ON t.table_key = c.table_key
-                WHERE t.table_name LIKE 'staging.%' AND NOT EXISTS (SELECT 1 FROM meta.data_mapping dm WHERE dm.column_key = c.column_key));
+               (SELECT COUNT(*) FROM meta.ds_column c JOIN @CsvStagingTargets t ON t.table_key = c.table_key
+                WHERE NOT EXISTS (SELECT 1 FROM meta.data_mapping dm WHERE dm.column_key = c.column_key));
     END
 END
 GO

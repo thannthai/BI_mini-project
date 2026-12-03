@@ -34,10 +34,11 @@ BEGIN
     JOIN meta.ds_table t ON t.table_key = c.table_key
     GROUP BY t.table_name ORDER BY t.table_name;
 
-    -- Kiểm tra: cột staging chưa có ánh xạ nào (kỳ vọng 0 dòng)
+    -- Kiểm tra cột của năm đích CSV. Bảng đệm Incremental có thể có trong danh mục.
     SELECT t.table_name, c.column_name AS cot_chua_co_anh_xa
     FROM meta.ds_column c JOIN meta.ds_table t ON t.table_key = c.table_key
-    WHERE t.table_name LIKE 'staging.%'
+    WHERE t.table_name IN ('staging.airlines', 'staging.airports', 'staging.planes',
+                           'staging.weather', 'staging.flights')
       AND NOT EXISTS (SELECT 1 FROM meta.data_mapping dm WHERE dm.column_key = c.column_key);
 END
 GO

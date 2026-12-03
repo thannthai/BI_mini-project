@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="02_IncrementalLoad"
   DTS:PackageType="5"
-  DTS:VersionBuild="52"
-  DTS:VersionGUID="{59EC2A62-530F-4DA7-AEE0-7B93F3C8BDDD}">
+  DTS:VersionBuild="53"
+  DTS:VersionGUID="{9B302259-2882-4509-9DEB-24065B9609BA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -3059,14 +3059,14 @@
                   startId="Package\Load Remaining Months\Load flights\Data Conversion.Outputs[Data Conversion Output]" />
                 <path
                   refId="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
-                  endId="Package\Load Remaining Months\Load flights\Data Conversion.Inputs[Data Conversion Input]"
-                  name="Derived Column Output"
-                  startId="Package\Load Remaining Months\Load flights\Derived Column.Outputs[Derived Column Output]" />
-                <path
-                  refId="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
                   endId="Package\Load Remaining Months\Load flights\Save flights errors.Inputs[OLE DB Destination Input]"
                   name="Derived Column Output"
                   startId="Package\Load Remaining Months\Load flights\Flights Error Details.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
+                  endId="Package\Load Remaining Months\Load flights\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\Load Remaining Months\Load flights\Derived Column.Outputs[Derived Column Output]" />
                 <path
                   refId="Package\Load Remaining Months\Load flights.Paths[Flat File Source Output]"
                   endId="Package\Load Remaining Months\Load flights\Conditional Split.Inputs[Conditional Split Input]"
@@ -5114,14 +5114,14 @@
                   startId="Package\Load Remaining Months\Load weather\Data Conversion.Outputs[Data Conversion Output]" />
                 <path
                   refId="Package\Load Remaining Months\Load weather.Paths[Derived Column Output1]"
-                  endId="Package\Load Remaining Months\Load weather\Data Conversion.Inputs[Data Conversion Input]"
-                  name="Derived Column Output"
-                  startId="Package\Load Remaining Months\Load weather\Derived Column.Outputs[Derived Column Output]" />
-                <path
-                  refId="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
                   endId="Package\Load Remaining Months\Load weather\Save weather errors.Inputs[OLE DB Destination Input]"
                   name="Derived Column Output"
                   startId="Package\Load Remaining Months\Load weather\Weather Error Details.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
+                  endId="Package\Load Remaining Months\Load weather\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\Load Remaining Months\Load weather\Derived Column.Outputs[Derived Column Output]" />
                 <path
                   refId="Package\Load Remaining Months\Load weather.Paths[Flat File Source Output]"
                   endId="Package\Load Remaining Months\Load weather\Conditional Split.Inputs[Conditional Split Input]"
@@ -5373,46 +5373,62 @@
   <Package
     design-time-name="Package">
     <LayoutInfo>
-      <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph"
+        Capacity="32">
         <NodeLayout
-          Size="168,42"
+          Size="162.4,41.6"
           Id="Package\Load Remaining Months\Begin Incremental"
-          TopLeft="215.999999999999,117.888888888889" />
+          TopLeft="543.8,196" />
         <NodeLayout
-          Size="148,42"
+          Size="168,41.6"
+          Id="Package\Load Remaining Months\Check load window"
+          TopLeft="36,16" />
+        <NodeLayout
+          Size="144,41.6"
           Id="Package\Load Remaining Months\Commit Batch"
-          TopLeft="442.11111111111,332.777777777779" />
+          TopLeft="553,290" />
         <NodeLayout
-          Size="135,42"
+          Size="137.6,41.6"
+          Id="Package\Load Remaining Months\Load airlines"
+          TopLeft="51.2,102" />
+        <NodeLayout
+          Size="139.2,41.6"
+          Id="Package\Load Remaining Months\Load airports"
+          TopLeft="310.4,102" />
+        <NodeLayout
+          Size="131.2,41.6"
           Id="Package\Load Remaining Months\Load flights"
-          TopLeft="239.11111111111,332.777777777779" />
+          TopLeft="314.4,290" />
         <NodeLayout
-          Size="146,42"
+          Size="135.2,41.6"
+          Id="Package\Load Remaining Months\Load planes"
+          TopLeft="557.4,102" />
+        <NodeLayout
+          Size="141.6,41.6"
           Id="Package\Load Remaining Months\Load weather"
-          TopLeft="7.99999999999955,232.88888888889" />
+          TopLeft="49.2,196" />
         <NodeLayout
-          Size="150,42"
+          Size="145.6,41.6"
           Id="Package\Load Remaining Months\Prepare flights"
-          TopLeft="2.11111111111086,332.777777777779" />
+          TopLeft="47.2,290" />
         <NodeLayout
-          Size="160,42"
+          Size="155.2,41.6"
           Id="Package\Load Remaining Months\Prepare weather"
-          TopLeft="225.11111111111,228.777777777778" />
+          TopLeft="302.4,196" />
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint]"
-          TopLeft="302.555555555555,159.888888888889">
+          TopLeft="543.8,216.8">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,68.8888888888889"
+              EndConnector="-86.2,0"
               Start="0,0"
-              End="0,61.3888888888889">
+              End="-78.7,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,61.3888888888889" />
+                    End="-78.7,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5423,18 +5439,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 1]"
-          TopLeft="374.111111111111,353.777777777779">
+          TopLeft="445.6,310.8">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="67.9999999999999,0"
+              EndConnector="107.4,0"
               Start="0,0"
-              End="60.4999999999999,0">
+              End="99.9,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="60.4999999999999,0" />
+                    End="99.9,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5445,18 +5461,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 6]"
-          TopLeft="225.11111111111,251.833333333334">
+          TopLeft="302.4,216.8">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-71.1111111111111,0"
+              EndConnector="-111.6,0"
               Start="0,0"
-              End="-63.6111111111111,0">
+              End="-104.1,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-63.6111111111111,0" />
+                    End="-104.1,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5467,18 +5483,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 7]"
-          TopLeft="79.055555555555,274.88888888889">
+          TopLeft="120,237.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,57.8888888888887"
+              EndConnector="0,52.4"
               Start="0,0"
-              End="0,50.3888888888887">
+              End="0,44.9">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,50.3888888888887" />
+                    End="0,44.9" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5489,18 +5505,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Remaining Months.PrecedenceConstraints[Constraint 8]"
-          TopLeft="152.11111111111,353.777777777779">
+          TopLeft="192.8,310.8">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="87,0"
+              EndConnector="121.6,0"
               Start="0,0"
-              End="79.5,0">
+              End="114.1,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="79.5,0" />
+                    End="114.1,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5509,31 +5525,151 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="True"
-          PanelSize="595,430"
-          Size="595,473"
-          Id="Package\Load Remaining Months"
-          TopLeft="269.666666666667,107.666666666667" />
-        <NodeLayout
-          Size="164,42"
-          Id="Package\Read Next Month"
-          TopLeft="479.444444444444,33.1111111111112" />
         <EdgeLayout
-          Id="{8AA4A8B7-56B1-42F5-A388-088115CC3753}"
-          TopLeft="564.305555555555,75.1111111111112">
+          Id="Package\Load Remaining Months.PrecedenceConstraints[{0D19EB45-AE7E-4379-A837-A0D1B615C6FE\}]"
+          TopLeft="120,57.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.5555555555556"
+              EndConnector="0,44.4"
               Start="0,0"
-              End="0,25.0555555555556">
+              End="0,36.9">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0555555555556" />
+                    End="0,36.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,14.2,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Remaining Months.PrecedenceConstraints[{258B3F47-DA2A-476C-8599-E2B2796D0A6D\}]"
+          TopLeft="449.6,122.8">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="107.8,0"
+              Start="0,0"
+              End="100.3,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="100.3,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Remaining Months.PrecedenceConstraints[{6ECFB0F7-FAC5-44DF-AC5B-0579CB1CE63B\}]"
+          TopLeft="625,143.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.4"
+              Start="0,0"
+              End="0,44.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,18.2,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Remaining Months.PrecedenceConstraints[{C18B1478-8127-46E9-91D6-50648D9EBDF2\}]"
+          TopLeft="188.8,122.8">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="121.6,0"
+              Start="0,0"
+              End="114.1,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="114.1,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Remaining Months.PrecedenceConstraints[{C53BA772-23D9-499D-A3F9-F97515E2DFD4\}]"
+          TopLeft="204,36.8">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="502.2,180"
+              Start="0,0"
+              End="509.7,180">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="540,0" />
+                  <mssgle:LineSegment
+                    End="540,180" />
+                  <mssgle:LineSegment
+                    End="509.7,180" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="262,-21,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="770,367"
+          Size="770,410"
+          Id="Package\Load Remaining Months"
+          TopLeft="24,90" />
+        <NodeLayout
+          Size="159.2,41.6"
+          Id="Package\Read Next Month"
+          TopLeft="329.4,12" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{18C3C550-13FB-4B36-853E-9B3713963ECF\}]"
+          TopLeft="409,53.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.4"
+              Start="0,0"
+              End="0,28.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.9" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5563,35 +5699,35 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="177,42"
+          Size="176.8,41.6"
           Id="Package\Load Remaining Months\Load flights\OLE DB Destination"
           TopLeft="403,569" />
         <NodeLayout
-          Size="161,42"
+          Size="160.8,41.6"
           Id="Package\Load Remaining Months\Load flights\Data Conversion"
           TopLeft="413,419" />
         <NodeLayout
-          Size="176,42"
+          Size="176,41.6"
           Id="Package\Load Remaining Months\Load flights\Flights Error Details"
           TopLeft="758,418" />
         <NodeLayout
-          Size="156,42"
+          Size="156,41.6"
           Id="Package\Load Remaining Months\Load flights\Flat File Source"
           TopLeft="413,137" />
         <NodeLayout
-          Size="158,42"
+          Size="158.4,41.6"
           Id="Package\Load Remaining Months\Load flights\Derived Column"
           TopLeft="414,336" />
         <NodeLayout
-          Size="167,42"
+          Size="167.2,41.6"
           Id="Package\Load Remaining Months\Load flights\Save flights errors"
           TopLeft="760,512" />
         <NodeLayout
-          Size="159,42"
+          Size="159.2,41.6"
           Id="Package\Load Remaining Months\Load flights\Conditional Split"
           TopLeft="412,253" />
         <NodeLayout
-          Size="133,42"
+          Size="132.8,41.6"
           Id="Package\Load Remaining Months\Load flights\Row Count"
           TopLeft="430,499" />
         <EdgeLayout
@@ -5687,7 +5823,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
+          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
           TopLeft="844.75,460">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -5709,7 +5845,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output1]"
+          Id="Package\Load Remaining Months\Load flights.Paths[Derived Column Output]"
           TopLeft="493.25,378">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -5879,7 +6015,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output1]"
+          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
           TopLeft="562.75,390">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -5931,7 +6067,7 @@
           Id="Package\Load Remaining Months\Load weather\Save weather errors"
           TopLeft="784,530" />
         <EdgeLayout
-          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output]"
+          Id="Package\Load Remaining Months\Load weather.Paths[Derived Column Output1]"
           TopLeft="873.25,488">
           <EdgeLayout.Curve>
             <mssgle:Curve
