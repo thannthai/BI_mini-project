@@ -1,15 +1,6 @@
-Welcome to your new dbt project!
+# NYC Flights dbt
 
-### Using the starter project
+Project đọc năm bảng `staging` của TV1 và dựng Data Warehouse trong `dw` của database được chọn trong profile SQL Server. Mỗi dòng `fact_flight` là một chuyến bay được xếp lịch. Fact dùng `MERGE` theo tháng New York và hỗ trợ Full Refresh. `mart_day_features` là đầu vào data mining Q9.
 
-Try running the following commands:
-- dbt run
-- dbt test
-
-
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+- [Cài đặt và chạy Full Refresh, Incremental, audit](../HUONG_DAN_CHAY_THU_DBT_TV2.md)
+- [Nghiệm thu và thay đổi cần bàn giao](../TV2_Tong_hop_tien_do_dbt_Data_Warehouse_Audit.md)

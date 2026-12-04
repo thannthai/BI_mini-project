@@ -6,7 +6,7 @@ SELECT
     status_code,
     status_name,
 
-    CAST(has_departed AS BIT) AS has_departed,
+    CAST(is_departed AS BIT) AS is_departed,
     CAST(has_arrival_data AS BIT) AS has_arrival_data
 
 FROM (
@@ -31,6 +31,6 @@ FROM (
     flight_status_key,
     status_code,
     status_name,
-    has_departed,
+    is_departed,
     has_arrival_data
 )

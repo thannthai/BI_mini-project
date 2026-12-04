@@ -36,5 +36,6 @@ SELECT
 
 FROM {{ source('nyc_staging', 'weather') }}
 
+-- Ngưỡng làm sạch loại một quan sát EWR 1048,36 mph trong bộ dữ liệu 2013.
 WHERE wind_speed IS NULL
    OR wind_speed <= 200

@@ -9,6 +9,9 @@ model-paths: ["models"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
 
+on-run-start:
+  - "{{ preflight_dimension_rekey() }}"
+
 clean-targets:
   - "target"
   - "dbt_packages"

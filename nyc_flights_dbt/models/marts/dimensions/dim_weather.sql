@@ -1,3 +1,7 @@
+{{ config(
+    pre_hook="{{ begin_dimension_key_check(['weather_key', 'origin', 'time_hour_utc']) }}",
+    post_hook="{{ finish_dimension_key_check(['weather_key', 'origin', 'time_hour_utc']) }}"
+) }}
 
 WITH source_data AS (
     SELECT *
@@ -8,7 +12,7 @@ numbered AS (
     SELECT
         CAST(
             ROW_NUMBER() OVER (
-                ORDER BY origin, time_hour_utc
+                ORDER BY time_hour_utc, origin
             )
             AS INT
         ) AS weather_key,

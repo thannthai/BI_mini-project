@@ -1,3 +1,7 @@
+{{ config(
+    pre_hook="{{ begin_dimension_key_check(['airline_key', 'carrier']) }}",
+    post_hook="{{ finish_dimension_key_check(['airline_key', 'carrier']) }}"
+) }}
 
 WITH source_data AS (
     SELECT

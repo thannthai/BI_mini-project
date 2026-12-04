@@ -1,18 +1,22 @@
 
+import argparse
 import json
-from pathlib import Path
 from datetime import datetime, timezone
+from pathlib import Path
 
 # Locate the project root relative to this script
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 # Locate dbt artifact
-path = (
+default_path = (
     ROOT_DIR
     / "nyc_flights_dbt"
     / "target"
     / "run_results.json"
 )
+parser = argparse.ArgumentParser(description="Đọc kết quả chạy dbt từ run_results.json.")
+parser.add_argument("artifact", nargs="?", type=Path, default=default_path)
+path = parser.parse_args().artifact
 
 if not path.exists():
     raise FileNotFoundError(

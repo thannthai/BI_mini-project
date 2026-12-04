@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: nyc_staging
-    database: NYCFlightsBI
+    database: "{{ target.database }}"
     schema: staging
     tables:
       - name: airlines

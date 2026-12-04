@@ -32,7 +32,7 @@ models:
           - not_null
 
   - name: dim_airport
-    description: "Airport dimension with Unknown member"
+    description: "Sân bay xuất hiện trong flights, gồm mã suy ra khi thiếu bảng tra."
     columns:
       - name: airport_key
         data_tests:
@@ -43,9 +43,24 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: is_inferred
+        description: "Bằng 1 khi mã FAA chưa có trong staging.airports."
+        data_tests: [not_null]
+
+  - name: dim_origin_airport
+    description: "Vai sân bay đi, dùng cùng các cột với dim_airport."
+    columns:
+      - name: airport_key
+        data_tests: [unique, not_null]
+
+  - name: dim_dest_airport
+    description: "Vai sân bay đến, dùng cùng các cột với dim_airport."
+    columns:
+      - name: airport_key
+        data_tests: [unique, not_null]
 
   - name: dim_plane
-    description: "Aircraft dimension with age groups"
+    description: "Máy bay từ bảng tra, máy bay suy ra theo tailnum và Unknown (-1)."
     columns:
       - name: plane_key
         data_tests:
@@ -56,6 +71,9 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: is_inferred
+        description: "Bằng 1 khi tailnum chỉ có trong flights."
+        data_tests: [not_null]
 
   - name: dim_weather
     description: "Hourly departure-airport weather"
@@ -77,17 +95,31 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: is_departed
+        description: "Bằng 1 cho chuyến đã cất cánh."
+        data_tests: [not_null]
+      - name: has_arrival_data
+        description: "Bằng 1 cho chuyến đúng giờ hoặc trễ khi đến."
+        data_tests: [not_null]
 
   - name: fact_flight
-    description: "One row per scheduled flight"
+    description: "Một dòng mỗi chuyến được xếp lịch. Khóa logic MD5 từ bảy cột grain."
+    config:
+      contract:
+        enforced: true
+        alias_types: false
 
     columns:
       - name: flight_key
+        data_type: binary(16)
+        constraints: [{type: not_null}]
         data_tests:
           - unique
           - not_null
 
       - name: date_key
+        data_type: int
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - relationships:
@@ -96,6 +128,8 @@ models:
                 field: date_key
 
       - name: sched_dep_hour_key
+        data_type: tinyint
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - relationships:
@@ -104,6 +138,8 @@ models:
                 field: sched_dep_hour_key
 
       - name: airline_key
+        data_type: int
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - relationships:
@@ -112,22 +148,28 @@ models:
                 field: airline_key
 
       - name: origin_airport_key
+        data_type: int
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - relationships:
               arguments:
-                to: ref('dim_airport')
+                to: ref('dim_origin_airport')
                 field: airport_key
 
       - name: dest_airport_key
+        data_type: int
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - relationships:
               arguments:
-                to: ref('dim_airport')
+                to: ref('dim_dest_airport')
                 field: airport_key
 
       - name: plane_key
+        data_type: int
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - relationships:
@@ -136,6 +178,8 @@ models:
                 field: plane_key
 
       - name: weather_key
+        data_type: int
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - relationships:
@@ -144,12 +188,53 @@ models:
                 field: weather_key
 
       - name: flight_status_key
+        data_type: tinyint
+        constraints: [{type: not_null}]
         data_tests:
           - not_null
           - accepted_values:
               arguments:
                 values: [1, 2, 3, 4]
+                quote: false
           - relationships:
               arguments:
                 to: ref('dim_flight_status')
                 field: flight_status_key
+
+      - name: flight_number
+        data_type: smallint
+        constraints: [{type: not_null}]
+        data_tests: [not_null]
+      - name: sched_dep_time
+        data_type: smallint
+        constraints: [{type: not_null}]
+        description: "Giờ cất cánh theo lịch dạng HHMM, giữ nguyên giá trị nguồn."
+        data_tests: [not_null]
+      - name: dep_delay_min
+        data_type: smallint
+        description: "Độ trễ cất cánh tính bằng phút."
+      - name: arr_delay_min
+        data_type: smallint
+        description: "Độ trễ khi đến tính bằng phút."
+      - name: air_time_min
+        data_type: smallint
+        description: "Thời gian bay tính bằng phút."
+      - name: distance_miles
+        data_type: smallint
+        constraints: [{type: not_null}]
+        description: "Khoảng cách tính bằng dặm."
+        data_tests: [not_null]
+
+  - name: mart_day_features
+    description: "Đặc trưng data mining theo ngày New York, từ Fact và các quan sát thời tiết hợp lệ."
+    columns:
+      - name: full_date
+        data_tests: [unique, not_null]
+      - name: flights
+        data_tests: [not_null]
+      - name: cancel_rate
+        data_tests: [not_null]
+      - name: late_rate
+        description: "Tỷ lệ trễ trong nhóm có dữ liệu đến, NULL khi mẫu số bằng 0."
+      - name: has_weather
+        data_tests: [not_null]

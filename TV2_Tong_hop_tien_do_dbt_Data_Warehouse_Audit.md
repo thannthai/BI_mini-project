@@ -1,318 +1,98 @@
-# TỔNG HỢP TIẾN ĐỘ THÀNH VIÊN 2 — DBT, DATA WAREHOUSE VÀ AUDIT
+# Tổng hợp tiến độ TV2 — dbt, Data Warehouse và audit
 
-**Dự án:** Hệ thống Business Intelligence tích hợp AI — NYC Flights 2013  
-**Vai trò:** Thành viên 2 (TV2) — dbt và Data Warehouse  
-**Ngày tổng hợp:** 12/11/2026  
-**Cơ sở:** Báo cáo nhóm, `phan_cong.md`, tài liệu & script TV1 đã cung cấp, cấu trúc project và nhật ký lệnh do TV2 chia sẻ trong hội thoại.
+**Dự án** · NYC Flights 2013
 
-> **Quy ước trạng thái:** **Đã xác nhận** = có log, ảnh SSMS hoặc file được chia sẻ; **Đã tạo/đã cấu hình (người dùng cho biết)** = có xác nhận của TV2 nhưng chưa xem toàn bộ file nguồn; **Đã hướng dẫn/chưa xác nhận** = có mã hoặc hướng dẫn trong hội thoại, nhưng chưa có bằng chứng đã chạy. Không được đưa mục cuối vào báo cáo như kết quả thực nghiệm đã hoàn tất.
+**Cập nhật** · 04/12/2026
 
-## 1. Phạm vi và kiến trúc nhóm
+**Thiết kế đối chiếu** · Báo cáo BI hoàn thiện, mục 1.5, 2.4, 3.2 và 4.2–4.6
 
-Luồng dữ liệu của dự án:
+Kết quả dưới đây dùng SQL Server cục bộ, dbt Core **1.12.6** và adapter SQL Server **1.12.2**. Các database kiểm thử được tạo từ năm CSV, với staging theo DDL TV1. Baseline trước cập nhật là 15 model và 42/43 test theo log lịch sử. Hướng dẫn thao tác nằm trong [hướng dẫn chạy TV2](HUONG_DAN_CHAY_THU_DBT_TV2.md).
 
-```text
-5 CSV NYC Flights 2013
-    ↓
-TV1: Visual Studio + SSDT/SSIS (Full/Incremental Load)
-    ↓
-SQL Server database: NYCFlightsBI
-    ├── staging: airlines, airports, planes, weather, flights
-    ├── meta: metadata, logging & audit
-    └── dw: Data Warehouse
-             ↑
-      TV2: dbt (models, tests, docs, audit)
-             ↓
-      TV3: Power BI; TV4: Generative AI
-```
+## Thiết kế và thay đổi trong repo
 
-TV2 phụ trách rà soát thiết kế DW Chương 4; thực hiện Chương 6 (biến đổi và nạp DW), Chương 7 (kiểm thử chất lượng), audit phía dbt ở mục 5.6; hướng dẫn chạy phần dbt; bàn giao DW/KPI cho TV3–TV4. Theo phân công có hai mốc: **M2a** (DW bản đầu) và **M2** (DW hoàn chỉnh, tests, docs, backup). TV2 không cần dựng lại package SSIS của TV1.
-
-## 2. Các tài nguyên đã nhận và kiểm tra
-
-### 2.1. Dữ liệu và tài liệu
-
-- Năm tệp nguồn: `nyc_flights.csv`, `nyc_weather.csv`, `nyc_planes.csv`, `nyc_airports.csv`, `nyc_airlines.csv`.
-- Tài liệu: `Bao_cao_Mini_Project_BI_TV1_snapshot.pdf`, `phan_cong.md`, `data_profiling.md`, `HUONG_DAN_SETUP_VA_CHAY.md`, `HUONG_DAN_TV1.md`.
-- Script khởi tạo TV1: `01_create_staging_meta.sql` và các script SSIS/incremental/audit khác (bao gồm `12_quality_audit_v2.sql`).
-- Project SSIS từ TV1: `NYCFlights_ETL.zip`, gồm `NYCFlights_ETL.slnx`, `.dtproj`, `01_FullLoad.dtsx`, `02_IncrementalLoad.dtsx`, `Project.params`.
-- Hai tài liệu SQL thiết kế/kiểm tra DW đã được tạo trong quá trình trao đổi: `TV2_Create_Dimensions_Fact_NYCFlightsBI_v2.sql` (DDL tham khảo) và `TV2_02_validate_dw.sql` (kiểm tra). **Chưa có xác nhận TV2 đã chạy các file SQL này.**
-
-### 2.2. Database và schema
-
-- **Đã xác nhận bằng ảnh SSMS:** SQL instance `DESKTOP-EF4Q034\SQLEXPRESS`; database `NYCFlightsBI`; người dùng database `dbo` trong phiên kiểm tra.
-- Ba schema **đều tồn tại**: `staging`, `dw`, `meta`.
-- Kiểm tra quyền bằng `HAS_PERMS_BY_NAME` trả về `1` cho các quyền đã thử: đọc `staging`, ALTER schema `dw`, CREATE TABLE.
-- TV2 báo đã thấy các bảng staging trong SSMS. **Chưa có ảnh/bảng kết quả đếm từng bảng staging ở thời điểm tổng hợp**; không khẳng định số lượng hàng đã được TV2 đối chiếu.
-
-Số dòng nguồn **theo profiling/báo cáo**, dùng làm mốc đối chiếu, không phải kết quả đo mới trên máy TV2:
-
-| Bảng nguồn | Số dòng chuẩn tham chiếu |
-|---|---:|
-| `staging.flights` | 336.776 |
-| `staging.weather` | 26.115 |
-| `staging.planes` | 3.322 |
-| `staging.airports` | 1.458 |
-| `staging.airlines` | 16 |
-
-### 2.3. Metadata TV1 đã thiết kế
-
-Script TV1 định nghĩa các bảng:
-
-| Bảng | Mục đích |
-|---|---|
-| `meta.package` | Danh mục package/pipeline |
-| `meta.status` | RUNNING / SUCCEEDED / FAILED |
-| `meta.event_type` | START / END / ERROR / VALIDATION |
-| `meta.data_flow` | Luồng xử lý, trạng thái, watermark LSET/CET, đếm dòng |
-| `meta.event_log` | Nhật ký event theo `run_id` và khóa ngoại |
-| `meta.ingest_error` | Lỗi kỹ thuật khi nạp nguồn bởi SSIS (không phải business reject của dbt) |
-
-Theo DDL TV1, `meta.event_log` dùng `run_id UNIQUEIDENTIFIER`, liên kết `package_key`, `data_flow_key`, `event_type_key`, `status_key` và có `event_at_utc`, `rows_read`, `rows_inserted`, `rows_rejected`, `message`. Các khóa ngoại yêu cầu đăng ký package/flow/status/event type hợp lệ trước khi INSERT. Các trường `lset`, `cet` là watermark theo ngày của SSIS; không dùng chúng làm timestamp audit dbt.
-
-## 3. Project dbt TV2 đã thiết lập
-
-**TV2 đã cho biết tự tạo cấu trúc sau:**
-
-```text
-nyc_flights_dbt/
-├── dbt_project.yml
-├── models/
-│   ├── staging/
-│   │   ├── sources.yml
-│   │   ├── stg_airlines.sql
-│   │   ├── stg_airports.sql
-│   │   ├── stg_planes.sql
-│   │   ├── stg_weather.sql
-│   │   └── stg_flights.sql
-│   └── marts/
-│       ├── dimensions/
-│       │   ├── dim_date.sql
-│       │   ├── dim_time_of_day.sql
-│       │   ├── dim_airline.sql
-│       │   ├── dim_airport.sql
-│       │   ├── dim_plane.sql
-│       │   ├── dim_weather.sql
-│       │   └── dim_flight_status.sql
-│       ├── facts/
-│       │   └── fact_flight.sql
-│       └── schema.yml
-├── macros/
-└── tests/
-```
-
-Năm `stg_*` được tạo ở dạng **view**; 7 Dimension và một Fact được materialize thành **table**. Tất cả nằm ở schema `dw`, phù hợp log thực thi. Trong cấu trúc/log được chia sẻ có **13 model**, chưa thấy hai model view role-playing `dim_origin_airport`/`dim_dest_airport` (đã được gợi ý, nhưng chưa có bằng chứng triển khai).
-
-Các quy tắc xử lý đã được hướng dẫn cho các model:
-
-- Giữ nguyên NULL và độ trễ âm; không thay độ trễ NULL bằng 0; giữ giờ HHMM kể cả 2400.
-- `staging.planes.manufacture_year` là năm sản xuất do TV1 đổi tên từ `planes.year`.
-- Nối weather theo `(origin, time_hour)` UTC, không theo giờ địa phương; loại outlier gió `wind_speed > 200 mph` ở lớp biến đổi, nhưng cần ghi reject chính thức vào `meta.dq_reject`.
-- Thành viên Unknown key `-1` để giữ chuyến không khớp thông tin máy bay/sân bay/thời tiết.
-- `fact_flight` có grain một chuyến theo lịch, định danh bằng bảy trường `(year, month, day, carrier, flight, origin, sched_dep_time)`.
-- Bốn trạng thái theo `dep_time`, `arr_delay` và ngưỡng 15 phút: on_time, late, departed_no_arrival, cancelled.
-
-**Giới hạn kiểm chứng:** Các quy tắc trên được mô tả/hướng dẫn trong hội thoại và nguồn thiết kế, **không phải toàn bộ SQL model thực tế đã được TV2 upload để kiểm tra từng dòng**.
-
-## 4. Bằng chứng `dbt run` toàn bộ project — ĐÃ XÁC NHẬN
-
-TV2 đã cung cấp log terminal:
-
-```text
-Running with dbt=1.12.6
-Registered adapter: sqlserver=1.12.2
-Found 13 models, 43 data tests, 5 sources, 578 macros
-Concurrency: 4 threads (target='dev')
-Finished running 8 table models, 5 view models in 9.29 seconds.
-Completed successfully
-PASS=13 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=13
-```
-
-13 model được log tạo thành công:
-
-| Nhóm | Model | Materialization |
+| Hiện trạng trước cập nhật | Yêu cầu báo cáo | File đã cập nhật |
 |---|---|---|
-| Staging | `stg_airlines` | view |
-| Staging | `stg_airports` | view |
-| Staging | `stg_flights` | view |
-| Staging | `stg_planes` | view |
-| Staging | `stg_weather` | view |
-| Dimension | `dim_date` | table |
-| Dimension | `dim_time_of_day` | table |
-| Dimension | `dim_airline` | table |
-| Dimension | `dim_airport` | table |
-| Dimension | `dim_plane` | table |
-| Dimension | `dim_weather` | table |
-| Dimension | `dim_flight_status` | table |
-| Fact | `fact_flight` | table |
+| Fact 25 cột, có bản sao cờ trạng thái và `flight_count`. | Mục 4.2 và 4.4. Một dòng mỗi chuyến xếp lịch. MD5 `BINARY(16)` của `year, month, day, carrier, flight, origin, sched_dep_time`. 15 cột, giữ nguyên HHMM và các độ trễ NULL. | `fact_flight.sql`, `flight_key.sql`, `schema.yml` |
+| Airport chỉ dùng mã khớp bảng tra và một dòng Unknown. Hai view đổi tên cột theo vai. | Mục 4.3.5. 107 mã đang sử dụng, gồm BQN, PSE, SJU và STT suy ra. Hai view dùng tên cột gốc và có `is_inferred`. | `dim_airport.sql`, `dim_origin_airport.sql`, `dim_dest_airport.sql` |
+| Tailnum không khớp bảng tra cùng rơi vào Unknown. | Mục 4.3.6. Thêm 721 thành viên suy ra. Unknown dành cho tailnum NULL. | `dim_plane.sql` |
+| Tên cờ `has_departed`. | Mục 1.5 và 4.3.8. Bốn trạng thái với `is_departed` và `has_arrival_data`. | `dim_flight_status.sql` |
+| Weather đã nối (origin, UTC) và lọc gió trên 200 mph. | Mục 2.4 và 4.3.7. Giữ join UTC, xác minh duy nhất và ghi từ chối R4 theo hợp đồng TV4. Sắp khóa thời tiết theo UTC rồi sân bay để tháng đến sau có thể nối tiếp. | `stg_weather.sql`, `dim_weather.sql`, `assert_weather_natural_key.sql`, `run_dbt_audit.py` |
+| Fact materialized table. Nguồn trỏ cứng database nhóm. | Mục 3.2 và 4.3.1. Nguồn theo target, MERGE theo tháng New York và Full Refresh đồng bộ khi đổi ánh xạ dimension. | `sources.yml`, `fact_flight.sql`, `monthly_flight_batch.sql`, `guard_dimension_keys.sql`, `dbt_project.yml`, các hook trong `dim_airline.sql`, `dim_airport.sql`, `dim_plane.sql`, `dim_weather.sql` |
+| Test cũ tham chiếu cờ đã bỏ và chỉ kiểm tra ít trường hợp. | Mục 4.4.4 và 4.6. Kiểm tra hợp đồng kiểu/NULL, ánh xạ khóa tự nhiên, vai sân bay, inferred, trạng thái và KPI. | `schema.yml`, `assert_flight_consistency.sql`, `assert_fact_shape.sql`, `assert_fact_dimension_mapping.sql`, `assert_inferred_dimensions.sql`, `assert_full_2013_metrics.sql`, `flight_report_metrics.sql`, `report_full_2013_metrics.sql` |
+| Audit mở kết nối riêng trỏ cứng database nhóm và đọc artifact dùng chung. | Mục 3.2. Audit cùng target, artifact theo lần chạy, liên kết mã invocation, ghi cả lỗi trước khi có artifact. | `run_dbt_audit.py`, `read_dbt_audit.py` |
+| Đặc trưng Q9 ở bản nháp TV4 ngoài project. | Theo phân công N3 và mục 4.6. Dựng bảng theo ngày và kiểm tra tổng chuyến, tỷ lệ cùng ngày thiếu thời tiết. | `mart_day_features.sql`, `assert_mart_day_features.sql`, `schema.yml` |
+| Hướng dẫn dùng lệnh cũ. | PowerShell, cấu hình DEV, Full Refresh, batch, SSMS và wrapper theo phiên bản hiện tại. | `README.md` trong project dbt, `HUONG_DAN_CHAY_THU_DBT_TV2.md`, tài liệu này |
 
-**Kết luận được phép rút ra:** dbt đã chạy hết 13 model thành công và tạo quan hệ tương ứng trong schema `dw`. **Chưa thể từ log này kết luận** số dòng Fact đúng 336.776, mọi quan hệ khóa đúng, các KPI khớp báo cáo hay 43 tests đều PASS: `dbt run` không thực hiện toàn bộ các data test.
+`dim_date.sql`, `dim_time_of_day.sql` và các model staging ngoài weather đã phù hợp. `assert_fact_row_count.sql` tiếp tục so Fact với dữ liệu staging hiện có và dùng được cho cả nạp đủ năm lẫn nạp lũy kế. `unique` kiểm tra MD5 trùng. Fact có unique index trên `flight_key`; các quan hệ khóa ngoại được nghiệm thu bằng dbt tests. Contract giữ kiểu gốc SQL Server bằng `alias_types: false` để adapter giữ hai cột `TINYINT`.
 
-## 5. Thí nghiệm audit từ `run_results.json` — ĐÃ XÁC NHẬN
+## Kết quả Full Load 2013
 
-TV2 đã chạy riêng:
+| Kiểm tra | Kỳ vọng | Thực tế DEV |
+|---|---:|---:|
+| Fact | 336.776 | 336.776 |
+| Dòng trùng hoặc NULL `flight_key` | 0 | 0 |
+| `dim_date` / `dim_time_of_day` / `dim_airline` | 365 / 24 / 16 | 365 / 24 / 16 |
+| `dim_airport` / `dim_origin_airport` / `dim_dest_airport` | 107 / 107 / 107 | 107 / 107 / 107 |
+| `dim_plane` / `dim_weather` / `dim_flight_status` | 4.044 / 26.115 / 4 | 4.044 / 26.115 / 4 |
+| Airport inferred / Plane inferred | 4 / 721 | 4 / 721 |
+| Thành viên Unknown trong plane / weather | 1 / 1 | 1 / 1 |
+| Chuyến Unknown plane / suy ra plane | 2.512 / 50.094 | 2.512 / 50.094 |
+| Chuyến đến sân bay suy ra / Unknown weather | 7.602 / 1.556 | 7.602 / 1.556 |
+| Chuyến có nhóm tuổi máy bay | 278.864 | 278.864 |
+| `on_time` / `late` | 247.246 / 80.100 | 247.246 / 80.100 |
+| `departed_no_arrival` / `cancelled` | 1.175 / 8.255 | 1.175 / 8.255 |
+| Chuyến có dữ liệu đến / đã cất cánh | 327.346 / 328.521 | 327.346 / 328.521 |
+| Tỷ lệ đúng giờ / trễ / hủy | 75,53% / 24,47% / 2,45% | 75,53% / 24,47% / 2,45% |
+| Tỷ lệ trễ cất cánh | 22,19% | 22,19% |
+| Trung bình / trung vị / P95 trễ đến (phút) | 6,90 / −5 / 91 | 6,90 / −5 / 91 |
 
-```powershell
-dbt run --select dim_airline
-```
+Bộ kiểm tra đầy đủ dùng `full_2013: true`. Mẫu số đúng giờ và trễ khi đến là 327.346 chuyến có dữ liệu đến. Mẫu số hủy là toàn bộ chuyến và mẫu số trễ cất cánh là 328.521 chuyến đã cất cánh. Test lũy kế dùng số dòng staging đang có.
 
-Và gửi nội dung `target/run_results.json` cho lượt chạy đó. Các trường quan trọng:
+## Kiểm thử và bằng chứng cục bộ
 
-| Thuộc tính | Giá trị ghi nhận |
-|---|---|
-| `dbt_version` | `1.12.6` |
-| `invocation_id` | `34727464-e0d8-441d-a6b8-73d1577bff8f` |
-| `unique_id` | `model.nyc_flights_dbt.dim_airline` |
-| `status` | `success` |
-| `relation_name` | `"NYCFlightsBI"."dw"."dim_airline"` |
-| `execution_time` | `0.313999...` giây |
-| `adapter_response._message` | `OK` |
-| `adapter_response.rows_affected` | `16` |
-| `elapsed_time` | `0.513995...` giây |
-| `generated_at` | `2026-11-12T08:19:31.922014Z` (UTC) |
-
-`rows_affected` là phản hồi của adapter, **không tự động tương đương số dòng mới nạp**; để xác minh số dòng thực trong DW cần `SELECT COUNT(*)` bằng SSMS.
-
-### 5.1. Script đọc audit dễ hiểu
-
-Một script `scripts/read_dbt_audit.py` đã được hướng dẫn để tóm tắt JSON thành bảng. Lần đầu TV2 chạy từ thư mục gốc `BI_mini-project` và gặp lỗi:
-
-```text
-FileNotFoundError: [Errno 2] No such file or directory:
- 'target\\run_results.json'
-```
-
-Nguyên nhân đã xác định: đường dẫn tương đối trỏ vào `BI_mini-project/target` thay vì `BI_mini-project/nyc_flights_dbt/target`.
-
-Đã hướng dẫn chỉnh thành đường dẫn dựa trên vị trí file script:
-
-```python
-ROOT_DIR = Path(__file__).resolve().parent.parent
-path = ROOT_DIR / "nyc_flights_dbt" / "target" / "run_results.json"
-```
-
-**Trạng thái:** có code hướng dẫn sửa; TV2 chưa gửi log xác nhận việc chạy lại script thành công sau khi sửa.
-
-## 6. Audit ghi vào SQL Server — ĐÃ THIẾT KẾ
-
-Sau khi TV2 cung cấp toàn bộ DDL `meta` của TV1, đã thống nhất hướng triển khai:
-
-1. Đăng ký package `dbt_nyc_flights` vào `meta.package` (INSERT có `NOT EXISTS`).
-2. Tạo wrapper `scripts/run_dbt_audit.py` sử dụng `pyodbc` và Windows Authentication.
-3. Khi gọi wrapper: ghi START vào `meta.event_log`; chạy `dbt run`/`test`/`build`; đọc `target/run_results.json`; đăng ký từng model/test vào `meta.data_flow`; ghi event của node; ghi END hoặc ERROR cho cả run.
-4. Dùng một `run_id` cho các event trong cùng lượt; lưu `unique_id`, `invocation_id`, `duration`, `rows_affected` và lỗi trong message.
-5. Không gán `adapter_response.rows_affected` vào `rows_inserted` nếu chưa xác định đúng ngữ nghĩa.
-
-Các lệnh dự kiến:
-
-```powershell
-python -m pip install pyodbc
-python scripts/run_dbt_audit.py run --select dim_airline
-python scripts/run_dbt_audit.py run
-python scripts/run_dbt_audit.py test
-python scripts/run_dbt_audit.py build
-```
-
-**Chưa có bằng chứng TV2 đã tạo/chạy wrapper, đăng ký package dbt trong `meta.package`, hoặc thấy event dbt trong SSMS.** Vì vậy **không ghi rằng audit dbt trong SQL Server đã hoàn tất**.
-
-Cũng chưa có bằng chứng thử `on-run-end` khi model lỗi, hay cơ chế tránh ghi trùng giữa hook và wrapper. `run_results.json` chỉ là artifact tại project dbt và có thể được thay thế ở các lần chạy sau.
-
-## 7. Những việc còn phải thực hiện và lưu bằng chứng
-
-| Ưu tiên | Công việc | Bằng chứng cần thu |
+| Kịch bản | Kết quả SQL Server DEV | Bằng chứng cục bộ |
 |---|---|---|
-| P0 | Chạy `dbt test` hoặc `dbt build` | Log PASS/WARN/ERROR của **43 data tests** |
-| P0 | Đối chiếu DW bằng SSMS | Row count tám bảng, count fact, các trạng thái, Unknown, khóa trùng |
-| P0 | Đối chiếu KPI với nguồn/báo cáo | Đúng giờ 75,53%; trễ 24,47%; hủy 2,45%; trung bình arr_delay 6,90 phút, nếu đúng nguồn |
-| P1 | Xác nhận `read_dbt_audit.py` sau khi sửa path | Console audit report đã chạy thực tế |
-| P1 | Chạy audit wrapper thành công | `meta.event_log` có START, event model, END với cùng run_id |
-| P1 | Thử audit model lỗi | `ERROR/FAILED`, lỗi được ghi, DW hiện có không bị ảnh hưởng |
-| P1 | Thử `on-run-end` riêng và ghi rõ giới hạn | Log hook chạy/không chạy ở các kiểu lỗi; tránh log kép |
-| P1 | Tích hợp `meta.dq_reject` và tham số `meta.business_rule` | DDL đã thống nhất với TV4, bản ghi reject gió outlier và rule_key |
-| P1 | `dbt docs generate`, `dbt docs serve` | Ảnh documentation và lineage |
-| P2 | Kiểm chứng sau incremental 12 tháng của TV1 | So sánh staging ↔ Fact, re-run/no duplicate |
-| P2 | Bàn giao M2 cho TV3/TV4 | Backup `.bak`, cấu trúc bảng, truy vấn KPI, hướng dẫn chạy, ảnh bằng chứng |
+| Phase A, Fact dạng table | Dựng 15 model, 56 test đạt trong build đầu. Sau khi thêm kiểm tra nghiệm thu, 58 test dữ liệu và test KPI năm 2013 đều đạt. | `tmp/dbt-phase-a-build.txt`, `tmp/dbt-phase-a-test.txt`, `tmp/dbt-phase-a-metrics.txt` |
+| Full Refresh cuối cùng | 16 model và 65 test đạt. `parse`, `ls`, `compile`, `test` và `docs generate` thành công. | `tmp/dbt-full/final-full-build.txt`, `tmp/dbt-full/test.txt`, `tmp/dbt-full/target/catalog.json` |
+| Schema và quan hệ Fact | 15 cột vật lý đúng tên, kiểu, độ dài và nullability. Ba measure cho phép NULL. Các kiểm tra uniqueness và FK logic đều đạt. | `tmp/dbt-full/fact-shape.csv`, `tmp/dbt-full/actual-vs-expected.csv` |
+| Chèn mới bằng MERGE | Bản DEV riêng khởi tạo với 27.004 chuyến tháng 1. MERGE thêm 24.279 chuyến tháng 2 có khóa dimension ổn định. Tổng 51.283 khóa duy nhất sau lần chạy đầu và lần chạy lại. | `tmp/dbt-merge-summary.txt`, `tmp/dbt-merge/insert.txt`, `tmp/dbt-merge/rerun.txt` |
+| Audit và R4 | Build ghi START, 16 DBT_MODEL, 65 DBT_TEST, DQ_REJECT và END. R4 ghi một dòng `EWR\|2013-02-12T08:00:00Z`, gió 1.048,36 mph, lần chạy lại thêm 0. Lệnh sai trước khi có artifact ghi START và ERROR. Wrapper từ chối target khác database dự kiến trước khi chạy. | `tmp/dbt-full/audit-runs.csv`, `tmp/dbt-full/dq-reject.csv`, `tmp/dbt-full/audit-reject-target.txt`, `tmp/dbt-full/audit-pre-artifact-error.txt` |
+| `mart_day_features` | 365 ngày, 336.776 chuyến và 364 ngày có thời tiết. Ngày thiếu thời tiết là 31/12/2013. | `tmp/dbt-full/day-features.csv` và test `assert_mart_day_features` |
 
-Các mốc tham chiếu (từ profiling/báo cáo, **không phải số đo hiện tại của TV2**):
+### Kết quả theo batch
 
-| Nội dung | Giá trị tham chiếu |
-|---|---:|
-| Tổng Fact | 336.776 chuyến |
-| on_time | 247.246 |
-| late | 80.100 |
-| departed_no_arrival | 1.175 |
-| cancelled | 8.255 |
-| dim_date / time / airline / airport / plane / weather / status | 365 / 24 / 16 / 104 / 3.323 / 26.115 / 4 |
-| Plane Unknown / Weather Unknown / Destination Unknown | 52.606 / 1.556 / 7.602 |
+Bản `NYCFlightsBI_DBT_BATCH_DEV` được nạp lũy kế từ CSV, weather trước flights. Tháng 1 khởi tạo Fact. Từ tháng 2 đến tháng 12, thành viên mới làm dịch khóa `ROW_NUMBER()` của dim_plane hoặc dim_airport. SQL Server trả 51010 và phép kiểm tra xác nhận các ánh xạ cũ vẫn còn sau rollback. Từng tháng đó được dựng lại đồng bộ sau backup rồi chạy MERGE lại tháng tương ứng.
 
-## 8. Câu lệnh kiểm tra và tiếp tục thực hành
+| Tháng | Chuyến trong tháng | Fact lũy kế | Chênh lệch sau MERGE lại |
+|---|---:|---:|---:|
+| 01 | 27.004 | 27.004 | 0 |
+| 02 | 24.951 | 51.955 | 0 |
+| 03 | 28.834 | 80.789 | 0 |
+| 04 | 28.330 | 109.119 | 0 |
+| 05 | 28.796 | 137.915 | 0 |
+| 06 | 28.243 | 166.158 | 0 |
+| 07 | 29.425 | 195.583 | 0 |
+| 08 | 29.327 | 224.910 | 0 |
+| 09 | 27.574 | 252.484 | 0 |
+| 10 | 28.889 | 281.373 | 0 |
+| 11 | 27.268 | 308.641 | 0 |
+| 12 | 28.135 | 336.776 | 0 |
 
-### 8.1. Chạy tests từ thư mục dbt
+Sau tháng 12, bản batch đạt 65/65 data test. Kiểm tra `EXCEPT` hai chiều giữa DEV Full Load và DEV 12 tháng trả 0 dòng chênh lệch cho Fact, dimensions, hai view và mart theo ngày. Các giá trị thực trong mart được so ở 10 chữ số thập phân. `tmp/dbt-batch-summary.txt`, `tmp/dbt-batch/final-test.txt` và `tmp/dbt-full-vs-batch.txt` lưu log và kết quả đối chiếu.
 
-```powershell
-cd nyc_flights_dbt
-dbt test
-# Hoặc:
-dbt build
-```
+Hook đầu lượt kiểm tra các biến và model được chọn trước khi rekey. Lượt Full Refresh đồng bộ đánh dấu bảng Fact cũ. Với trạng thái mô phỏng gián đoạn trên DEV, lần chạy thường dừng ở lỗi 51011 và Fact bị bỏ qua. Full Refresh đồng bộ thay Fact, xóa dấu cùng bảng cũ và mở lại đường chạy MERGE. Bằng chứng nằm trong `tmp/dbt-rekey-preflight-summary.txt`.
 
-### 8.2. Kiểm tra DW trong SSMS
+Bằng chứng nằm trong `tmp/dbt-full/`, `tmp/dbt-batch/`, `tmp/dbt-merge/` và `nyc_flights_dbt/target/audit/`. Đây là artifact cục bộ. Định nghĩa nghiệm thu và lệnh tạo lại có trong repo.
 
-```sql
-USE NYCFlightsBI;
-GO
-SELECT 'dim_date' AS model, COUNT(*) AS rows_count FROM dw.dim_date
-UNION ALL SELECT 'dim_time_of_day', COUNT(*) FROM dw.dim_time_of_day
-UNION ALL SELECT 'dim_airline', COUNT(*) FROM dw.dim_airline
-UNION ALL SELECT 'dim_airport', COUNT(*) FROM dw.dim_airport
-UNION ALL SELECT 'dim_plane', COUNT(*) FROM dw.dim_plane
-UNION ALL SELECT 'dim_weather', COUNT(*) FROM dw.dim_weather
-UNION ALL SELECT 'dim_flight_status', COUNT(*) FROM dw.dim_flight_status
-UNION ALL SELECT 'fact_flight', COUNT(*) FROM dw.fact_flight;
+## Tra cứu lỗi Fact
 
-SELECT s.status_code, COUNT(*) AS total_flights
-FROM dw.fact_flight AS f
-JOIN dw.dim_flight_status AS s
-    ON f.flight_status_key = s.flight_status_key
-GROUP BY s.status_code;
+Migration `sql/24_dbt_fact_test_failure.sql` thêm bảng `meta.dbt_fact_test_failure`. Audit wrapper lưu mỗi cặp quy tắc và khóa chuyến một lần cho từng lượt test, kèm ngày New York và liên kết tới `meta.event_log` để lấy `run_id`. Hai test lưu chi tiết là `assert_fact_dimension_mapping` và `assert_flight_consistency`. Các kết quả trước đó vẫn tra cứu được sau khi tháng đã chạy lại thành công.
 
-SELECT COUNT(*) AS total_flights,
-       SUM(CASE WHEN plane_key = -1 THEN 1 ELSE 0 END) AS unknown_plane,
-       SUM(CASE WHEN weather_key = -1 THEN 1 ELSE 0 END) AS unknown_weather,
-       SUM(CASE WHEN dest_airport_key = -1 THEN 1 ELSE 0 END) AS unknown_dest
-FROM dw.fact_flight;
-```
+Phép thử DEV tạo sai trạng thái cho một chuyến tháng 2. Wrapper ghi hai bản ghi vi phạm cho đúng chuyến và đúng ngày. Chạy MERGE lại tháng 2 sửa được trạng thái, hai test đạt, Fact vẫn có 51.283 dòng và hai bản ghi của lượt lỗi vẫn còn. Log thử nằm trong `tmp/dbt-fact-audit/`.
 
-### 8.3. Khi đã chạy audit wrapper: xem `meta` trong SSMS
+## Bàn giao TV3 và TV4
 
-```sql
-USE NYCFlightsBI;
-GO
-SELECT TOP (100)
-    e.event_log_key, e.run_id, p.package_name,
-    d.flow_name, et.event_code, s.status_code,
-    e.event_at_utc, e.rows_inserted, e.message
-FROM meta.event_log AS e
-JOIN meta.package AS p ON p.package_key = e.package_key
-LEFT JOIN meta.data_flow AS d ON d.data_flow_key = e.data_flow_key
-JOIN meta.event_type AS et ON et.event_type_key = e.event_type_key
-JOIN meta.status AS s ON s.status_key = e.status_key
-WHERE p.package_name = 'dbt_nyc_flights'
-ORDER BY e.event_log_key DESC;
-```
-
-### 8.4. Tạo dbt docs
-
-```powershell
-cd nyc_flights_dbt
-dbt docs generate
-dbt docs serve
-```
-
-## 9. Tóm tắt để đưa vào báo cáo/trao đổi nhóm
-
-> TV2 đã tiếp nhận SQL Server staging và hợp đồng metadata do TV1 bàn giao; đã dựng project dbt gồm năm staging views, bảy dimensions và một fact. Lần chạy `dbt run` ngày 12/11/2026 hoàn thành 13/13 models, không lỗi, thời gian 9,29 giây. TV2 cũng đã kiểm tra artifact audit của lượt chạy `dim_airline`: trạng thái `success`, adapter phản hồi `rows_affected = 16`, thời gian chạy model khoảng 0,314 giây. Các bước đối chiếu số dòng/KPI, chạy 43 dbt tests, docs, thử lỗi và ghi audit vào `meta.event_log` đã được xác định/hướng dẫn nhưng **chưa có log xác nhận hoàn tất** trong cuộc trao đổi.
-
----
-
-**Nguyên tắc làm báo cáo:** chỉ chụp ảnh và nêu kết quả từ lần chạy thật trên máy. Không mô tả mã mẫu/đề xuất là phần đã triển khai hoặc đã kiểm chứng. Không chạy script reset Incremental của TV1 trên database dùng chung nếu chưa có phương án demo tách biệt và thống nhất với nhóm.
+- Fact bỏ `tailnum`, `dest_code`, `dep_time`, `arr_time`, `sched_arr_time`, `flight_count`, `is_cancelled`, `has_arrival_data`, `is_late` và `is_on_time`. TV3 dùng `COUNTROWS(fact_flight)` và lọc `dim_flight_status.status_code`. Truy vấn SQL tương ứng dùng `COUNT(*)` và join dimension. Lấy tailnum từ `dim_plane`, mã đến từ `dim_dest_airport.faa` và dữ liệu giờ gốc từ staging nếu cần.
+- Hai quan hệ Power BI nối `fact_flight.origin_airport_key` với `dim_origin_airport.airport_key` và `fact_flight.dest_airport_key` với `dim_dest_airport.airport_key`. Đổi các thuộc tính view có tiền tố sang `faa`, `airport_name` và các tên gốc của `dim_airport`. Dùng `is_inferred` để nhận diện thành viên suy ra. Đổi `has_departed` thành `is_departed`.
+- Refresh semantic model sau khi thay schema hoặc rekey. TV4 có thể chuyển nguồn đặc trưng ngày sang `dw.mart_day_features` sau khi DW được triển khai.
+- Triển khai lên database nhóm, cập nhật Power BI/AI của TV3/TV4 và đồng bộ từ điển cấu trúc `meta.ds_*` cần phối hợp với nhóm. Quy tắc ngưỡng đang theo báo cáo trong model dbt. Việc lấy ngưỡng từ `meta.business_rule` nằm ở đợt tích hợp metadata sau.
