@@ -1,4 +1,4 @@
-﻿# TV3 trên thiết kế kho dữ liệu mới
+# TV3 trên thiết kế kho dữ liệu mới
 
 ## Kiểm thử TV1 và TV2
 
@@ -36,5 +36,13 @@ EDA gốc nằm trong [notebook](../scripts/eda/eda_nyc_flights.ipynb) và [mụ
 
 - Full Load qua `DTExec 16 /VALIDATE` với năm đường dẫn CSV cục bộ và database thử. Lệnh này kiểm tra cấu hình package. DTExec 17 đi kèm Visual Studio báo `0x80040154` lúc khởi tạo DTS.Application.
 - Đã đối chiếu toàn bộ cột nguồn của fact và tám dimension trong PBIP với database thử. Đã kiểm tra tham chiếu cột và measure của các biểu đồ. SQL xác nhận các mốc cả năm và ngày 16/01/2013 ở trên.
-- Power BI Desktop mở được ba trang. Lượt refresh trực tiếp chưa đạt do báo lỗi kết nối named instance khi tải fact. Cần kiểm tra lại báo cáo sau refresh, bao gồm drill-through, drill-down, đối chiếu DAX và xuất PBIX mới.
+- Power BI Desktop mở được ba trang. Lượt refresh trực tiếp chưa đạt do báo lỗi kết nối named instance khi tải fact. Nguồn SQL trực tiếp qua shared memory yêu cầu xác nhận đăng nhập Windows trong Power BI. Lượt kiểm tra dưới đây dùng CSV trích từ đúng kho thử.
 - Việc publish và cấp quyền sử dụng dataset cần workspace và thông tin tài khoản do nhóm xác nhận.
+
+## Bản Power BI đã kiểm thử trong Desktop
+
+- Mở [NYC_Flights_TV3_Snapshot.pbix](../powerbi/dashboard_design/NYC_Flights_TV3_Snapshot.pbix) để xem dữ liệu Import của kho thử mà không cần kết nối. Đây là bản demo tại thời điểm kiểm thử. Dùng PBIP và hai tham số SQL ở trên khi cần refresh từ kho.
+- Overview hiển thị **337K** chuyến (SQL đếm **336.776**), **75,53%** đúng giờ, **24,47%** đến trễ, **2,45%** hủy và **22,19%** trễ cất cánh.
+- Đã drill-through ngày **16/01/2013** từ Overview vào Diagnostic. Tại biểu đồ **Flight performance by calendar level**, nút đi xuống cấp kế tiếp chuyển qua tháng January và ngày Jan 16. **Drill up** quay về mức tháng.
+- Data Mining đã hiển thị sáu nhóm ngày, ba cấu hình classifier và AUC kiểm thử 0,687 cho cấu hình có thời tiết.
+- DBT chạy lại tháng 1 bằng MERGE trên kho thử. Kết quả 33 test đạt và tổng số chuyến vẫn là 336.776.

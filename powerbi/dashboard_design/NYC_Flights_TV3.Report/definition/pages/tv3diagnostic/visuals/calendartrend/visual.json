@@ -1,0 +1,170 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "calendartrend",
+    "position":  {
+                     "x":  18,
+                     "y":  1645,
+                     "z":  0,
+                     "height":  385,
+                     "width":  1404
+                 },
+    "visual":  {
+                   "visualType":  "lineChart",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "HierarchyLevel":  {
+                                                                                                                                  "Level":  "Year",
+                                                                                                                                  "Expression":  {
+                                                                                                                                                     "Hierarchy":  {
+                                                                                                                                                                       "Hierarchy":  "Calendar",
+                                                                                                                                                                       "Expression":  {
+                                                                                                                                                                                          "SourceRef":  {
+                                                                                                                                                                                                            "Entity":  "dim_date"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                      }
+                                                                                                                                                                   }
+                                                                                                                                                 }
+                                                                                                                              }
+                                                                                                       },
+                                                                                             "queryRef":  "dim_date.Calendar.Year",
+                                                                                             "nativeQueryRef":  "Year",
+                                                                                             "active":  true
+                                                                                         },
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "HierarchyLevel":  {
+                                                                                                                                  "Level":  "Quarter",
+                                                                                                                                  "Expression":  {
+                                                                                                                                                     "Hierarchy":  {
+                                                                                                                                                                       "Hierarchy":  "Calendar",
+                                                                                                                                                                       "Expression":  {
+                                                                                                                                                                                          "SourceRef":  {
+                                                                                                                                                                                                            "Entity":  "dim_date"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                      }
+                                                                                                                                                                   }
+                                                                                                                                                 }
+                                                                                                                              }
+                                                                                                       },
+                                                                                             "queryRef":  "dim_date.Calendar.Quarter",
+                                                                                             "nativeQueryRef":  "Quarter",
+                                                                                             "active":  false
+                                                                                         },
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "HierarchyLevel":  {
+                                                                                                                                  "Level":  "Month",
+                                                                                                                                  "Expression":  {
+                                                                                                                                                     "Hierarchy":  {
+                                                                                                                                                                       "Hierarchy":  "Calendar",
+                                                                                                                                                                       "Expression":  {
+                                                                                                                                                                                          "SourceRef":  {
+                                                                                                                                                                                                            "Entity":  "dim_date"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                      }
+                                                                                                                                                                   }
+                                                                                                                                                 }
+                                                                                                                              }
+                                                                                                       },
+                                                                                             "queryRef":  "dim_date.Calendar.Month",
+                                                                                             "nativeQueryRef":  "Month",
+                                                                                             "active":  false
+                                                                                         },
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "HierarchyLevel":  {
+                                                                                                                                  "Level":  "Day",
+                                                                                                                                  "Expression":  {
+                                                                                                                                                     "Hierarchy":  {
+                                                                                                                                                                       "Hierarchy":  "Calendar",
+                                                                                                                                                                       "Expression":  {
+                                                                                                                                                                                          "SourceRef":  {
+                                                                                                                                                                                                            "Entity":  "dim_date"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                      }
+                                                                                                                                                                   }
+                                                                                                                                                 }
+                                                                                                                              }
+                                                                                                       },
+                                                                                             "queryRef":  "dim_date.Calendar.Day",
+                                                                                             "nativeQueryRef":  "Day",
+                                                                                             "active":  false
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_flight"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "On-Time Rate"
+                                                                                                                }
+                                                                                                },
+                                                                                      "queryRef":  "fact_flight.On-Time Rate",
+                                                                                      "nativeQueryRef":  "On-Time Rate"
+                                                                                  },
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_flight"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Late Arrival Rate"
+                                                                                                                }
+                                                                                                },
+                                                                                      "queryRef":  "fact_flight.Late Arrival Rate",
+                                                                                      "nativeQueryRef":  "Late Arrival Rate"
+                                                                                  },
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_flight"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Cancellation Rate"
+                                                                                                                }
+                                                                                                },
+                                                                                      "queryRef":  "fact_flight.Cancellation Rate",
+                                                                                      "nativeQueryRef":  "Cancellation Rate"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027Flight performance by calendar level\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                }
+                                                                                   }
+                                                                }
+                                                            ]
+                                              }
+               }
+}
