@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "48eaf9a0c4e3c801161a",
+    "tv3diagnostic",
+    "tv3mining"
+  ],
+  "activePageName": "48eaf9a0c4e3c801161a"
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "profiles",
+  "position": {
+    "x": 24,
+    "y": 25,
+    "z": 0,
+    "width": 1392,
+    "height": 350
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cluster Profile"
+                    }
+                  },
+                  "Property": "cluster"
+                }
+              },
+              "queryRef": "Cluster Profile.cluster",
+              "nativeQueryRef": "cluster"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cluster Profile"
+                    }
+                  },
+                  "Property": "days"
+                }
+              },
+              "queryRef": "Cluster Profile.days",
+              "nativeQueryRef": "days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cluster Profile"
+                    }
+                  },
+                  "Property": "flights"
+                }
+              },
+              "queryRef": "Cluster Profile.flights",
+              "nativeQueryRef": "flights"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cluster Profile"
+                    }
+                  },
+                  "Property": "cancel_rate"
+                }
+              },
+              "queryRef": "Cluster Profile.cancel_rate",
+              "nativeQueryRef": "cancel_rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cluster Profile"
+                    }
+                  },
+                  "Property": "late_rate"
+                }
+              },
+              "queryRef": "Cluster Profile.late_rate",
+              "nativeQueryRef": "late_rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cluster Profile"
+                    }
+                  },
+                  "Property": "q8_anomaly_days"
+                }
+              },
+              "queryRef": "Cluster Profile.q8_anomaly_days",
+              "nativeQueryRef": "q8_anomaly_days"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q9 | Day clusters from the TV4 CSV snapshot'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

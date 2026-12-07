@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "metrics",
+  "position": {
+    "x": 24,
+    "y": 445,
+    "z": 0,
+    "width": 1392,
+    "height": 350
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Classifier Metrics"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "Classifier Metrics.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Classifier Metrics"
+                    }
+                  },
+                  "Property": "auc_test"
+                }
+              },
+              "queryRef": "Classifier Metrics.auc_test",
+              "nativeQueryRef": "auc_test"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Classifier Metrics"
+                    }
+                  },
+                  "Property": "avg_precision_test"
+                }
+              },
+              "queryRef": "Classifier Metrics.avg_precision_test",
+              "nativeQueryRef": "avg_precision_test"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q9 | Late-arrival classifier on the test set'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

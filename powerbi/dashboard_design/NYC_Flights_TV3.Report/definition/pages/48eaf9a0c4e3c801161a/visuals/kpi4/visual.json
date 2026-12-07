@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "kpi4",
+  "position": {
+    "x": 1148,
+    "y": 130,
+    "z": 0,
+    "width": 262,
+    "height": 138
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Late Departure Rate"
+                }
+              },
+              "queryRef": "fact_flight.Late Departure Rate",
+              "nativeQueryRef": "Late Departure Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Late Departure Rate'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

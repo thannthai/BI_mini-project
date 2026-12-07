@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NYC_Flights_DW"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4be1545b-5e60-41de-a4ff-46e18bb08a2d"
+  }
+}

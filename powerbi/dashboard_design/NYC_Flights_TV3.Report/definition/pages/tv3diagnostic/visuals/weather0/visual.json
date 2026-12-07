@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "weather0",
+  "position": {
+    "x": 20,
+    "y": 465,
+    "z": 0,
+    "width": 448,
+    "height": 235
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_weather"
+                    }
+                  },
+                  "Property": "is_raining"
+                }
+              },
+              "queryRef": "dim_weather.is_raining",
+              "nativeQueryRef": "is_raining"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Rain Total Flights"
+                }
+              },
+              "queryRef": "fact_flight.Rain Total Flights",
+              "nativeQueryRef": "Rain Total Flights"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Rain Late Departure Rate"
+                }
+              },
+              "queryRef": "fact_flight.Rain Late Departure Rate",
+              "nativeQueryRef": "Rain Late Departure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Rain Cancellation Rate"
+                }
+              },
+              "queryRef": "fact_flight.Rain Cancellation Rate",
+              "nativeQueryRef": "Rain Cancellation Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'H2 | Rain'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

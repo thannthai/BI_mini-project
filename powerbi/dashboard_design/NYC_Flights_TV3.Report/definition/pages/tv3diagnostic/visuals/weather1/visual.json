@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "weather1",
+  "position": {
+    "x": 486,
+    "y": 465,
+    "z": 0,
+    "width": 448,
+    "height": 235
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_weather"
+                    }
+                  },
+                  "Property": "is_low_visibility"
+                }
+              },
+              "queryRef": "dim_weather.is_low_visibility",
+              "nativeQueryRef": "is_low_visibility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Visibility Total Flights"
+                }
+              },
+              "queryRef": "fact_flight.Visibility Total Flights",
+              "nativeQueryRef": "Visibility Total Flights"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Visibility Late Departure Rate"
+                }
+              },
+              "queryRef": "fact_flight.Visibility Late Departure Rate",
+              "nativeQueryRef": "Visibility Late Departure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Visibility Cancellation Rate"
+                }
+              },
+              "queryRef": "fact_flight.Visibility Cancellation Rate",
+              "nativeQueryRef": "Visibility Cancellation Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'H2 | Low visibility'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

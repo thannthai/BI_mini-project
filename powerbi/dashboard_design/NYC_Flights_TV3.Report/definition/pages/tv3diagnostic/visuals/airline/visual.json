@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "airline",
+  "position": {
+    "x": 720,
+    "y": 130,
+    "z": 0,
+    "width": 335,
+    "height": 320
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_origin_airport"
+                    }
+                  },
+                  "Property": "origin_faa"
+                }
+              },
+              "queryRef": "dim_origin_airport.origin_faa",
+              "nativeQueryRef": "origin_faa"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_airline"
+                    }
+                  },
+                  "Property": "carrier"
+                }
+              },
+              "queryRef": "dim_airline.carrier",
+              "nativeQueryRef": "carrier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight"
+                    }
+                  },
+                  "Property": "Eligible On-Time Rate"
+                }
+              },
+              "queryRef": "fact_flight.Eligible On-Time Rate",
+              "nativeQueryRef": "Eligible On-Time Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q2 | Airline by origin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

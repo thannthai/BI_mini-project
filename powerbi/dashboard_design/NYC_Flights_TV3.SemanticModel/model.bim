@@ -1,0 +1,2119 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"fact_flight\",\"dim_date\",\"dim_time_of_day\",\"dim_airline\",\"dim_origin_airport\",\"dim_dest_airport\",\"dim_plane\",\"dim_weather\",\"dim_flight_status\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "fact_flight_dim_date",
+        "fromColumn": "date_key",
+        "fromTable": "fact_flight",
+        "toColumn": "date_key",
+        "toTable": "dim_date"
+      },
+      {
+        "name": "fact_flight_dim_time_of_day",
+        "fromColumn": "sched_dep_hour_key",
+        "fromTable": "fact_flight",
+        "toColumn": "sched_dep_hour_key",
+        "toTable": "dim_time_of_day"
+      },
+      {
+        "name": "fact_flight_dim_airline",
+        "fromColumn": "airline_key",
+        "fromTable": "fact_flight",
+        "toColumn": "airline_key",
+        "toTable": "dim_airline"
+      },
+      {
+        "name": "fact_flight_dim_origin_airport",
+        "fromColumn": "origin_airport_key",
+        "fromTable": "fact_flight",
+        "toColumn": "origin_airport_key",
+        "toTable": "dim_origin_airport"
+      },
+      {
+        "name": "fact_flight_dim_dest_airport",
+        "fromColumn": "dest_airport_key",
+        "fromTable": "fact_flight",
+        "toColumn": "dest_airport_key",
+        "toTable": "dim_dest_airport"
+      },
+      {
+        "name": "fact_flight_dim_plane",
+        "fromColumn": "plane_key",
+        "fromTable": "fact_flight",
+        "toColumn": "plane_key",
+        "toTable": "dim_plane"
+      },
+      {
+        "name": "fact_flight_dim_weather",
+        "fromColumn": "weather_key",
+        "fromTable": "fact_flight",
+        "toColumn": "weather_key",
+        "toTable": "dim_weather"
+      },
+      {
+        "name": "fact_flight_dim_flight_status",
+        "fromColumn": "flight_status_key",
+        "fromTable": "fact_flight",
+        "toColumn": "flight_status_key",
+        "toTable": "dim_flight_status"
+      },
+      {
+        "name": "e6c74c4a-3da7-4b57-97a7-8adff70f605a",
+        "fromColumn": "full_date",
+        "fromTable": "dim_date",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_d60c610b-a987-410a-8bcd-e3b6a9006a70"
+      },
+      {
+        "name": "fe60bcf4-45d2-4222-8169-893fec8605fa",
+        "fromColumn": "time_hour_utc",
+        "fromTable": "dim_weather",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_af09d3b0-b86f-46b4-8bc0-ac61575d215b"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "fact_flight",
+        "columns": [
+          {
+            "name": "flight_key",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "8763ea39-6936-4e79-9a3e-6d56f0f59906",
+            "sourceColumn": "flight_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "ad791a83-ff75-45b6-84aa-8509369e6afa",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sched_dep_hour_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "f6a63c29-c761-45f1-a817-a6da1e404ed0",
+            "sourceColumn": "sched_dep_hour_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airline_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "67d39e8a-8e8b-4b6b-b6a8-48fbf2415e25",
+            "sourceColumn": "airline_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_airport_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "a5888cdf-1060-44dc-99c7-c9af14e22f64",
+            "sourceColumn": "origin_airport_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_airport_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "449ad676-2af0-4221-bee4-c51afff7e1a0",
+            "sourceColumn": "dest_airport_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "plane_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "adc10c4c-e741-4d8e-914e-625114fe0bfd",
+            "sourceColumn": "plane_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "16639adb-2a7f-4df9-8417-0e27763dc584",
+            "sourceColumn": "weather_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flight_status_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "09b8f213-b923-4d30-8744-023539bcb191",
+            "sourceColumn": "flight_status_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flight_number",
+            "dataType": "int64",
+            "lineageTag": "c58d5837-9497-4925-87f8-e96ba246dc68",
+            "sourceColumn": "flight_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sched_dep_time",
+            "dataType": "int64",
+            "lineageTag": "fb176985-db03-43da-acad-df51a5de3008",
+            "sourceColumn": "sched_dep_time",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dep_delay_min",
+            "dataType": "int64",
+            "lineageTag": "f7381747-a220-44c1-8a74-54f9989dd905",
+            "sourceColumn": "dep_delay_min",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "arr_delay_min",
+            "dataType": "int64",
+            "lineageTag": "b80d5272-4ed5-406b-b429-ceb2b2921c82",
+            "sourceColumn": "arr_delay_min",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "air_time_min",
+            "dataType": "int64",
+            "lineageTag": "5554a12d-a10d-4060-bde0-78d76b92f19f",
+            "sourceColumn": "air_time_min",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distance_miles",
+            "dataType": "int64",
+            "lineageTag": "3c1e908f-d1fd-49af-ae87-ee829415687e",
+            "sourceColumn": "distance_miles",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "edaa3ebc-10a2-4357-9928-83d588c5169d",
+        "measures": [
+          {
+            "name": "Total Flights",
+            "expression": "COUNTROWS(fact_flight)",
+            "formatString": "#,0",
+            "lineageTag": "23349811-da1d-4914-acdc-2731f72aace7"
+          },
+          {
+            "name": "Valid Arrivals",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_flight_status[has_arrival_data] = TRUE()))",
+            "formatString": "#,0",
+            "lineageTag": "377a2d49-9fc4-4c9a-8128-33bb3a112299"
+          },
+          {
+            "name": "On-Time Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_flight_status[status_code] = \"on_time\"))",
+            "formatString": "#,0",
+            "lineageTag": "922c6aa0-bf59-497d-b518-810f90e6befd"
+          },
+          {
+            "name": "Late Arrivals",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_flight_status[status_code] = \"late\"))",
+            "formatString": "#,0",
+            "lineageTag": "3a3e991e-5baa-4795-b2d5-6ee0b18526e2"
+          },
+          {
+            "name": "Cancelled Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_flight_status[status_code] = \"cancelled\"))",
+            "formatString": "#,0",
+            "lineageTag": "8af7899d-43ca-4e5a-a45c-9a0b7b5ad633"
+          },
+          {
+            "name": "Valid Departures",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_flight_status[is_departed] = TRUE()))",
+            "formatString": "#,0",
+            "lineageTag": "2979caa5-21d2-496b-a4f5-d1ac770bd802"
+          },
+          {
+            "name": "Late Departures",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_flight_status[is_departed] = TRUE()), KEEPFILTERS(fact_flight[dep_delay_min] >= 15))",
+            "formatString": "#,0",
+            "lineageTag": "455a8064-98be-4a68-ad3a-7e3da237de47"
+          },
+          {
+            "name": "On-Time Rate",
+            "expression": "DIVIDE([On-Time Flights] + 0, [Valid Arrivals])",
+            "formatString": "0.00%",
+            "lineageTag": "e95e291f-54bb-4b97-8c52-f9a01e1ffdce"
+          },
+          {
+            "name": "Late Arrival Rate",
+            "expression": "DIVIDE([Late Arrivals] + 0, [Valid Arrivals])",
+            "formatString": "0.00%",
+            "lineageTag": "331cfd55-bfbe-4780-8596-54d531156019"
+          },
+          {
+            "name": "Cancellation Rate",
+            "expression": "DIVIDE([Cancelled Flights] + 0, [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "fd9998a5-cfc7-491e-8346-59a41b4a728d"
+          },
+          {
+            "name": "Late Departure Rate",
+            "expression": "DIVIDE([Late Departures] + 0, [Valid Departures])",
+            "formatString": "0.00%",
+            "lineageTag": "4c0649e4-e904-4c6e-b920-8202ac3f4cf5"
+          },
+          {
+            "name": "Avg Arrival Delay",
+            "expression": "AVERAGE(fact_flight[arr_delay_min])",
+            "formatString": "0.00",
+            "lineageTag": "bf94c9e3-682e-4e4f-8732-e995499a0a9f"
+          },
+          {
+            "name": "Median Arrival Delay",
+            "expression": "MEDIAN(fact_flight[arr_delay_min])",
+            "formatString": "0.00",
+            "lineageTag": "69bce3ad-434b-4c69-945a-201d116c0141"
+          },
+          {
+            "name": "P95 Arrival Delay",
+            "expression": "PERCENTILE.INC(fact_flight[arr_delay_min], 0.95)",
+            "formatString": "0.00",
+            "lineageTag": "561b073f-5c78-4ce2-b192-2049aaad009a"
+          },
+          {
+            "name": "Abnormal Day",
+            "expression": "IF([Cancellation Rate] >= 0.10 || (NOT ISBLANK([On-Time Rate]) && [On-Time Rate] < 0.50), 1, 0)",
+            "formatString": "0",
+            "lineageTag": "eb72b991-5adf-4c12-b6e3-c772806d5a4d"
+          },
+          {
+            "name": "Rain Coverage",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in]))), [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "c7b375c5-f4c9-4d24-973f-40de44363ae7"
+          },
+          {
+            "name": "Visibility Coverage",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi]))), [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "2e39fd66-16b3-4672-b071-e61d098d1bd6"
+          },
+          {
+            "name": "Wind Coverage",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200)), [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "975863af-f30f-4bc5-85dd-aa8106e3b8f0"
+          },
+          {
+            "name": "New Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
+            "formatString": "#,0",
+            "lineageTag": "bd3311b4-0ba6-4202-b0c4-24c081427db2"
+          },
+          {
+            "name": "New Valid Arrivals",
+            "expression": "CALCULATE([Valid Arrivals], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
+            "formatString": "#,0",
+            "lineageTag": "b9db3e3c-b6ee-49ad-ae3f-01452db273a8"
+          },
+          {
+            "name": "New Late Arrival Rate",
+            "expression": "CALCULATE([Late Arrival Rate], KEEPFILTERS(dim_plane[age_group] = \"New\"))",
+            "formatString": "0.00%",
+            "lineageTag": "5d3b7c4c-08c0-443a-8401-6cb7040b955f"
+          },
+          {
+            "name": "Old Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
+            "formatString": "#,0",
+            "lineageTag": "98358385-cfbc-44f4-990c-bab443485d22"
+          },
+          {
+            "name": "Old Valid Arrivals",
+            "expression": "CALCULATE([Valid Arrivals], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
+            "formatString": "#,0",
+            "lineageTag": "f85e30e6-510d-4859-a92e-a9d00face972"
+          },
+          {
+            "name": "Old Late Arrival Rate",
+            "expression": "CALCULATE([Late Arrival Rate], KEEPFILTERS(dim_plane[age_group] = \"Old\"))",
+            "formatString": "0.00%",
+            "lineageTag": "1422b72e-af0c-4e6d-b4d3-6da9afef1556"
+          },
+          {
+            "name": "Age Difference pp",
+            "expression": "IF([New Total Flights] >= 500 && [Old Total Flights] >= 500 && NOT ISBLANK([New Late Arrival Rate]) && NOT ISBLANK([Old Late Arrival Rate]), 100 * ([Old Late Arrival Rate] - [New Late Arrival Rate]))",
+            "formatString": "0.00",
+            "lineageTag": "52a46ce8-3579-41a8-99e8-e1c0d1a9ed19"
+          },
+          {
+            "name": "Age CI Margin pp",
+            "expression": "IF(NOT ISBLANK([Age Difference pp]), 195.9964 * SQRT(DIVIDE([New Late Arrival Rate] * (1 - [New Late Arrival Rate]), [New Valid Arrivals]) + DIVIDE([Old Late Arrival Rate] * (1 - [Old Late Arrival Rate]), [Old Valid Arrivals])))",
+            "formatString": "0.00",
+            "lineageTag": "860ee6bf-dfea-4c47-beb9-e84bbe930ec3"
+          },
+          {
+            "name": "Age CI Low pp",
+            "expression": "IF(NOT ISBLANK([Age Difference pp]), [Age Difference pp] - [Age CI Margin pp])",
+            "formatString": "0.00",
+            "lineageTag": "ea7c2dd8-f3cd-4ab9-a4ff-a665418dc855"
+          },
+          {
+            "name": "Age CI High pp",
+            "expression": "IF(NOT ISBLANK([Age Difference pp]), [Age Difference pp] + [Age CI Margin pp])",
+            "formatString": "0.00",
+            "lineageTag": "8db1e89c-c1ce-4076-b80b-c52de3ffa7bd"
+          },
+          {
+            "name": "Rain Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
+            "formatString": "#,0",
+            "lineageTag": "c31833c1-e24b-4da1-9051-53b28ddf9f60"
+          },
+          {
+            "name": "Rain Late Departure Rate",
+            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
+            "formatString": "0.00%",
+            "lineageTag": "c4ff29a0-84ca-437a-b01c-0f6bd135c91e"
+          },
+          {
+            "name": "Rain Cancellation Rate",
+            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])))",
+            "formatString": "0.00%",
+            "lineageTag": "1f77f2c5-db7d-4989-83ad-8de8f8b3af00"
+          },
+          {
+            "name": "Rain Exposure Rate",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[precip_in])), KEEPFILTERS(dim_weather[is_raining] = TRUE())) + 0, [Rain Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "d6742801-8eb2-4565-bc41-956181b2a7c0"
+          },
+          {
+            "name": "Visibility Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
+            "formatString": "#,0",
+            "lineageTag": "6880896c-9f6e-415c-a6c2-8d02a29f5fea"
+          },
+          {
+            "name": "Visibility Late Departure Rate",
+            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
+            "formatString": "0.00%",
+            "lineageTag": "f14cd6cc-75fa-4a9f-80b0-e6ca1cc04e67"
+          },
+          {
+            "name": "Visibility Cancellation Rate",
+            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])))",
+            "formatString": "0.00%",
+            "lineageTag": "2e8b6b58-0680-4ed1-ba07-62dfa41106f8"
+          },
+          {
+            "name": "Visibility Exposure Rate",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[visib_mi])), KEEPFILTERS(dim_weather[is_low_visibility] = TRUE())) + 0, [Visibility Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "01d41192-da44-4924-aa97-a7cd9049ea5a"
+          },
+          {
+            "name": "Wind Total Flights",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
+            "formatString": "#,0",
+            "lineageTag": "b032e365-313b-492c-843b-18564767f008"
+          },
+          {
+            "name": "Wind Late Departure Rate",
+            "expression": "CALCULATE([Late Departure Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
+            "formatString": "0.00%",
+            "lineageTag": "e86f205a-b78c-40b0-b460-4ecd984f8911"
+          },
+          {
+            "name": "Wind Cancellation Rate",
+            "expression": "CALCULATE([Cancellation Rate], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200))",
+            "formatString": "0.00%",
+            "lineageTag": "8114544d-fbd2-4c78-89e3-c59474990658"
+          },
+          {
+            "name": "Wind Exposure Rate",
+            "expression": "DIVIDE(CALCULATE([Total Flights], KEEPFILTERS(NOT ISBLANK(dim_weather[wind_speed_mph])), KEEPFILTERS(dim_weather[wind_speed_mph] <= 200), KEEPFILTERS(dim_weather[is_strong_wind] = TRUE())) + 0, [Wind Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "d7c30bb5-6dcf-4a5a-ab6e-784eec39c126"
+          },
+          {
+            "name": "Eligible On-Time Rate",
+            "expression": "IF([Total Flights] >= 500, [On-Time Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "40171b9a-0b0e-4c7a-a9de-bf6751663d63"
+          },
+          {
+            "name": "Eligible Late Departure Rate",
+            "expression": "IF([Total Flights] >= 500, [Late Departure Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "ec240e64-b8e6-4a1f-b94f-cad2922d45d5"
+          },
+          {
+            "name": "Eligible Late Arrival Rate",
+            "expression": "IF([Total Flights] >= 500, [Late Arrival Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "3698adcc-1642-4097-8c6e-691ee7a7e28b"
+          },
+          {
+            "name": "Eligible Cancellation Rate",
+            "expression": "IF([Total Flights] >= 500, [Cancellation Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "41fdd20b-38e1-4c71-9c1c-3807044a936a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_flight",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"fact_flight\"]}[Data],",
+                "    TextFlightKey = Table.TransformColumns(Data, {{\"flight_key\", each Binary.ToText(_, BinaryEncoding.Hex), type text}})",
+                "in",
+                "    TextFlightKey"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "aab218d6-ff22-47e3-b4ea-8e3dea5ec909",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "33eaa172-eeec-4a1f-b1d2-4bdbc2b22e29",
+            "sourceColumn": "full_date",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_d60c610b-a987-410a-8bcd-e3b6a9006a70"
+                },
+                "isDefault": true,
+                "relationship": "e6c74c4a-3da7-4b57-97a7-8adff70f605a"
+              }
+            ]
+          },
+          {
+            "name": "year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "13031e18-449e-45c3-8c91-67cea846c1ab",
+            "sourceColumn": "year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "978679e5-e701-4574-bd2d-9e0b3fcae718",
+            "sourceColumn": "quarter",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "f8310146-2c8a-4095-affc-52f5bf0c95b6",
+            "sourceColumn": "month",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "lineageTag": "e2ad26aa-9958-4a2f-b2cf-1b7afc1d4420",
+            "sortByColumn": "month",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "6ef87b8e-0666-44d7-88c8-62006b48c48c",
+            "sourceColumn": "day_of_month",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "day_of_week",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "07a93f33-52f9-4026-ba30-b752e74f3967",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "lineageTag": "553a0be1-b933-46a3-adae-1a6483a5df39",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "lineageTag": "7f581fa8-7bea-469b-8f62-5a8092243bb1",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_of_year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "56a79edb-9746-43ba-9ae1-9b28c6b203f9",
+            "sourceColumn": "week_of_year",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "f6f98530-4d77-43af-9565-261da5c59586",
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_date\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "year"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "quarter"
+              },
+              {
+                "name": "Month",
+                "ordinal": 2,
+                "column": "month_name"
+              },
+              {
+                "name": "Day",
+                "ordinal": 3,
+                "column": "full_date"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dim_time_of_day",
+        "columns": [
+          {
+            "name": "sched_dep_hour_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "3a209eb9-40c7-4222-b23e-07bf0fdebfc5",
+            "sourceColumn": "sched_dep_hour_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour",
+            "dataType": "int64",
+            "lineageTag": "516ec830-c420-4147-a782-132b0190ef68",
+            "sourceColumn": "hour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_part",
+            "dataType": "string",
+            "lineageTag": "7cbd4221-0dc9-48c8-8bbb-cc472e409d73",
+            "sourceColumn": "day_part",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b71a2b64-1273-4853-bb89-885e333ca090",
+        "partitions": [
+          {
+            "name": "dim_time_of_day",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_time_of_day\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_airline",
+        "columns": [
+          {
+            "name": "airline_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "1885130f-0e63-44e1-8fd8-40bff332e95a",
+            "sourceColumn": "airline_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "carrier",
+            "dataType": "string",
+            "lineageTag": "26eb09b4-c369-47ea-ab66-16dc787fdfe3",
+            "sourceColumn": "carrier",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airline_name",
+            "dataType": "string",
+            "lineageTag": "64fc0d7e-10d8-466c-9465-0746482a7357",
+            "sourceColumn": "airline_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "e4d98780-372c-4c50-9748-f016cec1a45f",
+        "partitions": [
+          {
+            "name": "dim_airline",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_airline\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_origin_airport",
+        "columns": [
+          {
+            "name": "origin_airport_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "b86e131a-2e5e-4a6f-8e69-dd172615d7c8",
+            "sourceColumn": "airport_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_faa",
+            "dataType": "string",
+            "lineageTag": "a31c823d-643e-41f3-9a4b-9f68b8a9e507",
+            "sourceColumn": "faa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_airport_name",
+            "dataType": "string",
+            "lineageTag": "2b169d4c-4e82-486c-ba59-ce262eba6dd9",
+            "sourceColumn": "airport_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_latitude",
+            "dataType": "double",
+            "lineageTag": "60613f07-00c6-4632-ab1b-57988c2f3316",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_longitude",
+            "dataType": "double",
+            "lineageTag": "a4eab648-4e60-4449-9ba2-1cd85dc773f0",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_altitude",
+            "dataType": "int64",
+            "lineageTag": "11770568-06b1-4c2c-8103-1710a4a94111",
+            "sourceColumn": "altitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_tz",
+            "dataType": "int64",
+            "lineageTag": "9bc289b0-fd40-431d-b9ae-8f6b7700db2f",
+            "sourceColumn": "tz",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_dst",
+            "dataType": "string",
+            "lineageTag": "a0ec0af2-d315-4be5-8242-4a079d41b0fc",
+            "sourceColumn": "dst",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_tzone",
+            "dataType": "string",
+            "lineageTag": "7871aa57-516c-4f52-9247-3e35e68e3809",
+            "sourceColumn": "tzone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_nyc_origin",
+            "dataType": "boolean",
+            "lineageTag": "89ef2168-8b20-4069-9347-55675614b476",
+            "sourceColumn": "is_nyc_origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_inferred",
+            "dataType": "boolean",
+            "sourceColumn": "is_inferred",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "1553d785-aafe-4bda-b8f2-54b691f9dddd",
+        "partitions": [
+          {
+            "name": "dim_origin_airport",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_origin_airport\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_dest_airport",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "dest_airport_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "eef65904-04cd-4b7b-8610-7b6e25fe90e8",
+            "sourceColumn": "airport_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_faa",
+            "dataType": "string",
+            "lineageTag": "b5fcc0da-5a8a-4e93-a6fe-3463050160d5",
+            "sourceColumn": "faa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_airport_name",
+            "dataType": "string",
+            "lineageTag": "488f9a40-a96b-4285-bde3-c422f80ef64f",
+            "sourceColumn": "airport_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_latitude",
+            "dataType": "double",
+            "lineageTag": "19cbdbd5-4a3f-49bc-8a73-21e0802f140d",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_longitude",
+            "dataType": "double",
+            "lineageTag": "9e3f6c0e-53a0-4263-8874-795183c83912",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_altitude",
+            "dataType": "int64",
+            "lineageTag": "79d482ba-7bbc-47bc-b71e-0842cf656f66",
+            "sourceColumn": "altitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_tz",
+            "dataType": "int64",
+            "lineageTag": "dd6f9086-b3ce-450f-8623-c305035b084d",
+            "sourceColumn": "tz",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_dst",
+            "dataType": "string",
+            "lineageTag": "de3cfc48-b1fd-4edb-9840-ab15ae5bde69",
+            "sourceColumn": "dst",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dest_tzone",
+            "dataType": "string",
+            "lineageTag": "5dd0b557-c4b1-4e77-bf5f-8224a7a1acb6",
+            "sourceColumn": "tzone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_nyc_origin",
+            "dataType": "boolean",
+            "lineageTag": "5897fbd2-0da0-4335-867d-1c26a41507fe",
+            "sourceColumn": "is_nyc_origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_inferred",
+            "dataType": "boolean",
+            "sourceColumn": "is_inferred",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "875c5873-d42d-43d5-95d2-a465da8efe65",
+        "partitions": [
+          {
+            "name": "dim_dest_airport",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_dest_airport\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_plane",
+        "columns": [
+          {
+            "name": "plane_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "67d76136-1d64-491b-89bc-ab62f04458ff",
+            "sourceColumn": "plane_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tailnum",
+            "dataType": "string",
+            "lineageTag": "6d09d5d1-8a4a-4524-ba8c-cea1cd7f7495",
+            "sourceColumn": "tailnum",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "manufacture_year",
+            "dataType": "int64",
+            "lineageTag": "7ae710e6-b5f9-4bf6-845c-6c3d32ad61bc",
+            "sourceColumn": "manufacture_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_in_2013",
+            "dataType": "int64",
+            "lineageTag": "83b850cd-7e48-4d53-be2b-46d5b8604896",
+            "sourceColumn": "age_in_2013",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_group",
+            "dataType": "string",
+            "lineageTag": "e92a36f7-7b6c-4024-b9ea-c4711b586ca2",
+            "sourceColumn": "age_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "lineageTag": "6e170e90-ee4e-420c-80e8-b54672b8f7d4",
+            "sourceColumn": "type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "manufacturer",
+            "dataType": "string",
+            "lineageTag": "9f2f45ed-e0ed-491f-9b47-d0edd98194cb",
+            "sourceColumn": "manufacturer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model",
+            "dataType": "string",
+            "lineageTag": "40b7cb6b-da62-4c58-ba74-ba337b4a3e52",
+            "sourceColumn": "model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "engines",
+            "dataType": "int64",
+            "lineageTag": "faf9c6a9-aa82-418a-bcf7-f727c5d33a2d",
+            "sourceColumn": "engines",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seats",
+            "dataType": "int64",
+            "lineageTag": "7747b9ba-c26b-4bdf-8d8b-38d9b24a3f21",
+            "sourceColumn": "seats",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "engine",
+            "dataType": "string",
+            "lineageTag": "7b693044-6907-445c-b029-202c4ea70011",
+            "sourceColumn": "engine",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_inferred",
+            "dataType": "boolean",
+            "sourceColumn": "is_inferred",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "0723eb95-2428-4a50-8dc0-b7e1f5ca9263",
+        "partitions": [
+          {
+            "name": "dim_plane",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_plane\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_weather",
+        "columns": [
+          {
+            "name": "weather_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "c9c139d6-369c-4079-80b2-8514588d954e",
+            "sourceColumn": "weather_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin",
+            "dataType": "string",
+            "lineageTag": "bc6ebe85-b921-4146-bbc5-ef57f843fbfc",
+            "sourceColumn": "origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "time_hour_utc",
+            "dataType": "dateTime",
+            "lineageTag": "a4ed7055-8bd9-44a3-8a36-c982e6084b11",
+            "sourceColumn": "time_hour_utc",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_af09d3b0-b86f-46b4-8bc0-ac61575d215b"
+                },
+                "isDefault": true,
+                "relationship": "fe60bcf4-45d2-4222-8169-893fec8605fa"
+              }
+            ]
+          },
+          {
+            "name": "obs_year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "135adb5f-f7a0-4b92-b9bd-38a9de461a06",
+            "sourceColumn": "obs_year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "obs_month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "2adcf785-df67-4045-9ade-809d0820a9b1",
+            "sourceColumn": "obs_month",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "obs_day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "1ee5835b-2280-4b15-8c52-91dcc280e088",
+            "sourceColumn": "obs_day",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "obs_hour",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "61eb0f0b-f50c-4538-bdba-01f1f07fd2cb",
+            "sourceColumn": "obs_hour",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "temp_f",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "c24e7680-d332-4670-8f95-823f5322ba47",
+            "sourceColumn": "temp_f",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "dewp_f",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "2a866f86-4a55-4e3d-b47f-369922ca304f",
+            "sourceColumn": "dewp_f",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "humid_pct",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "6ca5d258-26d4-4c10-a7c3-8995c5735f75",
+            "sourceColumn": "humid_pct",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "wind_dir_deg",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "lineageTag": "ccf7f637-6103-458c-a12b-08e1aa890cfe",
+            "sourceColumn": "wind_dir_deg",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "wind_speed_mph",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "911a4105-82f7-4240-8d51-5fbbdd205e2b",
+            "sourceColumn": "wind_speed_mph",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "precip_in",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "2a36a5f9-e7c9-4983-84d5-b0aec784ff65",
+            "sourceColumn": "precip_in",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "pressure_mb",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "4645440b-ef47-422c-a81c-40dcf67d1169",
+            "sourceColumn": "pressure_mb",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "visib_mi",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "6e2ffd1d-e8d4-4791-bc4d-46b026375cdd",
+            "sourceColumn": "visib_mi",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "is_raining",
+            "dataType": "boolean",
+            "lineageTag": "4853b456-8d33-41c6-ae4a-ff14e58c896d",
+            "sourceColumn": "is_raining",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_low_visibility",
+            "dataType": "boolean",
+            "lineageTag": "e28208dd-49cc-4438-be4b-8a6692fc3db1",
+            "sourceColumn": "is_low_visibility",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_strong_wind",
+            "dataType": "boolean",
+            "lineageTag": "e0cc85f4-0cd0-42e6-889b-50b855126898",
+            "sourceColumn": "is_strong_wind",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "2b86f61c-538c-4354-97f1-faefb91575e6",
+        "partitions": [
+          {
+            "name": "dim_weather",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_weather\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_flight_status",
+        "columns": [
+          {
+            "name": "flight_status_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "03fa09f9-b40e-426b-b3d8-79469be2c42d",
+            "sourceColumn": "flight_status_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status_code",
+            "dataType": "string",
+            "lineageTag": "2e17114a-a2ec-4772-a697-65bbf8e0a07e",
+            "sourceColumn": "status_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status_name",
+            "dataType": "string",
+            "lineageTag": "307e0952-6a8f-40f5-9209-bf33e05c9451",
+            "sourceColumn": "status_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_departed",
+            "dataType": "boolean",
+            "lineageTag": "8b64e263-a7fe-43c3-9db1-6718b1c8488c",
+            "sourceColumn": "is_departed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "has_arrival_data",
+            "dataType": "boolean",
+            "lineageTag": "55726fb4-3281-42b0-ad91-35f599fd9af9",
+            "sourceColumn": "has_arrival_data",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "e88bc95e-fe4a-491a-be60-8af571dd5439",
+        "partitions": [
+          {
+            "name": "dim_flight_status",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(SqlServerName, SqlDatabaseName),",
+                "    Data = Source{[Schema=\"dw\", Item=\"dim_flight_status\"]}[Data]",
+                "in",
+                "    Data"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_ca57e66a-147c-432b-a6a4-76bd01f8dc7b",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "f355177e-741c-410e-ac06-ea86632892fc",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "f95956a7-832f-4a52-a651-111362cdc7fa",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "cf7baa60-a551-4ab7-9426-2001dab102bf",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "6bb88fb7-7b61-495e-9e5b-8774ded5deb4",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6a5f4621-9e04-4d85-8a39-505b8525b778",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "c6a723ae-bd03-434b-9228-b7156aa0820b",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "b1fa2655-0166-4a68-9d3e-1176eb9af8ff",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "ba72a1b7-35a4-4af9-a585-573d8a8566c4",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "93c8350c-011d-4caf-9a75-f8f042bf8ca1",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "06a75b21-6599-4383-a127-f74ab921b42b",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "28128a18-a2c9-4f07-8699-0a46e880bcab",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "c445dd97-7afb-4e80-a071-f8196ae8705a"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "bfc7a668-d992-4e48-a5ec-7fe5fc767d68",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_ca57e66a-147c-432b-a6a4-76bd01f8dc7b",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_d60c610b-a987-410a-8bcd-e3b6a9006a70",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "5edd0690-a26f-4d3f-bd0c-1e167ec6e1af",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "fea2c546-dab9-4526-a728-a04066c50720",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "1d664e6c-df63-434e-a4a4-204d29b9cd86",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "874e9ddd-de3e-40be-97c2-f34223e3b96f",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "741646d2-f303-459d-864e-5408d77768ef",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "95849461-622a-4c84-8df0-d2d289c14002",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "f5d7a962-7b01-4f03-99c8-b57ab74c7c7e",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "28f2003d-7c97-42f9-abcd-ba8a2e9e1e29",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "860408a9-09ed-4e57-b122-49679d8e6e55",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "0b52ab7c-1054-4740-bba4-9a311c0d49d6",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "89389879-2ab1-421e-b8bc-fdbabc59ae78",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "bf409dcd-793a-4719-8e11-f7252d85fa0f"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "c3c6048f-fdaa-4ce6-8bb8-42e4f4097f97",
+        "partitions": [
+          {
+            "name": "LocalDateTable_d60c610b-a987-410a-8bcd-e3b6a9006a70",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('dim_date'[full_date])), 1, 1), Date(Year(MAX('dim_date'[full_date])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "LocalDateTable_af09d3b0-b86f-46b4-8bc0-ac61575d215b",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "6d36846a-2992-446a-8d66-0c849b6404db",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "fcb90c64-f607-4565-a247-6b5eb8528e67",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "5c63370b-ecdd-47f3-a7ab-d457d7527afd",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "a9f500ca-5c47-4526-b07e-2562768a462a",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "d8b2d910-552e-4313-b3e7-ca33b6a2985d",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "7df2f960-a6b3-4bb8-b246-ac061cb435a6",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "45c8463b-4c06-4a07-816d-1d787d907aa9",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "ba92f6b3-f410-40b7-ac99-b69c5f14e167",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "187b5d1d-6c91-40c8-8f32-0db8b5416f29",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "9300b342-2cd3-4d94-9783-33f17992ac2f",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "c3111ff5-349f-4f3f-b9c2-cbcd89373d1d",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "b320cbe6-b734-4560-945c-d829bc14d90b"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "c0be5030-e637-4137-993e-07c9a2385ab5",
+        "partitions": [
+          {
+            "name": "LocalDateTable_af09d3b0-b86f-46b4-8bc0-ac61575d215b",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('dim_weather'[time_hour_utc])), 1, 1), Date(Year(MAX('dim_weather'[time_hour_utc])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "Cluster Profile",
+        "columns": [
+          {
+            "name": "cluster",
+            "sourceColumn": "cluster",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "days",
+            "sourceColumn": "days",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flights",
+            "sourceColumn": "flights",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cancel_rate",
+            "sourceColumn": "cancel_rate",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "late_rate",
+            "sourceColumn": "late_rate",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "q8_anomaly_days",
+            "sourceColumn": "q8_anomaly_days",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cluster Profile",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Csv = Csv.Document(Binary.Decompress(Binary.FromText(\"TVNbbhsxDPw34JsIC74fpzG2idsYcBzUdlrk9h2t3aL6ELSUSM4MZ1/On7f78Tpe16/b+H4+/Xi738bLenk5ng/X9X4cZ2yP08flfnp/nq/r6XK4va3X4+H9uF7Gr9Pt9O1x/H26vD5OP+uwXj7e1/PXYSv/eP9sst/R4JLBkcQ8aCGK1o6Q8GinxBlRDqVylXZWMdJErDSaDXlWkb49I9YmY2d77jp6yeZu9WLS4oxRC+5apSzN3dAUmdZJHm4ZjAoZ+x2PqlFEvaFisVRlDioyRyqCwlISKGvNzJqOWFZyanU4VVXozBUrRS9zAAhhB6ZC6wb8AJKuGGxLZgcAAxenc43ZVhQkg5JNyrHbfidDpmJqW2ljNMrw9s6ImKiUQDWACSDazQyxaEMKngIs4G9SdUpTFOp6AYMNXwwCRAcEA07pkQuLhKi3AfAkPrauDvC4eCjFzfudDskhjq7zHiQVeeUUBIVjQrBizImzMDwSQEYMNDHPEu4QwNmeTToy+1eYSesIDFolGx+BEEEsWdpFUErcoU7yeFgnQVfNoRrhgeZ+ZwOYDQRkwzXFVkxDKBs6z345jcCGFCfoMVFJJHs5mFlTT8aQTcIaY4a0nhCrly3HYAx0DIxr1kd7hutgkkmapxgMZk88244R+ph+50nXAU1BAs7EnDdXwfBZE1MJRrk5KNCeJybYt20zv+HuvxWQCb9MavDfBZMsHgDUkHtbNTYV8L+Q+j9PSe93fwA=\", BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Columns = Table.SelectColumns(Headers, {\"cluster\", \"days\", \"flights\", \"cancel_rate\", \"late_rate\", \"q8_anomaly_days\"}),",
+                "    Typed = Table.TransformColumnTypes(Columns, {{\"cluster\", Int64.Type}, {\"days\", Int64.Type}, {\"flights\", Int64.Type}, {\"cancel_rate\", type number}, {\"late_rate\", type number}, {\"q8_anomaly_days\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Classifier Metrics",
+        "columns": [
+          {
+            "name": "model",
+            "sourceColumn": "model",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "auc_test",
+            "sourceColumn": "auc_test",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "0.000"
+          },
+          {
+            "name": "avg_precision_test",
+            "sourceColumn": "avg_precision_test",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "formatString": "0.000"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Classifier Metrics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Csv = Csv.Document(Binary.Decompress(Binary.FromText(\"bY49TsQwEIV7JO5gpQJhRZ4Z/4xPE2WD2VhkE5R4kTgDFQfYAqi4wqagCBfJTYih3eYVn/S+9w7DfehkXz2EOh3HMMn62FQpTEnWz/vqaQxNnOLQ/6NdPYUu9qHq6hSqMUfm11cFlKJb59emFbv6Rdzs4zqfpEjtOn9J8dgO6/mz34tmeW/a20KSVKVFTUzWWwfaIGZESF4hMDIrAraZIXprFSprwChkq7cxLMWdaJfNKMW0fPR/mz9vsZAmi2lr+9xAo73LiDQhOOdZWefRsbkspuzNn09RpLiev5MElY3stLfGoHKOyOsNaQRQbBmYQBm47PsF\", BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Columns = Table.SelectColumns(Headers, {\"model\", \"auc_test\", \"avg_precision_test\"}),",
+                "    Typed = Table.TransformColumnTypes(Columns, {{\"model\", type text}, {\"auc_test\", type number}, {\"avg_precision_test\", type number}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "SqlServerName",
+        "kind": "m",
+        "expression": "\"PC\\SQLEXPRESS01\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "SqlDatabaseName",
+        "kind": "m",
+        "expression": "\"NYCFlightsBI\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}
