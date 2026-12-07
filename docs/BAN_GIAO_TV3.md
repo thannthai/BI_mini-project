@@ -49,5 +49,5 @@ EDA gốc nằm trong [notebook](../scripts/eda/eda_nyc_flights.ipynb) và [mụ
 ## Kiểm thử TV1 trong SSIS Designer
 
 - Dùng bản sao solution tại máy kiểm thử và đổi cả đường dẫn CSV lẫn kết nối SQL. Full Load và Incremental dùng hai database thử riêng. Không chạy Full Load trên database dùng cho Power BI.
-- Visual Studio báo Full Load thành công và DtsDebugHost thoát với mã 0. Data Flow flights ghi 336.776 dòng.
+- Visual Studio báo Full Load thành công và DtsDebugHost thoát với mã 0. SQL xác nhận đủ năm bảng: 16 hãng, 1.458 sân bay, 3.322 máy bay, 26.115 dòng thời tiết và 336.776 chuyến. Audit ghi trạng thái hoàn tất cho cả năm bảng.
 - Database thử Incremental đã được dựng và đặt `ThroughMonth=6`. Lượt đầu dừng ở validation vì OLE DB báo login timeout và Shared Memory timeout 258. Kiểm tra lại kết nối trước khi chạy mốc 6, rồi mới đổi `ThroughMonth=12` để chạy phần còn lại.
