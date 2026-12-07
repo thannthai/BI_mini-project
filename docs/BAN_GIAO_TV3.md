@@ -36,7 +36,7 @@ EDA gốc nằm trong [notebook](../scripts/eda/eda_nyc_flights.ipynb) và [mụ
 
 - Full Load qua `DTExec 16 /VALIDATE` với năm đường dẫn CSV cục bộ và database thử. Lệnh này kiểm tra cấu hình package. DTExec 17 đi kèm Visual Studio báo `0x80040154` lúc khởi tạo DTS.Application.
 - Đã đối chiếu toàn bộ cột nguồn của fact và tám dimension trong PBIP với database thử. Đã kiểm tra tham chiếu cột và measure của các biểu đồ. SQL xác nhận các mốc cả năm và ngày 16/01/2013 ở trên.
-- Power BI Desktop mở được ba trang. Lượt refresh trực tiếp chưa đạt do báo lỗi kết nối named instance khi tải fact. Nguồn SQL trực tiếp qua shared memory yêu cầu xác nhận đăng nhập Windows trong Power BI. Lượt kiểm tra dưới đây dùng CSV trích từ đúng kho thử.
+- Power BI Desktop mở được ba trang. Lượt đầu tải fact bị lỗi thiếu bộ nhớ trong SQL Server buffer pool. Sau khi đóng các cửa sổ Power BI thử và giữ một cửa sổ Live, refresh trực tiếp qua shared memory đã hoàn tất và KPI khớp SQL. Bản PBIX phía dưới dùng CSV trích từ đúng kho thử.
 - Việc publish và cấp quyền sử dụng dataset cần workspace và thông tin tài khoản do nhóm xác nhận.
 
 ## Bản Power BI đã kiểm thử trong Desktop
@@ -51,3 +51,6 @@ EDA gốc nằm trong [notebook](../scripts/eda/eda_nyc_flights.ipynb) và [mụ
 - Dùng bản sao solution tại máy kiểm thử và đổi cả đường dẫn CSV lẫn kết nối SQL. Full Load và Incremental dùng hai database thử riêng. Không chạy Full Load trên database dùng cho Power BI.
 - Visual Studio báo Full Load thành công và DtsDebugHost thoát với mã 0. SQL xác nhận đủ năm bảng: 16 hãng, 1.458 sân bay, 3.322 máy bay, 26.115 dòng thời tiết và 336.776 chuyến. Audit ghi trạng thái hoàn tất cho cả năm bảng.
 - Database thử Incremental đã được dựng và đặt `ThroughMonth=6`. Lượt đầu dừng ở validation vì OLE DB báo login timeout và Shared Memory timeout 258. Kiểm tra lại kết nối trước khi chạy mốc 6, rồi mới đổi `ThroughMonth=12` để chạy phần còn lại.
+## Refresh trực tiếp từ SQL Server
+
+Đã kiểm chứng với nguồn lpc:.\SQLEXPRESS01 và database thử NYCFlightsBI_Main_20261207. Chọn Windows Authentication trong Power BI Desktop. Nếu lượt đầu báo thiếu bộ nhớ ở buffer pool, đóng các cửa sổ Power BI thử khác rồi chạy lại Refresh. Lượt chạy lại đã hiển thị 337K chuyến và các tỷ lệ 75,53%, 24,47%, 2,45% và 22,19%.
