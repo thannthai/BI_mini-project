@@ -3,7 +3,7 @@
 ## Kiểm thử TV1 và TV2
 
 - Baseline của nhóm là `3ea6a20`. Dùng [hướng dẫn TV1](BAN_GIAO_DONG_BO_TV1.md) và [hướng dẫn TV2](../HUONG_DAN_CHAY_THU_DBT_TV2.md). Full Load thay dữ liệu staging, nên dùng database thử riêng. Chạy SQL 22 với database đích đã chọn bằng `sqlcmd -d` vì file tạo procedure không tự chọn database.
-- SQL setup và metadata đã chạy trên database thử. Package Incremental nạp được ba danh mục (16 hãng, 1.458 sân bay, 3.322 máy bay). Data Flow weather dừng ở lỗi DTExec `0xC000F427` trên SQL Server 2022 Express. Cần SSIS Designer hoặc runtime tương thích để nghiệm thu Full Load và lượt Incremental 6 + 6 tháng.
+- SQL setup và metadata đã chạy trên database thử. Package Incremental nạp được ba danh mục (16 hãng, 1.458 sân bay, 3.322 máy bay). Data Flow weather dừng ở lỗi DTExec `0xC000F427` trên SQL Server 2022 Express. Full Load sau đó chạy thành công trong SSIS Designer. Lượt Incremental 6 + 6 tháng cần tiếp tục sau khi SQL Server kết nối ổn định.
 - Để tách kiểm thử TV2 khỏi lỗi SSIS, chép 336.776 dòng flights và 26.115 dòng weather từ bản staging thử nghiệm đủ năm. Chạy `dbt build --full-refresh --vars '{full_2013: true}'` với ODBC Driver 17 trên database thử. Kết quả 16 model, 65 test và 1 hook thành công. `mart_day_features` có 365 ngày.
 
 ## Power BI
@@ -46,3 +46,8 @@ EDA gốc nằm trong [notebook](../scripts/eda/eda_nyc_flights.ipynb) và [mụ
 - Đã drill-through ngày **16/01/2013** từ Overview vào Diagnostic. Tại biểu đồ **Flight performance by calendar level**, nút đi xuống cấp kế tiếp chuyển qua tháng January và ngày Jan 16. **Drill up** quay về mức tháng.
 - Data Mining đã hiển thị sáu nhóm ngày, ba cấu hình classifier và AUC kiểm thử 0,687 cho cấu hình có thời tiết.
 - DBT chạy lại tháng 1 bằng MERGE trên kho thử. Kết quả 33 test đạt và tổng số chuyến vẫn là 336.776.
+## Kiểm thử TV1 trong SSIS Designer
+
+- Dùng bản sao solution tại máy kiểm thử và đổi cả đường dẫn CSV lẫn kết nối SQL. Full Load và Incremental dùng hai database thử riêng. Không chạy Full Load trên database dùng cho Power BI.
+- Visual Studio báo Full Load thành công và DtsDebugHost thoát với mã 0. Data Flow flights ghi 336.776 dòng.
+- Database thử Incremental đã được dựng và đặt `ThroughMonth=6`. Lượt đầu dừng ở validation vì OLE DB báo login timeout và Shared Memory timeout 258. Kiểm tra lại kết nối trước khi chạy mốc 6, rồi mới đổi `ThroughMonth=12` để chạy phần còn lại.
