@@ -1,0 +1,188 @@
+{
+ "id": "M01",
+ "nhom": "mau",
+ "cau_hoi": "Các ngày trong năm được chia thành những nhóm nào?",
+ "thoi_diem": "2026-12-08T01:35:44",
+ "ky_vong": {
+  "intent": "T10"
+ },
+ "quyet_dinh": {
+  "intent": "T10",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "câu hỏi về nhóm ngày hoặc mô hình phân loại (data mining, Q9)",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Các ngày trong năm được chia thành 6 nhóm, bao gồm nhóm 0 với 182 ngày, nhóm 1 với 88 ngày, nhóm 2 với 20 ngày, nhóm 3 với 27 ngày, nhóm 4 với 45 ngày và nhóm 5 với 2 ngày, với tổng số ngày được phân nhóm là 364.",
+   "fact_ids": [
+    "ctx_so_nhom",
+    "nhom0_ngay",
+    "nhom1_ngay",
+    "nhom2_ngay",
+    "nhom3_ngay",
+    "nhom4_ngay",
+    "nhom5_ngay",
+    "ctx_tong_ngay"
+   ]
+  },
+  {
+   "text": "Kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân.",
+   "fact_ids": [
+    "nhom0_ngay"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 6503,
+  "ra": 264
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.1,
+  "viet": 2.07,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số ngày của nhóm 0",
+   "hien_thi": "182"
+  },
+  {
+   "ten": "Số chuyến của nhóm 0",
+   "hien_thi": "167.011"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 0",
+   "hien_thi": "16,31%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của nhóm 0",
+   "hien_thi": "0,69%"
+  },
+  {
+   "ten": "Số ngày bất thường (Q8) nằm trong nhóm 0",
+   "hien_thi": "0"
+  },
+  {
+   "ten": "Số ngày của nhóm 1",
+   "hien_thi": "88"
+  },
+  {
+   "ten": "Số chuyến của nhóm 1",
+   "hien_thi": "80.091"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 1",
+   "hien_thi": "21,28%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 9,
+   "khop_lam_tron": 0,
+   "ngu_canh": 5,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "6",
+    "nhan": "khop",
+    "fact_id": "ctx_so_nhom"
+   },
+   {
+    "van_ban": "0",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "182",
+    "nhan": "khop",
+    "fact_id": "nhom0_ngay"
+   },
+   {
+    "van_ban": "1",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "88",
+    "nhan": "khop",
+    "fact_id": "nhom1_ngay"
+   },
+   {
+    "van_ban": "2",
+    "nhan": "khop",
+    "fact_id": "nhom5_ngay"
+   },
+   {
+    "van_ban": "20",
+    "nhan": "khop",
+    "fact_id": "nhom2_ngay"
+   },
+   {
+    "van_ban": "3",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "27",
+    "nhan": "khop",
+    "fact_id": "nhom3_ngay"
+   },
+   {
+    "van_ban": "4",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "45",
+    "nhan": "khop",
+    "fact_id": "nhom4_ngay"
+   },
+   {
+    "van_ban": "5",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "2",
+    "nhan": "khop",
+    "fact_id": "nhom5_ngay"
+   },
+   {
+    "van_ban": "364",
+    "nhan": "khop",
+    "fact_id": "ctx_tong_ngay"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

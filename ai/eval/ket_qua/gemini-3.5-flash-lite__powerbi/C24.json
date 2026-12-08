@@ -1,0 +1,133 @@
+{
+ "id": "C24",
+ "nhom": "ket_hop",
+ "cau_hoi": "Buổi tối ở EWR tỷ lệ đúng giờ là bao nhiêu?",
+ "thoi_diem": "2026-12-08T00:39:10",
+ "ky_vong": {
+  "intent": "T4",
+  "params": {
+   "san_bay_di": "EWR"
+  },
+  "chap_nhan": [
+   "T9"
+  ]
+ },
+ "quyet_dinh": {
+  "intent": "T4",
+  "params": {
+   "san_bay_di": "EWR"
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T4",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tỷ lệ đúng giờ buổi tối (18 đến 23 giờ) tại sân bay EWR là 60,45%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "phan_evening_otp"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 17022,
+  "ra": 91
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.97,
+  "viet": 2.11,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay EWR",
+   "hien_thi": "895"
+  },
+  {
+   "ten": "Số chuyến đúng giờ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay EWR",
+   "hien_thi": "810"
+  },
+  {
+   "ten": "Số chuyến trễ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay EWR",
+   "hien_thi": "79"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay EWR",
+   "hien_thi": "91,11%"
+  },
+  {
+   "ten": "Số chuyến bị hủy cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay EWR",
+   "hien_thi": "3"
+  },
+  {
+   "ten": "Tỷ lệ hủy cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay EWR",
+   "hien_thi": "0,34%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay EWR (phút)",
+   "hien_thi": "-5,75 phút"
+  },
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 6 giờ (sáng) tại sân bay EWR",
+   "hien_thi": "11.133"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 1,
+   "khop_lam_tron": 0,
+   "ngu_canh": 3,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 1,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "18",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "23",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "60,45%",
+    "nhan": "khop",
+    "fact_id": "phan_evening_otp"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

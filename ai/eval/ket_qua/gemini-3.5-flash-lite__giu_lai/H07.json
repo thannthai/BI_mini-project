@@ -1,0 +1,194 @@
+{
+ "id": "H07",
+ "nhom": "ket_hop",
+ "cau_hoi": "Tháng 8 có bao nhiêu chuyến bay?",
+ "thoi_diem": "2026-11-18T17:05:33",
+ "ky_vong": {
+  "intent": "T2",
+  "params": {
+   "thang": 8
+  },
+  "chap_nhan": [
+   "T9"
+  ]
+ },
+ "quyet_dinh": {
+  "intent": "T2",
+  "params": {
+   "thang": 8
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T2",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Trong tháng 8 ghi nhận tổng cộng 29.327 chuyến bay xuất phát từ các sân bay New York.",
+   "fact_ids": [
+    "thang8_n"
+   ]
+  },
+  {
+   "text": "Dữ liệu cho thấy tỷ lệ đúng giờ trong tháng 8 đạt 75,40% đi kèm tỷ lệ hủy là 1,66%.",
+   "fact_ids": [
+    "thang8_otp",
+    "thang8_cancel"
+   ]
+  },
+  {
+   "text": "Tỷ lệ đúng giờ của tháng này thấp hơn 0,13 điểm phần trăm so với mức nền cả năm là 75,53%.",
+   "fact_ids": [
+    "chenh_otp_thang_so_voi_nam",
+    "nen_otp_nam"
+   ]
+  },
+  {
+   "text": "Bên cạnh đó, tỷ lệ hủy trong tháng 8 thấp hơn 0,79 điểm phần trăm so với mức nền hủy cả năm là 2,45%.",
+   "fact_ids": [
+    "chenh_huy_thang_so_voi_nam",
+    "nen_huy_nam"
+   ]
+  },
+  {
+   "text": "Lưu ý rằng dữ liệu chỉ phản ánh số lượng và tỷ lệ thực tế, không chứng minh nguyên nhân dẫn đến các con số này.",
+   "fact_ids": [
+    "thang8_n"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem xét tỷ lệ đúng giờ và số lượng chuyến bay trong các tháng khác để so sánh không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 1956,
+  "ra": 422
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.2,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến trong tháng 8",
+   "hien_thi": "29.327"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ trong tháng 8",
+   "hien_thi": "75,40%"
+  },
+  {
+   "ten": "Tỷ lệ trễ trong tháng 8",
+   "hien_thi": "24,60%"
+  },
+  {
+   "ten": "Tỷ lệ hủy trong tháng 8",
+   "hien_thi": "1,66%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình trong tháng 8 (phút)",
+   "hien_thi": "6,04 phút"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "75,53%"
+  },
+  {
+   "ten": "Tỷ lệ hủy cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "2,45%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ đúng giờ tháng 8 so với cả năm",
+   "hien_thi": "-0,13 điểm phần trăm"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 7,
+   "khop_lam_tron": 0,
+   "ngu_canh": 3,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 6,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "8",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "29.327",
+    "nhan": "khop",
+    "fact_id": "thang8_n"
+   },
+   {
+    "van_ban": "8",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "75,40%",
+    "nhan": "khop",
+    "fact_id": "thang8_otp"
+   },
+   {
+    "van_ban": "1,66%",
+    "nhan": "khop",
+    "fact_id": "thang8_cancel"
+   },
+   {
+    "van_ban": "0,13",
+    "nhan": "khop",
+    "fact_id": "chenh_otp_thang_so_voi_nam"
+   },
+   {
+    "van_ban": "75,53%",
+    "nhan": "khop",
+    "fact_id": "nen_otp_nam"
+   },
+   {
+    "van_ban": "8",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,79",
+    "nhan": "khop",
+    "fact_id": "chenh_huy_thang_so_voi_nam"
+   },
+   {
+    "van_ban": "2,45%",
+    "nhan": "khop",
+    "fact_id": "nen_huy_nam"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

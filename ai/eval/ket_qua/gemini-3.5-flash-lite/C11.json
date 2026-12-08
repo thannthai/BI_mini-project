@@ -1,0 +1,234 @@
+{
+ "id": "C11",
+ "nhom": "mau",
+ "cau_hoi": "Top 5 điểm đến có tỷ lệ trễ cao nhất",
+ "thoi_diem": "2026-11-18T17:06:45",
+ "ky_vong": {
+  "intent": "T5",
+  "params": {
+   "top": 5
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T5",
+  "params": {
+   "top": 5
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T5",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Top 5 điểm đến có tỷ lệ trễ cao nhất gồm TYS (Mc Ghee Tyson), RIC (Richmond Intl), MSN (Dane Co Rgnl Truax Fld), DSM (Des Moines Intl) và GRR (Gerald R Ford Intl) khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_tys_late",
+    "den_ric_late",
+    "den_msn_late",
+    "den_dsm_late",
+    "den_grr_late"
+   ]
+  },
+  {
+   "text": "Trong đó, tỷ lệ trễ của điểm đến TYS (Mc Ghee Tyson) ghi nhận mức 39,45% khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_tys_late"
+   ]
+  },
+  {
+   "text": "Các điểm đến tiếp theo có tỷ lệ trễ lần lượt là 36,57% đối với RIC (Richmond Intl), 35,43% đối với MSN (Dane Co Rgnl Truax Fld), 35,18% đối với DSM (Des Moines Intl) và 34,62% đối với GRR (Gerald R Ford Intl) khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_ric_late",
+    "den_msn_late",
+    "den_dsm_late",
+    "den_grr_late"
+   ]
+  },
+  {
+   "text": "Số chuyến tương ứng của các nhóm điểm đến này là 631 chuyến cho TYS, 2.454 chuyến cho RIC, 572 chuyến cho MSN, 569 chuyến cho DSM và 765 chuyến cho GRR khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_tys_n",
+    "den_ric_n",
+    "den_msn_n",
+    "den_dsm_n",
+    "den_grr_n"
+   ]
+  },
+  {
+   "text": "Phân tích dựa trên tổng số 72 điểm đến đủ điều kiện so sánh khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "so_diem_den_du_dieu_kien"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem xét thêm tỷ lệ trễ theo hãng hàng không đi kèm với các điểm đến này không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 2779,
+  "ra": 650
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.14,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "631"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "39,45%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "2.454"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "36,57%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "572"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "35,43%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "569"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "35,18%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 11,
+   "khop_lam_tron": 0,
+   "ngu_canh": 6,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 6,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "5",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "39,45%",
+    "nhan": "khop",
+    "fact_id": "den_tys_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "36,57%",
+    "nhan": "khop",
+    "fact_id": "den_ric_late"
+   },
+   {
+    "van_ban": "35,43%",
+    "nhan": "khop",
+    "fact_id": "den_msn_late"
+   },
+   {
+    "van_ban": "35,18%",
+    "nhan": "khop",
+    "fact_id": "den_dsm_late"
+   },
+   {
+    "van_ban": "34,62%",
+    "nhan": "khop",
+    "fact_id": "den_grr_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "631",
+    "nhan": "khop",
+    "fact_id": "den_tys_n"
+   },
+   {
+    "van_ban": "2.454",
+    "nhan": "khop",
+    "fact_id": "den_ric_n"
+   },
+   {
+    "van_ban": "572",
+    "nhan": "khop",
+    "fact_id": "den_msn_n"
+   },
+   {
+    "van_ban": "569",
+    "nhan": "khop",
+    "fact_id": "den_dsm_n"
+   },
+   {
+    "van_ban": "765",
+    "nhan": "khop",
+    "fact_id": "den_grr_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "72",
+    "nhan": "khop",
+    "fact_id": "so_diem_den_du_dieu_kien"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

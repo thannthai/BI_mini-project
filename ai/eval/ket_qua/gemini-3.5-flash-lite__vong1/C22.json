@@ -1,0 +1,122 @@
+{
+ "id": "C22",
+ "nhom": "ket_hop",
+ "cau_hoi": "Ở sân bay JFK, chuyến bay lúc mưa trễ cất cánh bao nhiêu phần trăm?",
+ "thoi_diem": "2026-11-18T16:48:06",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "dep_late",
+   "group_by": [
+    "mua"
+   ],
+   "filter": {
+    "san_bay_di": "JFK"
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "dep_late",
+    "group_by": [],
+    "filter": {
+     "mua": 1,
+     "san_bay_di": "JFK"
+    },
+    "sort": "desc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi kết hợp lọc theo sân bay JFK và điều kiện thời tiết mưa để tính tỷ lệ trễ cất cánh, nên dùng T9.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": false,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Ở sân bay JFK, chuyến bay lúc mưa trễ cất cánh 37,79% đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_dep_late"
+   ]
+  },
+  {
+   "text": "Tỷ lệ này được tính trên số lượng chuyến là 7.266 đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_n"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 1369,
+  "ra": 141
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 0.98,
+  "truy_van": 0.12,
+  "viet": 1.19,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ trễ cất cánh của cả tập dữ liệu khi có mưa của sân bay JFK",
+   "hien_thi": "37,79%"
+  },
+  {
+   "ten": "Số chuyến của cả tập dữ liệu khi có mưa của sân bay JFK",
+   "hien_thi": "7.266"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 2,
+   "khop_lam_tron": 0,
+   "ngu_canh": 0,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "37,79%",
+    "nhan": "khop",
+    "fact_id": "t9_dep_late"
+   },
+   {
+    "van_ban": "7.266",
+    "nhan": "khop",
+    "fact_id": "t9_n"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 2,
+  "thieu": [
+   "20,22%"
+  ]
+ },
+ "ly_do_that_bai": [
+  "định tuyến sai: được T9, kỳ vọng T9",
+  "thiếu số chuẩn: 20,22%"
+ ],
+ "dung": false
+}

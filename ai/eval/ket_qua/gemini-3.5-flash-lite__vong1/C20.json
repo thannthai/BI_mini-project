@@ -1,0 +1,228 @@
+{
+ "id": "C20",
+ "nhom": "ket_hop",
+ "cau_hoi": "Hãng nào có tỷ lệ hủy cao nhất vào tháng 12?",
+ "thoi_diem": "2026-11-18T16:47:45",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "cancel",
+   "group_by": [
+    "hang"
+   ],
+   "filter": {
+    "thang": 12
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {
+     "thang": 12
+    },
+    "sort": "desc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi kết hợp hãng, tháng và tỷ lệ hủy cao nhất mà các intent T1-T8 không hỗ trợ trực tiếp.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Hãng có tỷ lệ hủy cao nhất vào tháng 12 là hãng EV, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_cao",
+    "t9_ev_cancel"
+   ]
+  },
+  {
+   "text": "Tỷ lệ hủy của hãng EV trong tháng 12 là 9,24%, với tổng số chuyến là 4.307, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_ev_cancel",
+    "t9_ev_n"
+   ]
+  },
+  {
+   "text": "Trong khi đó, hãng có tỷ lệ hủy thấp nhất là hãng DL với giá trị 0,42%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất trong tháng 12 là 8,83 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Dữ liệu này đi kèm với tổng số 9 nhóm đủ điều kiện so sánh và tỷ lệ hủy chung của toàn bộ tập trong tháng 12 là 3,64%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_so_nhom_du_dieu_kien",
+    "t9_nen"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem xét tỷ lệ hủy của các hãng này thay đổi như thế nào theo các tháng khác trong năm không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2018,
+  "ra": 488
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 0.93,
+  "truy_van": 0.08,
+  "viet": 1.52,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ hủy của hãng EV trong tháng 12",
+   "hien_thi": "9,24%"
+  },
+  {
+   "ten": "Số chuyến của hãng EV trong tháng 12",
+   "hien_thi": "4.307"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy cao nhất trong tháng 12: hãng EV",
+   "hien_thi": "9,24%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy thấp nhất trong tháng 12: hãng DL",
+   "hien_thi": "0,42%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất trong tháng 12",
+   "hien_thi": "8,83 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "9"
+  },
+  {
+   "ten": "Tỷ lệ hủy chung của toàn bộ tập trong tháng 12",
+   "hien_thi": "3,64%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 6,
+   "khop_lam_tron": 0,
+   "ngu_canh": 9,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 6,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "9,24%",
+    "nhan": "khop",
+    "fact_id": "t9_ev_cancel"
+   },
+   {
+    "van_ban": "4.307",
+    "nhan": "khop",
+    "fact_id": "t9_ev_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,42%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "8,83",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "9",
+    "nhan": "khop",
+    "fact_id": "t9_so_nhom_du_dieu_kien"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "3,64%",
+    "nhan": "khop",
+    "fact_id": "t9_nen"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

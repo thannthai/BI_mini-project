@@ -1,0 +1,173 @@
+{
+ "id": "M02",
+ "nhom": "mau",
+ "cau_hoi": "Mô hình phân loại chuyến trễ tốt đến đâu?",
+ "thoi_diem": "2026-12-08T01:04:48",
+ "ky_vong": {
+  "intent": "T10"
+ },
+ "quyet_dinh": {
+  "intent": "T10",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "câu hỏi về nhóm ngày hoặc mô hình phân loại (data mining, Q9)",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Khả năng phân biệt chuyến trễ của các mô hình phân loại đạt chỉ số AUC từ 0,62 đến 0,69 trên tập kiểm tra gồm các chuyến cuối năm, kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân; AUC đo trên tập kiểm tra gồm các chuyến cuối năm.",
+   "fact_ids": [
+    "auc_mh1",
+    "auc_mh2",
+    "auc_mh3",
+    "ctx_auc_doan_mo"
+   ]
+  },
+  {
+   "text": "Cụ thể, mô hình lịch bay (giờ, thứ, khoảng cách) đạt AUC 0,62 và độ chính xác trung bình 0,32, kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân; AUC đo trên tập kiểm tra gồm các chuyến cuối năm.",
+   "fact_ids": [
+    "auc_mh1",
+    "ap_mh1"
+   ]
+  },
+  {
+   "text": "Khi bổ sung thêm hãng và sân bay đi, mô hình đạt AUC 0,64 cùng độ chính xác trung bình 0,34, kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân; AUC đo trên tập kiểm tra gồm các chuyến cuối năm.",
+   "fact_ids": [
+    "auc_mh2",
+    "ap_mh2"
+   ]
+  },
+  {
+   "text": "Mô hình kết hợp thêm yếu tố thời tiết đạt kết quả cao nhất với AUC 0,69 và độ chính xác trung bình 0,42, kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân; AUC đo trên tập kiểm tra gồm các chuyến cuối năm.",
+   "fact_ids": [
+    "auc_mh3",
+    "ap_mh3"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 6179,
+  "ra": 481
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.85,
+  "viet": 7.07,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số ngày của nhóm 0",
+   "hien_thi": "182"
+  },
+  {
+   "ten": "Số chuyến của nhóm 0",
+   "hien_thi": "167.011"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 0",
+   "hien_thi": "16,31%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của nhóm 0",
+   "hien_thi": "0,69%"
+  },
+  {
+   "ten": "Số ngày bất thường (Q8) nằm trong nhóm 0",
+   "hien_thi": "0"
+  },
+  {
+   "ten": "Số ngày của nhóm 1",
+   "hien_thi": "88"
+  },
+  {
+   "ten": "Số chuyến của nhóm 1",
+   "hien_thi": "80.091"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 1",
+   "hien_thi": "21,28%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": false,
+  "thong_ke": {
+   "khop": 8,
+   "khop_lam_tron": 0,
+   "ngu_canh": 0,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 4,
+   "so_cau_co_van_de": 1,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 1,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "0,62",
+    "nhan": "khop",
+    "fact_id": "auc_mh1"
+   },
+   {
+    "van_ban": "0,69",
+    "nhan": "khop",
+    "fact_id": "auc_mh3"
+   },
+   {
+    "van_ban": "0,62",
+    "nhan": "khop",
+    "fact_id": "auc_mh1"
+   },
+   {
+    "van_ban": "0,32",
+    "nhan": "khop",
+    "fact_id": "ap_mh1"
+   },
+   {
+    "van_ban": "0,64",
+    "nhan": "khop",
+    "fact_id": "auc_mh2"
+   },
+   {
+    "van_ban": "0,34",
+    "nhan": "khop",
+    "fact_id": "ap_mh2"
+   },
+   {
+    "van_ban": "0,69",
+    "nhan": "khop",
+    "fact_id": "auc_mh3"
+   },
+   {
+    "van_ban": "0,42",
+    "nhan": "khop",
+    "fact_id": "ap_mh3"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [
+   "Mô hình kết hợp thêm yếu tố thời tiết đạt kết quả cao nhất với AUC 0,69 và độ chính xác trung bình 0,42, kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân; AUC đo trên tập kiểm tra gồm các chuyến cuối năm."
+  ],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [
+  "so sánh mạnh thiếu căn cứ"
+ ],
+ "dung": false
+}

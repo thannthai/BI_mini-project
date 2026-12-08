@@ -1,0 +1,126 @@
+{
+ "id": "C05",
+ "nhom": "mau",
+ "cau_hoi": "Hãng nào đúng giờ nhất và kém nhất ở JFK?",
+ "thoi_diem": "2026-12-08T01:31:01",
+ "ky_vong": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "JFK"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "JFK"
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T3",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay JFK, hãng DL (Delta Air Lines Inc.) đúng giờ nhất với tỷ lệ 82,73%, còn hãng MQ (Envoy Air) kém nhất với tỷ lệ 71,99%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "jfk_otp_cuc_tri_cao",
+    "jfk_otp_cuc_tri_thap"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 8643,
+  "ra": 130
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.65,
+  "viet": 2.06,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng 9E (Endeavor Air Inc.) tại sân bay JFK",
+   "hien_thi": "14.651"
+  },
+  {
+   "ten": "Số chuyến đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay JFK",
+   "hien_thi": "10.018"
+  },
+  {
+   "ten": "Số chuyến trễ của hãng 9E (Endeavor Air Inc.) tại sân bay JFK",
+   "hien_thi": "3.724"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay JFK",
+   "hien_thi": "72,90%"
+  },
+  {
+   "ten": "Số chuyến bị hủy của hãng 9E (Endeavor Air Inc.) tại sân bay JFK",
+   "hien_thi": "807"
+  },
+  {
+   "ten": "Tỷ lệ hủy của hãng 9E (Endeavor Air Inc.) tại sân bay JFK",
+   "hien_thi": "5,51%"
+  },
+  {
+   "ten": "Số chuyến của hãng AA (American Airlines Inc.) tại sân bay JFK",
+   "hien_thi": "13.783"
+  },
+  {
+   "ten": "Số chuyến đúng giờ của hãng AA (American Airlines Inc.) tại sân bay JFK",
+   "hien_thi": "10.743"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 2,
+   "khop_lam_tron": 0,
+   "ngu_canh": 1,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 1,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "82,73%",
+    "nhan": "khop",
+    "fact_id": "jfk_otp_cuc_tri_cao"
+   },
+   {
+    "van_ban": "71,99%",
+    "nhan": "khop",
+    "fact_id": "jfk_otp_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

@@ -1,0 +1,212 @@
+{
+ "id": "H12",
+ "nhom": "tiep_noi",
+ "cau_hoi": "Còn JFK thì sao?",
+ "thoi_diem": "2026-11-18T16:58:18",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "dep_late",
+   "group_by": [
+    "gio_manh"
+   ],
+   "filter": {
+    "san_bay_di": "JFK"
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "dep_late",
+    "group_by": [
+     "gio_manh"
+    ],
+    "filter": {
+     "san_bay_di": "JFK"
+    },
+    "sort": "desc",
+    "limit": 5
+   }
+  },
+  "nguon": "luat",
+  "ly_do": "câu hỏi tiếp nối câu trước (đổi bộ lọc)",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay JFK, nhóm gió mạnh ghi nhận tỷ lệ trễ cất cánh cao nhất, đi kèm tỷ lệ trễ cất cánh khi gió không mạnh là 20,84%, chỉ tính các nhóm từ 500 chuyến trở lên; đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_cuc_tri_cao",
+    "t9_cuc_tri_thap",
+    "t9_cuc_tri_cao"
+   ]
+  },
+  {
+   "text": "Cụ thể, tỷ lệ trễ cất cánh khi gió mạnh đạt 26,39% trên tổng số 9.492 chuyến, chỉ tính các nhóm từ 500 chuyến trở lên; đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_true_dep_late",
+    "t9_true_n",
+    "t9_true_dep_late"
+   ]
+  },
+  {
+   "text": "Trong khi đó, khi gió không mạnh, tỷ lệ này là 20,84% với 99.383 chuyến, chỉ tính các nhóm từ 500 chuyến trở lên; đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_false_dep_late",
+    "t9_false_n",
+    "t9_false_dep_late"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ trễ cất cánh giữa nhóm cao nhất và thấp nhất của sân bay JFK là 5,55 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên; đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_chenh_cao_thap",
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Tỷ lệ trễ cất cánh chung của toàn bộ tập của sân bay JFK đạt 21,34%.",
+   "fact_ids": [
+    "t9_nen"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2284,
+  "ra": 545
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.31,
+  "viet": 7.74,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi gió mạnh của sân bay JFK",
+   "hien_thi": "26,39%"
+  },
+  {
+   "ten": "Số chuyến khi gió mạnh của sân bay JFK",
+   "hien_thi": "10.029"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi gió không mạnh của sân bay JFK",
+   "hien_thi": "20,84%"
+  },
+  {
+   "ten": "Số chuyến khi gió không mạnh của sân bay JFK",
+   "hien_thi": "100.704"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ cất cánh cao nhất của sân bay JFK: gió mạnh",
+   "hien_thi": "26,39%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ cất cánh thấp nhất của sân bay JFK: gió không mạnh",
+   "hien_thi": "20,84%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ trễ cất cánh giữa nhóm cao nhất và thấp nhất của sân bay JFK",
+   "hien_thi": "5,55 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "2"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 7,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "20,84%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "26,39%",
+    "nhan": "khop",
+    "fact_id": "t9_true_dep_late"
+   },
+   {
+    "van_ban": "9.492",
+    "nhan": "khop",
+    "fact_id": "t9_true_dep_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "20,84%",
+    "nhan": "khop",
+    "fact_id": "t9_false_dep_late"
+   },
+   {
+    "van_ban": "99.383",
+    "nhan": "khop",
+    "fact_id": "t9_false_dep_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "5,55",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "21,34%",
+    "nhan": "khop",
+    "fact_id": "t9_nen"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 0,
+  "tong": 0,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

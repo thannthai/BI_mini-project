@@ -1,0 +1,229 @@
+{
+ "id": "C25",
+ "nhom": "ket_hop",
+ "cau_hoi": "Tháng 2 hãng nào hủy chuyến nhiều nhất?",
+ "thoi_diem": "2026-11-18T16:48:37",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "cancel",
+   "group_by": [
+    "hang"
+   ],
+   "filter": {
+    "thang": 2
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {
+     "thang": 2
+    },
+    "sort": "desc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Hỏi hãng hủy chuyến nhiều nhất trong một tháng cụ thể, không khớp T1-T8.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Trong tháng 2, hãng 9E có tỷ lệ hủy chuyến cao nhất với mức 7,27%, áp dụng cho các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_9e_cancel",
+    "t9_9e_n",
+    "t9_cuc_tri_cao"
+   ]
+  },
+  {
+   "text": "Con số này đi kèm tổng số chuyến là 1.459 chuyến trong tháng và chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_9e_n"
+   ]
+  },
+  {
+   "text": "Để so sánh, hãng B6 có tỷ lệ hủy thấp nhất là 3,73% với mẫu số 4.103 chuyến, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất trong tháng 2 ghi nhận mức 3,54 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Tỷ lệ hủy chung của toàn bộ tập trong tháng 2 là 5,05% trên tổng số 24.951 chuyến.",
+   "fact_ids": [
+    "t9_nen"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem tỷ lệ hủy chuyến của các hãng này thay đổi thế nào trong các tháng khác không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2015,
+  "ra": 452
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 1.95,
+  "truy_van": 0.12,
+  "viet": 5.08,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ hủy của hãng 9E trong tháng 2",
+   "hien_thi": "7,27%"
+  },
+  {
+   "ten": "Số chuyến của hãng 9E trong tháng 2",
+   "hien_thi": "1.459"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy cao nhất trong tháng 2: hãng 9E",
+   "hien_thi": "7,27%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy thấp nhất trong tháng 2: hãng B6",
+   "hien_thi": "3,73%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất trong tháng 2",
+   "hien_thi": "3,54 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "9"
+  },
+  {
+   "ten": "Tỷ lệ hủy chung của toàn bộ tập trong tháng 2",
+   "hien_thi": "5,05%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": false,
+  "thong_ke": {
+   "khop": 5,
+   "khop_lam_tron": 0,
+   "ngu_canh": 8,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 2,
+   "so_cau": 6,
+   "so_cau_co_van_de": 2,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "2",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "9",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "7,27%",
+    "nhan": "khop",
+    "fact_id": "t9_9e_cancel"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "1.459",
+    "nhan": "khop",
+    "fact_id": "t9_9e_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "3,73%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "4.103",
+    "nhan": "khong_co_trong_facts",
+    "fact_id": null
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "2",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "3,54",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "2",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "5,05%",
+    "nhan": "khop",
+    "fact_id": "t9_nen"
+   },
+   {
+    "van_ban": "24.951",
+    "nhan": "khong_co_trong_facts",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [
+  "2 số không có trong facts"
+ ],
+ "dung": false
+}

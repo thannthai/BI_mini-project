@@ -1,0 +1,123 @@
+{
+ "id": "H08",
+ "nhom": "ket_hop",
+ "cau_hoi": "Chuyến bay vào thứ Sáu có hay bị hủy không?",
+ "thoi_diem": "2026-11-18T17:05:49",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "cancel",
+   "group_by": [],
+   "filter": {
+    "thu": 5
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "cancel",
+    "group_by": [],
+    "filter": {
+     "thu": 5
+    },
+    "sort": "desc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi yêu cầu xem xét tỷ lệ hủy chuyến theo ngày thứ Sáu, phù hợp với T9.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Các chuyến bay xuất phát từ New York vào thứ Sáu ghi nhận tỷ lệ hủy là 3,20%.",
+   "fact_ids": [
+    "t9_cancel"
+   ]
+  },
+  {
+   "text": "Dữ liệu này dựa trên tổng số 50.308 chuyến bay được ghi nhận vào ngày này trong năm 2013.",
+   "fact_ids": [
+    "t9_n"
+   ]
+  },
+  {
+   "text": "Các con số trên chỉ mô tả thực tế ghi nhận trong dữ liệu và không chứng minh nguyên nhân dẫn đến việc hủy chuyến.",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 1295,
+  "ra": 189
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.05,
+  "viet": 15.53,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ hủy của cả tập dữ liệu vào Thứ sáu",
+   "hien_thi": "3,20%"
+  },
+  {
+   "ten": "Số chuyến của cả tập dữ liệu vào Thứ sáu",
+   "hien_thi": "50.308"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 2,
+   "khop_lam_tron": 0,
+   "ngu_canh": 1,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "3,20%",
+    "nhan": "khop",
+    "fact_id": "t9_cancel"
+   },
+   {
+    "van_ban": "50.308",
+    "nhan": "khop",
+    "fact_id": "t9_n"
+   },
+   {
+    "van_ban": "2013",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

@@ -1,0 +1,117 @@
+{
+ "id": "M04",
+ "nhom": "mau",
+ "cau_hoi": "Nhóm ngày nào có tỷ lệ hủy cao nhất?",
+ "thoi_diem": "2026-12-08T01:05:16",
+ "ky_vong": {
+  "intent": "T10"
+ },
+ "quyet_dinh": {
+  "intent": "T10",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "câu hỏi về nhóm ngày hoặc mô hình phân loại (data mining, Q9)",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Nhóm 5 là nhóm ngày có tỷ lệ hủy cao nhất với tỷ lệ 53,59%, kèm theo lưu ý rằng kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân.",
+   "fact_ids": [
+    "nhom_huy_cao_nhat",
+    "nhom5_huy",
+    "nhom0_huy"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 6179,
+  "ra": 130
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.11,
+  "viet": 3.28,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số ngày của nhóm 0",
+   "hien_thi": "182"
+  },
+  {
+   "ten": "Số chuyến của nhóm 0",
+   "hien_thi": "167.011"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 0",
+   "hien_thi": "16,31%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của nhóm 0",
+   "hien_thi": "0,69%"
+  },
+  {
+   "ten": "Số ngày bất thường (Q8) nằm trong nhóm 0",
+   "hien_thi": "0"
+  },
+  {
+   "ten": "Số ngày của nhóm 1",
+   "hien_thi": "88"
+  },
+  {
+   "ten": "Số chuyến của nhóm 1",
+   "hien_thi": "80.091"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 1",
+   "hien_thi": "21,28%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 1,
+   "khop_lam_tron": 0,
+   "ngu_canh": 1,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 1,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "5",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "53,59%",
+    "nhan": "khop",
+    "fact_id": "nhom_huy_cao_nhat"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

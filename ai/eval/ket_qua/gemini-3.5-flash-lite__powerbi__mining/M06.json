@@ -1,0 +1,133 @@
+{
+ "id": "M06",
+ "nhom": "dien_dat",
+ "cau_hoi": "Khi thêm dữ liệu thời tiết thì mô hình phân biệt chuyến trễ có khá hơn không?",
+ "thoi_diem": "2026-12-08T01:23:03",
+ "ky_vong": {
+  "intent": "T10"
+ },
+ "quyet_dinh": {
+  "intent": "T10",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "câu hỏi về nhóm ngày hoặc mô hình phân loại (data mining, Q9)",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Khi thêm dữ liệu thời tiết, mô hình phân biệt chuyến trễ đi kèm kết quả khá hơn so với các mô hình trước đó.",
+   "fact_ids": [
+    "mh_auc_cao_nhat",
+    "auc_mh3"
+   ]
+  },
+  {
+   "text": "Cụ thể, mô hình 3 bao gồm thêm thời tiết đạt chỉ số AUC cao nhất là 0,69 và độ chính xác trung bình là 0,42 trên tập kiểm tra gồm các chuyến cuối năm, lưu ý rằng kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân.",
+   "fact_ids": [
+    "mh_auc_cao_nhat",
+    "ap_mh3",
+    "auc_mh3"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 6378,
+  "ra": 212
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.0,
+  "viet": 1.78,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số ngày của nhóm 0",
+   "hien_thi": "182"
+  },
+  {
+   "ten": "Số chuyến của nhóm 0",
+   "hien_thi": "167.011"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 0",
+   "hien_thi": "16,31%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của nhóm 0",
+   "hien_thi": "0,69%"
+  },
+  {
+   "ten": "Số ngày bất thường (Q8) nằm trong nhóm 0",
+   "hien_thi": "0"
+  },
+  {
+   "ten": "Số ngày của nhóm 1",
+   "hien_thi": "88"
+  },
+  {
+   "ten": "Số chuyến của nhóm 1",
+   "hien_thi": "80.091"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 1",
+   "hien_thi": "21,28%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 2,
+   "khop_lam_tron": 0,
+   "ngu_canh": 1,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "3",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,69",
+    "nhan": "khop",
+    "fact_id": "mh_auc_cao_nhat"
+   },
+   {
+    "van_ban": "0,42",
+    "nhan": "khop",
+    "fact_id": "ap_mh3"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 2,
+  "thieu": [
+   "0,64"
+  ]
+ },
+ "ly_do_that_bai": [
+  "thiếu số chuẩn: 0,64"
+ ],
+ "dung": false
+}

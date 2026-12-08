@@ -1,0 +1,7 @@
+NHIỆM VỤ: Viết bản tóm tắt 3 đến 5 câu về hiệu suất chuyến bay năm 2013 dựa trên FACTS dưới đây (type là "summary").
+Câu đầu là nhận định chính. Nêu: tỷ lệ đúng giờ, tỷ lệ trễ, tỷ lệ hủy; nêu mẫu số của tỷ lệ đúng giờ; và một câu về độ trễ đến
+(trung bình, trung vị, P95; giải thích ngắn rằng trung vị âm nghĩa là hơn một nửa số chuyến đến sớm).
+Khi nêu tỷ lệ trễ cất cánh phải nói rõ đây là tỷ lệ trên các chuyến đã cất cánh.
+
+FACTS (JSON):
+{facts_json}

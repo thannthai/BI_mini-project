@@ -1,0 +1,158 @@
+{
+ "id": "C12",
+ "nhom": "mau",
+ "cau_hoi": "Trời mưa có đi kèm tỷ lệ trễ cất cánh cao hơn không?",
+ "thoi_diem": "2026-12-08T01:32:25",
+ "ky_vong": {
+  "intent": "T6",
+  "params": {
+   "yeu_to": "mua"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T6",
+  "params": {
+   "yeu_to": "mua"
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T6",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Trời mưa đi kèm tỷ lệ trễ cất cánh cao hơn, với tỷ lệ trễ cất cánh khi có mưa là 39,99% (đã loại các chuyến không có dữ liệu thời tiết), cao hơn mức 20,96% khi không mưa.",
+   "fact_ids": [
+    "mua_co_dep_late",
+    "mua_khong_dep_late",
+    "chenh_mua_dep_late",
+    "gap_mua_dep_late"
+   ]
+  },
+  {
+   "text": "Số liệu cho thấy chênh lệch tỷ lệ trễ cất cánh giữa chuyến có và không có mưa là 19,03 điểm phần trăm và tỷ lệ trễ cất cánh khi có mưa gấp 1,9 lần khi không có, với tổng số 21.086 chuyến đã cất cánh khi có mưa và 305.907 chuyến khi không mưa.",
+   "fact_ids": [
+    "chenh_mua_dep_late",
+    "gap_mua_dep_late",
+    "mua_co_dep_late",
+    "mua_khong_dep_late"
+   ]
+  },
+  {
+   "text": "Dữ liệu hiện có chỉ cho thấy sự đi kèm giữa thời tiết mưa và tỷ lệ trễ cất cánh cao hơn chứ không chứng minh nguyên nhân.",
+   "fact_ids": [
+    "chenh_mua_dep_late"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 3033,
+  "ra": 384
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.16,
+  "viet": 5.6,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến khi không mưa",
+   "hien_thi": "312.218"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi không mưa",
+   "hien_thi": "20,96%"
+  },
+  {
+   "ten": "Số chuyến bị hủy khi không mưa",
+   "hien_thi": "6.311"
+  },
+  {
+   "ten": "Tỷ lệ hủy khi không mưa",
+   "hien_thi": "2,02%"
+  },
+  {
+   "ten": "Số chuyến khi có mưa",
+   "hien_thi": "23.002"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi có mưa",
+   "hien_thi": "39,99%"
+  },
+  {
+   "ten": "Số chuyến bị hủy khi có mưa",
+   "hien_thi": "1.916"
+  },
+  {
+   "ten": "Tỷ lệ hủy khi có mưa",
+   "hien_thi": "8,33%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 6,
+   "khop_lam_tron": 0,
+   "ngu_canh": 0,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "39,99%",
+    "nhan": "khop",
+    "fact_id": "mua_co_dep_late"
+   },
+   {
+    "van_ban": "20,96%",
+    "nhan": "khop",
+    "fact_id": "mua_khong_dep_late"
+   },
+   {
+    "van_ban": "19,03",
+    "nhan": "khop",
+    "fact_id": "chenh_mua_dep_late"
+   },
+   {
+    "van_ban": "1,9",
+    "nhan": "khop",
+    "fact_id": "gap_mua_dep_late"
+   },
+   {
+    "van_ban": "21.086",
+    "nhan": "khop",
+    "fact_id": "mua_co_dep_late"
+   },
+   {
+    "van_ban": "305.907",
+    "nhan": "khop",
+    "fact_id": "mua_khong_dep_late"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

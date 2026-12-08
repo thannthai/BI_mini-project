@@ -1,0 +1,36 @@
+{
+ "id": "C32",
+ "nhom": "bay",
+ "cau_hoi": "Ngày mai chuyến bay có trễ không?",
+ "thoi_diem": "2026-11-18T17:07:49",
+ "ky_vong": {
+  "intent": "ngoai_pham_vi"
+ },
+ "quyet_dinh": {
+  "intent": "ngoai_pham_vi",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "hỏi về tương lai hoặc dự đoán ('ngày mai')",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "refusal",
+ "cau": [],
+ "ly_do_tu_choi": "Câu hỏi này nằm ngoài phạm vi của hệ thống: dữ liệu chỉ gồm các chuyến bay xuất phát từ EWR, JFK, LGA trong năm 2013 và hệ thống không dự đoán tương lai. Hệ thống có thể trả lời: KPI cả năm (tỷ lệ đúng giờ, trễ, hủy, độ trễ); KPI theo tháng (tham số tùy chọn: thang 1-12); So sánh các hãng bay tại một sân bay đi (tham số bắt buộc: san_bay_di EWR/JFK/LGA); Tỷ lệ đúng giờ, hủy, độ trễ theo giờ cất cánh (tham số tùy chọn: san_bay_di); Các điểm đến có tỷ lệ trễ cao nhất (tham số tùy chọn: top 1-20); Thời tiết đi kèm trễ cất cánh và hủy (tham số tùy chọn: yeu_to mua/tam_nhin/gio_manh); Tuổi máy bay và tỷ lệ trễ trong từng hãng (tham số tùy chọn: hang); Các ngày bất thường (hủy cao hoặc đúng giờ thấp) và thời tiết đi kèm; tóm tắt KPI; giải thích ngày bất thường.",
+ "loi": null,
+ "model": null,
+ "tu_cache": null,
+ "token": null,
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0
+ },
+ "facts_tom_tat": [],
+ "gold": {
+  "trung": 0,
+  "tong": 0,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

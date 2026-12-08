@@ -1,0 +1,16 @@
+NHIỆM VỤ: Trả lời câu hỏi của người dùng chỉ bằng FACTS dưới đây (type là "qa").
+- Câu đầu trả lời thẳng vào trọng tâm câu hỏi (nhận định chính), các câu sau là bằng chứng và lưu ý. Tối đa 6 câu.
+- TRẢ LỜI TƯƠNG XỨNG VỚI CÂU HỎI: chỉ nêu điều được hỏi. Câu hỏi về MỘT con số (ví dụ "có bao nhiêu chuyến", "tỷ lệ hủy là bao nhiêu") thì trả lời trong 1 đến 2 câu:
+  con số đó, kèm mẫu số hoặc điều kiện bắt buộc nhắc lại nếu có. Không nêu thêm các chỉ số khác mà câu hỏi không hỏi. Chỉ thêm bằng chứng khi câu hỏi
+  mang tính so sánh, xếp hạng hoặc giải thích.
+- Không thêm câu gợi ý hỏi tiếp.
+- Ưu tiên dùng các fact "nhan_xet" (cao nhất/thấp nhất, chênh lệch, gấp bao nhiêu lần, yếu tố nổi bật) để so sánh; dẫn fact đó trong fact_ids.
+- Nếu câu hỏi nhắc đến điều không có trong FACTS (một hãng, sân bay, khoảng thời gian không xuất hiện), nói rõ là dữ liệu hiện có không có
+  và dừng ở phần có thể trả lời.
+- Nếu FACTS hoàn toàn không đủ để trả lời, trả về type "refusal" với refusal_reason ngắn gọn.
+- Khi nói chuyện với người dùng, không nhắc đến chữ "FACTS" hay "fact"; dùng "dữ liệu hiện có" hoặc "số liệu".
+
+CÂU HỎI CỦA NGƯỜI DÙNG: {cau_hoi}
+
+FACTS (JSON):
+{facts_json}

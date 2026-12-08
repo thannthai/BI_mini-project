@@ -1,0 +1,237 @@
+{
+ "id": "C28",
+ "nhom": "tiep_noi",
+ "cau_hoi": "Còn top 10 thì sao?",
+ "thoi_diem": "2026-11-18T16:49:07",
+ "ky_vong": {
+  "intent": "T5",
+  "params": {
+   "top": 10
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T5",
+  "params": {
+   "top": 10
+  },
+  "nguon": "luat",
+  "ly_do": "câu hỏi tiếp nối: dùng lại T5, đổi ['top']",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Dữ liệu cung cấp danh sách top 10 điểm đến có tỷ lệ trễ cao nhất với điều kiện chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "ctx_top",
+    "den_tys_late",
+    "den_gso_late"
+   ]
+  },
+  {
+   "text": "Điểm đến đứng đầu là TYS (Mc Ghee Tyson) với tỷ lệ trễ là 39,45% đi kèm 631 chuyến, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_tys_late",
+    "den_tys_n"
+   ]
+  },
+  {
+   "text": "Các vị trí tiếp theo lần lượt là RIC với tỷ lệ trễ 36,57% và MSN với tỷ lệ trễ 35,43%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_ric_late",
+    "den_msn_late"
+   ]
+  },
+  {
+   "text": "Xếp sau đó là DSM ghi nhận tỷ lệ trễ 35,18%, GRR ghi nhận 34,62% và GSP ở mức 34,18%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_dsm_late",
+    "den_grr_late",
+    "den_gsp_late"
+   ]
+  },
+  {
+   "text": "Các điểm đến OMA, MCI, CAK và GSO hoàn thiện top 10 với tỷ lệ trễ lần lượt là 33,41%, 32,63%, 32,30% và 31,43%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_oma_late",
+    "den_mci_late",
+    "den_cak_late",
+    "den_gso_late"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 3708,
+  "ra": 530
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.23,
+  "viet": 5.61,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "631"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "39,45%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "2.454"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "36,57%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "572"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "35,43%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "569"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "35,18%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": false,
+  "thong_ke": {
+   "khop": 12,
+   "khop_lam_tron": 0,
+   "ngu_canh": 6,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 1,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 1,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "10",
+    "nhan": "khop",
+    "fact_id": "ctx_top"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "39,45%",
+    "nhan": "khop",
+    "fact_id": "den_tys_late"
+   },
+   {
+    "van_ban": "631",
+    "nhan": "khop",
+    "fact_id": "den_tys_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "36,57%",
+    "nhan": "khop",
+    "fact_id": "den_ric_late"
+   },
+   {
+    "van_ban": "35,43%",
+    "nhan": "khop",
+    "fact_id": "den_msn_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "35,18%",
+    "nhan": "khop",
+    "fact_id": "den_dsm_late"
+   },
+   {
+    "van_ban": "34,62%",
+    "nhan": "khop",
+    "fact_id": "den_grr_late"
+   },
+   {
+    "van_ban": "34,18%",
+    "nhan": "khop",
+    "fact_id": "den_gsp_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "10",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "33,41%",
+    "nhan": "khop",
+    "fact_id": "den_oma_late"
+   },
+   {
+    "van_ban": "32,63%",
+    "nhan": "khop",
+    "fact_id": "den_mci_late"
+   },
+   {
+    "van_ban": "32,30%",
+    "nhan": "khop",
+    "fact_id": "den_cak_late"
+   },
+   {
+    "van_ban": "31,43%",
+    "nhan": "khop",
+    "fact_id": "den_gso_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [
+   "Dữ liệu cung cấp danh sách top 10 điểm đến có tỷ lệ trễ cao nhất với điều kiện chỉ tính các nhóm từ 500 chuyến trở lên."
+  ],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [
+  "so sánh mạnh thiếu căn cứ"
+ ],
+ "dung": false
+}

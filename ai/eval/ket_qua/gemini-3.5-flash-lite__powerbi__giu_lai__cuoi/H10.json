@@ -1,0 +1,161 @@
+{
+ "id": "H10",
+ "nhom": "dien_dat",
+ "cau_hoi": "Giờ nào ở JFK trễ nhiều nhất?",
+ "thoi_diem": "2026-12-08T01:35:24",
+ "ky_vong": {
+  "intent": "T4",
+  "params": {
+   "san_bay_di": "JFK"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T4",
+  "params": {
+   "san_bay_di": "JFK"
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T4",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay JFK, giờ cất cánh có độ trễ đến trung bình cao nhất là 21 giờ với 19,72 phút, đồng thời giờ này cũng có tỷ lệ đúng giờ thấp nhất ở mức 61,19% (chỉ tính các nhóm từ 500 chuyến trở lên).",
+   "fact_ids": [
+    "gio_tre_tb_cao_nhat",
+    "gio21_avg",
+    "gio_otp_cuc_tri_thap",
+    "gio21_otp"
+   ]
+  },
+  {
+   "text": "Bên cạnh đó, các chuyến cất cánh lúc 5 giờ sáng có độ trễ đến trung bình thấp hơn ở mức -4,56 phút và tỷ lệ đúng giờ cao nhất đạt 89,26% (chỉ tính các nhóm từ 500 chuyến trở lên).",
+   "fact_ids": [
+    "gio5_avg",
+    "gio_otp_cuc_tri_cao",
+    "gio5_otp"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 18779,
+  "ra": 272
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.18,
+  "viet": 6.63,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "750"
+  },
+  {
+   "ten": "Số chuyến đúng giờ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "665"
+  },
+  {
+   "ten": "Số chuyến trễ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "80"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "89,26%"
+  },
+  {
+   "ten": "Số chuyến bị hủy cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "4"
+  },
+  {
+   "ten": "Tỷ lệ hủy cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "0,53%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK (phút)",
+   "hien_thi": "-4,56 phút"
+  },
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 6 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "6.260"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "21",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "19,72",
+    "nhan": "khop",
+    "fact_id": "gio_tre_tb_cao_nhat"
+   },
+   {
+    "van_ban": "61,19%",
+    "nhan": "khop",
+    "fact_id": "gio_otp_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "5",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "-4,56",
+    "nhan": "khop",
+    "fact_id": "gio5_avg"
+   },
+   {
+    "van_ban": "89,26%",
+    "nhan": "khop",
+    "fact_id": "gio_otp_cuc_tri_cao"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

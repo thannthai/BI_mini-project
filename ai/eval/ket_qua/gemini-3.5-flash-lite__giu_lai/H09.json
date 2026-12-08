@@ -1,0 +1,268 @@
+{
+ "id": "H09",
+ "nhom": "ket_hop",
+ "cau_hoi": "Số chuyến bay của từng hãng là bao nhiêu?",
+ "thoi_diem": "2026-11-18T17:06:04",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "n",
+   "group_by": [
+    "hang"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "n",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {},
+    "sort": "desc",
+    "limit": 20
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi yêu cầu đếm số chuyến bay của từng hãng, không khớp các intent cố định từ T1 đến T8.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Số chuyến bay của từng hãng đi kèm với các mức khác nhau, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_ua_n",
+    "t9_b6_n",
+    "t9_ev_n",
+    "t9_dl_n",
+    "t9_aa_n",
+    "t9_mq_n",
+    "t9_us_n",
+    "t9_9e_n",
+    "t9_wn_n",
+    "t9_vx_n",
+    "t9_fl_n",
+    "t9_as_n",
+    "t9_f9_n",
+    "t9_yv_n"
+   ]
+  },
+  {
+   "text": "Số chuyến của hãng UA là 58.665, số chuyến của hãng B6 là 54.635, số chuyến của hãng EV là 54.173 và số chuyến của hãng DL là 48.110, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_ua_n",
+    "t9_b6_n",
+    "t9_ev_n",
+    "t9_dl_n"
+   ]
+  },
+  {
+   "text": "Số chuyến của hãng AA là 32.729, số chuyến của hãng MQ là 26.397, số chuyến của hãng US là 20.536 và số chuyến của hãng 9E là 18.460, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_aa_n",
+    "t9_mq_n",
+    "t9_us_n",
+    "t9_9e_n"
+   ]
+  },
+  {
+   "text": "Số chuyến của hãng WN là 12.275, số chuyến của hãng VX là 5.162 và số chuyến của hãng FL là 3.260, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_wn_n",
+    "t9_vx_n",
+    "t9_fl_n"
+   ]
+  },
+  {
+   "text": "Số chuyến của hãng AS là 714, số chuyến của hãng F9 là 685 và số chuyến của hãng YV là 601, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_as_n",
+    "t9_f9_n",
+    "t9_yv_n"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2379,
+  "ra": 702
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 7.3,
+  "truy_van": 0.09,
+  "viet": 3.32,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng UA",
+   "hien_thi": "58.665"
+  },
+  {
+   "ten": "Số chuyến của hãng B6",
+   "hien_thi": "54.635"
+  },
+  {
+   "ten": "Số chuyến của hãng EV",
+   "hien_thi": "54.173"
+  },
+  {
+   "ten": "Số chuyến của hãng DL",
+   "hien_thi": "48.110"
+  },
+  {
+   "ten": "Số chuyến của hãng AA",
+   "hien_thi": "32.729"
+  },
+  {
+   "ten": "Số chuyến của hãng MQ",
+   "hien_thi": "26.397"
+  },
+  {
+   "ten": "Số chuyến của hãng US",
+   "hien_thi": "20.536"
+  },
+  {
+   "ten": "Số chuyến của hãng 9E",
+   "hien_thi": "18.460"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 14,
+   "khop_lam_tron": 0,
+   "ngu_canh": 6,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "58.665",
+    "nhan": "khop",
+    "fact_id": "t9_ua_n"
+   },
+   {
+    "van_ban": "54.635",
+    "nhan": "khop",
+    "fact_id": "t9_b6_n"
+   },
+   {
+    "van_ban": "54.173",
+    "nhan": "khop",
+    "fact_id": "t9_ev_n"
+   },
+   {
+    "van_ban": "48.110",
+    "nhan": "khop",
+    "fact_id": "t9_dl_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "32.729",
+    "nhan": "khop",
+    "fact_id": "t9_aa_n"
+   },
+   {
+    "van_ban": "26.397",
+    "nhan": "khop",
+    "fact_id": "t9_mq_n"
+   },
+   {
+    "van_ban": "20.536",
+    "nhan": "khop",
+    "fact_id": "t9_us_n"
+   },
+   {
+    "van_ban": "9",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "18.460",
+    "nhan": "khop",
+    "fact_id": "t9_9e_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "12.275",
+    "nhan": "khop",
+    "fact_id": "t9_wn_n"
+   },
+   {
+    "van_ban": "5.162",
+    "nhan": "khop",
+    "fact_id": "t9_vx_n"
+   },
+   {
+    "van_ban": "3.260",
+    "nhan": "khop",
+    "fact_id": "t9_fl_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "714",
+    "nhan": "khop",
+    "fact_id": "t9_as_n"
+   },
+   {
+    "van_ban": "685",
+    "nhan": "khop",
+    "fact_id": "t9_f9_n"
+   },
+   {
+    "van_ban": "601",
+    "nhan": "khop",
+    "fact_id": "t9_yv_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

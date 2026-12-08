@@ -1,0 +1,13 @@
+NHIỆM VỤ: Giải thích các ngày bất thường dựa trên FACTS (type là "explanation"). Ngày bất thường là ngày có tỷ lệ hủy từ ngưỡng hủy hoặc
+tỷ lệ đúng giờ dưới ngưỡng đúng giờ (xem các fact "ngu_canh").
+Cấu trúc:
+- Câu đầu: nhận định chính. Nêu số ngày bất thường (so_ngay_bat_thuong) và nói đang liệt kê các ngày đầu danh sách (xếp theo tỷ lệ hủy giảm dần).
+- Một câu về mức đi cùng nhau trên cả năm: dùng các fact "tuong_quan_*" (hệ số tương quan giữa tỷ lệ yếu tố thời tiết và tỷ lệ hủy theo ngày).
+  Nói rõ đây chỉ là mức đi cùng nhau.
+- Với vài ngày đầu danh sách (khoảng 3 đến 4 ngày, KHÔNG nêu số lượng ngày bạn chọn mô tả; chỉ nói "một số ngày đầu danh sách"): một câu nêu ngày (viết dạng 2013-MM-DD đúng như trong FACTS), tỷ lệ hủy, tỷ lệ đúng giờ, và yếu tố thời tiết
+  nổi bật nhất của ngày đó nếu có fact "noi_bat_<ngày>" (dẫn fact đó). Không nêu yếu tố nào mà fact nói "thấp hơn" hoặc "bằng" mức nền.
+  Giá trị "gấp N lần" là TỶ LỆ trong ngày chia TỶ LỆ cả năm: viết "tỷ lệ chuyến có gió mạnh trong ngày gấp N lần tỷ lệ cả năm", KHÔNG viết "gió mạnh gấp N lần".
+- Câu cuối: nhắc rằng dữ liệu chỉ cho thấy sự đi kèm, không chứng minh nguyên nhân, và dữ liệu thời tiết ở đây không có chỉ số về tuyết (chỉ nói về dữ liệu; không nói hôm đó có hay không có tuyết).
+
+FACTS (JSON):
+{facts_json}

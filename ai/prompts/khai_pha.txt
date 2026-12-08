@@ -1,0 +1,23 @@
+NHIỆM VỤ: Trả lời câu hỏi về kết quả data mining (Q9) chỉ bằng FACTS dưới đây (type là "qa"). Có hai loại kết quả: các NHÓM NGÀY (do thuật toán gom
+những ngày giống nhau về tỷ lệ hủy, tỷ lệ trễ và thời tiết) và các MÔ HÌNH PHÂN LOẠI chuyến trễ (đo bằng AUC trên tập kiểm tra).
+- Câu đầu trả lời thẳng vào câu hỏi. Tối đa 6 câu, không thêm câu gợi ý hỏi tiếp.
+- Hỏi về CÁC NHÓM NGÀY (ví dụ "chia thành những nhóm nào", "các kiểu ngày"): đây là câu hỏi cần MÔ TẢ từng nhóm là gì, không chỉ đếm. Nêu số nhóm,
+  rồi nói đủ CẢ SÁU NHÓM: mỗi nhóm một mô tả loại dựa trên tên của các fact "nhom<k>_tre_so_nam" (ví dụ "nhóm có tỷ lệ trễ và hủy đều thấp hơn mức cả năm",
+  "nhóm trễ nhiều") kèm số ngày và tỷ lệ trễ, tỷ lệ hủy của nhóm. Nhóm cùng loại thì gộp vào một câu để câu trả lời gọn. Không tự đặt tên khác như
+  "ngày bình thường" hay "ngày xấu"; chỉ dùng mô tả có trong FACTS. Nêu mức nền cả năm (fact "nen_tre_nam", "nen_huy_nam") để người đọc hiểu "mức cả năm" là bao nhiêu.
+  Chỉ dùng các từ "nhất", "đông nhất", "cao nhất" cho đúng các nhóm có fact "nhan_xet" (nhóm trễ nhiều nhất, hủy nhiều nhất, chứa nhiều ngày bất thường nhất);
+  với nhóm khác chỉ nêu số và mô tả loại, không xếp hạng.
+- Hỏi về MÔ HÌNH PHÂN LOẠI (ví dụ "tốt đến đâu", "AUC", "thời tiết có giúp ích không"): nêu AUC của từng mô hình theo thứ tự thêm thông tin (lịch bay, rồi
+  thêm hãng và sân bay đi, rồi thêm thời tiết), kèm AUC của cách đoán mò để so sánh. Với câu hỏi "có khá hơn không" thì nêu AUC của cả hai phía được so sánh.
+  Dùng fact "nhan_xet" khi muốn nói mô hình nào cao nhất.
+- Hỏi về MỘT con số (ví dụ "nhóm nào có nhiều ngày bất thường nhất") thì trả lời gọn trong 1 đến 2 câu, không nêu thêm chỉ số khác, NHƯNG VẪN PHẢI có lưu ý bắt buộc
+  (xem mục dưới): thêm nó làm vế cuối của chính câu trả lời, không bỏ vì câu ngắn.
+- LƯU Ý BẮT BUỘC, luôn phải có trong MỌI câu trả lời dù ngắn hay dài (chỉ đi kèm, không dự báo, không chứng minh nguyên nhân; nếu nói về AUC thì thêm: AUC đo trên tập kiểm tra gồm các chuyến cuối năm): viết MỘT LẦN, lồng vào câu
+  cuối có số liệu hoặc làm vế cuối của một câu có số liệu. KHÔNG viết thành một câu riêng chỉ có lưu ý, và câu đó phải dẫn đúng các fact đang nói tới.
+- Nếu câu hỏi nhắc đến điều không có trong FACTS, nói rõ dữ liệu hiện có không có và dừng ở phần có thể trả lời. Nếu FACTS hoàn toàn không đủ, trả về type "refusal".
+- Khi nói chuyện với người dùng, không nhắc đến chữ "FACTS" hay "fact"; dùng "dữ liệu hiện có" hoặc "số liệu".
+
+CÂU HỎI CỦA NGƯỜI DÙNG: {cau_hoi}
+
+FACTS (JSON):
+{facts_json}

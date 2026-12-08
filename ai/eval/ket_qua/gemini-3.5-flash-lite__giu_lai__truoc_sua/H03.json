@@ -1,0 +1,186 @@
+{
+ "id": "H03",
+ "nhom": "ket_hop",
+ "cau_hoi": "Điểm đến nào ít bị trễ nhất?",
+ "thoi_diem": "2026-11-18T16:56:48",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "late",
+   "group_by": [
+    "diem_den"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T5",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T5",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": false,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Điểm đến ít bị trễ nhất trong các nhóm từ 500 chuyến trở lên là GRR (Gerald R Ford Intl) với tỷ lệ trễ 34,62%, khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_grr_late",
+    "den_grr_n"
+   ]
+  },
+  {
+   "text": "Các điểm đến khác trong top đầu ghi nhận tỷ lệ trễ gồm DSM (Des Moines Intl) là 35,18%, MSN (Dane Co Rgnl Truax Fld) là 35,43%, RIC (Richmond Intl) là 36,57% và TYS (Mc Ghee Tyson) là 39,45%, khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "den_dsm_late",
+    "den_msn_late",
+    "den_ric_late",
+    "den_tys_late"
+   ]
+  },
+  {
+   "text": "Mức tỷ lệ trễ chung của các điểm đến đủ điều kiện là 24,35%, khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "tre_chung_diem_den"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem tỷ lệ trễ theo hãng ở một sân bay nào khác không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2777,
+  "ra": 389
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.19,
+  "viet": 2.35,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "631"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "39,45%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "2.454"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "36,57%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "572"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "35,43%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "569"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "35,18%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 6,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 4,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "34,62%",
+    "nhan": "khop",
+    "fact_id": "den_grr_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "35,18%",
+    "nhan": "khop",
+    "fact_id": "den_dsm_late"
+   },
+   {
+    "van_ban": "35,43%",
+    "nhan": "khop",
+    "fact_id": "den_msn_late"
+   },
+   {
+    "van_ban": "36,57%",
+    "nhan": "khop",
+    "fact_id": "den_ric_late"
+   },
+   {
+    "van_ban": "39,45%",
+    "nhan": "khop",
+    "fact_id": "den_tys_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "24,35%",
+    "nhan": "khop",
+    "fact_id": "tre_chung_diem_den"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 0,
+  "tong": 1,
+  "thieu": [
+   "14,48%"
+  ]
+ },
+ "ly_do_that_bai": [
+  "định tuyến sai: được T5, kỳ vọng T9",
+  "thiếu số chuẩn: 14,48%"
+ ],
+ "dung": false
+}

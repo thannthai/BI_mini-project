@@ -1,0 +1,182 @@
+{
+ "id": "C18",
+ "nhom": "dien_dat",
+ "cau_hoi": "Sân bay nào trong ba sân bay ở New York đúng giờ nhất?",
+ "thoi_diem": "2026-11-18T17:07:10",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "otp",
+   "group_by": [
+    "san_bay_di"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "otp",
+    "group_by": [
+     "san_bay_di"
+    ],
+    "filter": {},
+    "sort": "asc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi so sánh các sân bay về độ đúng giờ nên dùng T9 với group_by san_bay_di và sort asc.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Sân bay LGA là sân bay đúng giờ nhất trong ba sân bay ở New York khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_cao",
+    "t9_so_nhom_du_dieu_kien"
+   ]
+  },
+  {
+   "text": "Sân bay LGA đạt tỷ lệ đúng giờ là 76,86% khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_cao"
+   ]
+  },
+  {
+   "text": "Sân bay EWR có tỷ lệ đúng giờ thấp nhất trong ba sân bay ở New York với 73,66% khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ đúng giờ giữa nhóm cao nhất và thấp nhất là 3,20 điểm phần trăm khi chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Tỷ lệ đúng giờ chung của toàn bộ tập dữ liệu là 75,53%.",
+   "fact_ids": [
+    "t9_nen"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 1963,
+  "ra": 385
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 2.49,
+  "truy_van": 0.46,
+  "viet": 2.29,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ đúng giờ của sân bay EWR",
+   "hien_thi": "73,66%"
+  },
+  {
+   "ten": "Số chuyến của sân bay EWR",
+   "hien_thi": "120.835"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ đúng giờ cao nhất: sân bay LGA",
+   "hien_thi": "76,86%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ đúng giờ thấp nhất: sân bay EWR",
+   "hien_thi": "73,66%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ đúng giờ giữa nhóm cao nhất và thấp nhất",
+   "hien_thi": "3,20 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "3"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ chung của toàn bộ tập dữ liệu",
+   "hien_thi": "75,53%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "76,86%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_cao"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "73,66%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "3,20",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "75,53%",
+    "nhan": "khop",
+    "fact_id": "t9_nen"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

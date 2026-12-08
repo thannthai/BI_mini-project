@@ -1,0 +1,155 @@
+{
+ "id": "C08",
+ "nhom": "mau",
+ "cau_hoi": "Buổi sáng, buổi chiều hay buổi tối thì buổi nào đúng giờ hơn?",
+ "thoi_diem": "2026-11-18T17:06:44",
+ "ky_vong": {
+  "intent": "T4"
+ },
+ "quyet_dinh": {
+  "intent": "T4",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T4",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Buổi sáng là buổi có tỷ lệ đúng giờ cao nhất tại cả ba sân bay với tỷ lệ 84,73%, trong khi buổi tối thấp nhất với 65,13%, đi kèm chênh lệch 19,60 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "phan_otp_cao_nhat",
+    "phan_morning_otp",
+    "phan_otp_thap_nhat",
+    "phan_evening_otp",
+    "phan_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Cụ thể, tỷ lệ đúng giờ buổi chiều (12 đến 17 giờ) tại cả ba sân bay đạt 72,10%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "phan_afternoon_otp"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 11884,
+  "ra": 251
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.15,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại cả ba sân bay",
+   "hien_thi": "1.953"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại cả ba sân bay",
+   "hien_thi": "89,54%"
+  },
+  {
+   "ten": "Tỷ lệ hủy cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại cả ba sân bay",
+   "hien_thi": "0,46%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại cả ba sân bay (phút)",
+   "hien_thi": "-4,80 phút"
+  },
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 6 giờ (sáng) tại cả ba sân bay",
+   "hien_thi": "25.951"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cho các chuyến lên lịch cất cánh lúc 6 giờ (sáng) tại cả ba sân bay",
+   "hien_thi": "88,12%"
+  },
+  {
+   "ten": "Tỷ lệ hủy cho các chuyến lên lịch cất cánh lúc 6 giờ (sáng) tại cả ba sân bay",
+   "hien_thi": "1,64%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình cho các chuyến lên lịch cất cánh lúc 6 giờ (sáng) tại cả ba sân bay (phút)",
+   "hien_thi": "-3,38 phút"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "84,73%",
+    "nhan": "khop",
+    "fact_id": "phan_otp_cao_nhat"
+   },
+   {
+    "van_ban": "65,13%",
+    "nhan": "khop",
+    "fact_id": "phan_otp_thap_nhat"
+   },
+   {
+    "van_ban": "19,60",
+    "nhan": "khop",
+    "fact_id": "phan_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "17",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "72,10%",
+    "nhan": "khop",
+    "fact_id": "phan_afternoon_otp"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

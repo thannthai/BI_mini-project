@@ -50,3 +50,8 @@ tmp/
 profiling_output.md
 handoff/
 evidence/*_raw.json
+
+# AI: cache câu trả lời LLM và bộ đếm quota (có thể chứa nội dung sinh ra)
+ai/cache/
+
+BI-presentation

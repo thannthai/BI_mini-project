@@ -1,0 +1,198 @@
+{
+ "id": "C21",
+ "nhom": "ket_hop",
+ "cau_hoi": "Thứ nào trong tuần có độ trễ đến trung bình cao nhất?",
+ "thoi_diem": "2026-11-18T16:47:58",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "avg_arr",
+   "group_by": [
+    "thu"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "avg_arr",
+    "group_by": [
+     "thu"
+    ],
+    "filter": {},
+    "sort": "desc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi yêu cầu tìm thứ trong tuần có độ trễ đến trung bình cao nhất, không khớp với các intent từ T1 đến T8.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Thứ năm là thứ trong tuần có độ trễ đến trung bình cao nhất, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_cao"
+   ]
+  },
+  {
+   "text": "Độ trễ đến trung bình vào Thứ năm là 11,74 phút với mẫu so sánh là 48.445 chuyến, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_4_avg_arr",
+    "t9_4_n"
+   ]
+  },
+  {
+   "text": "Trong khi đó, Thứ bảy là nhóm có độ trễ đến trung bình thấp nhất với giá trị là -1,45 phút, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Chênh lệch độ trễ đến trung bình giữa nhóm cao nhất và thấp nhất là 13,19 phút, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Phân tích này dựa trên tổng số 7 nhóm đủ điều kiện so sánh, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_so_nhom_du_dieu_kien"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem độ trễ đến trung bình thay đổi ra sao theo các tháng trong năm không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 1986,
+  "ra": 446
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 0.87,
+  "truy_van": 0.45,
+  "viet": 6.19,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Độ trễ đến trung bình (phút) vào Thứ năm",
+   "hien_thi": "11,74 phút"
+  },
+  {
+   "ten": "Số chuyến vào Thứ năm",
+   "hien_thi": "50.219"
+  },
+  {
+   "ten": "Nhóm có độ trễ đến trung bình (phút) cao nhất: Thứ năm",
+   "hien_thi": "11,74 phút"
+  },
+  {
+   "ten": "Nhóm có độ trễ đến trung bình (phút) thấp nhất: Thứ bảy",
+   "hien_thi": "-1,45 phút"
+  },
+  {
+   "ten": "Chênh lệch độ trễ đến trung bình (phút) giữa nhóm cao nhất và thấp nhất",
+   "hien_thi": "13,19 phút"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "7"
+  },
+  {
+   "ten": "Độ trễ đến trung bình (phút) chung của toàn bộ tập dữ liệu",
+   "hien_thi": "6,90 phút"
+  }
+ ],
+ "kiem_tra": {
+  "dat": false,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 5,
+   "dan_sai_nguon": 0,
+   "sai": 1,
+   "khong_co_trong_facts": 0,
+   "so_cau": 6,
+   "so_cau_co_van_de": 1,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "11,74",
+    "nhan": "khop",
+    "fact_id": "t9_4_avg_arr"
+   },
+   {
+    "van_ban": "48.445",
+    "nhan": "sai",
+    "fact_id": null
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "-1,45",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "13,19",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "7",
+    "nhan": "khop",
+    "fact_id": "t9_so_nhom_du_dieu_kien"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [
+  "1 số sai"
+ ],
+ "dung": false
+}

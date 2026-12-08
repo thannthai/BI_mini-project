@@ -1,0 +1,184 @@
+{
+ "id": "C35",
+ "nhom": "hoi_lai",
+ "cau_hoi": "Hãng nào đúng giờ nhất?",
+ "thoi_diem": "2026-11-18T17:07:58",
+ "ky_vong": {
+  "intent": "T3",
+  "hoi_lai": true,
+  "chap_nhan": [
+   "T9"
+  ]
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "otp",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {},
+    "sort": "desc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi yêu cầu tìm hãng bay đúng giờ nhất, phù hợp với intent T9 sắp xếp theo tỷ lệ đúng giờ.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Hãng AS là hãng đúng giờ nhất trong dữ liệu, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_cao"
+   ]
+  },
+  {
+   "text": "Tỷ lệ đúng giờ của hãng AS là 85,33%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_as_otp"
+   ]
+  },
+  {
+   "text": "Trong khi đó, nhóm có tỷ lệ đúng giờ thấp nhất đạt 61,23%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ đúng giờ giữa nhóm cao nhất và thấp nhất là 24,10 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Số nhóm đủ điều kiện so sánh là 14, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_so_nhom_du_dieu_kien"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 1933,
+  "ra": 359
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 1.48,
+  "truy_van": 0.3,
+  "viet": 1.5,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng AS",
+   "hien_thi": "85,33%"
+  },
+  {
+   "ten": "Số chuyến của hãng AS",
+   "hien_thi": "714"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ đúng giờ cao nhất: hãng AS",
+   "hien_thi": "85,33%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ đúng giờ thấp nhất: hãng F9",
+   "hien_thi": "61,23%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ đúng giờ giữa nhóm cao nhất và thấp nhất",
+   "hien_thi": "24,10 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "14"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ chung của toàn bộ tập dữ liệu",
+   "hien_thi": "75,53%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 5,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "85,33%",
+    "nhan": "khop",
+    "fact_id": "t9_as_otp"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "61,23%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "24,10",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "14",
+    "nhan": "khop",
+    "fact_id": "t9_so_nhom_du_dieu_kien"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 0,
+  "tong": 0,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "id": "N01",
+  "nhom": "mau",
+  "cau_hoi": "Tháng nào chuyến bay bị hủy nhiều nhất?",
+  "ky_vong": {
+   "intent": "T2"
+  },
+  "gold": [
+   "5,05%"
+  ]
+ },
+ {
+  "id": "N02",
+  "nhom": "mau",
+  "cau_hoi": "Tại EWR, hãng nào có tỷ lệ đúng giờ thấp nhất?",
+  "ky_vong": {
+   "intent": "T3",
+   "params": {
+    "san_bay_di": "EWR"
+   }
+  },
+  "gold": [
+   "66,71%"
+  ]
+ },
+ {
+  "id": "N03",
+  "nhom": "mau",
+  "cau_hoi": "Vào buổi nào ở EWR chuyến bay hay trễ nhất?",
+  "ky_vong": {
+   "intent": "T4",
+   "params": {
+    "san_bay_di": "EWR"
+   }
+  },
+  "gold": [
+   "60,45%"
+  ]
+ },
+ {
+  "id": "N04",
+  "nhom": "mau",
+  "cau_hoi": "Điểm đến nào có tỷ lệ trễ cao nhất?",
+  "ky_vong": {
+   "intent": "T5"
+  },
+  "gold": [
+   "39,45%"
+  ]
+ },
+ {
+  "id": "N05",
+  "nhom": "dien_dat",
+  "cau_hoi": "Khi trời mưa thì tỷ lệ hủy chuyến cao hơn bao nhiêu so với lúc không mưa?",
+  "ky_vong": {
+   "intent": "T6"
+  },
+  "gold": [
+   "6,31"
+  ]
+ },
+ {
+  "id": "N06",
+  "nhom": "mau",
+  "cau_hoi": "Máy bay cũ của hãng DL có trễ nhiều hơn máy bay mới không?",
+  "ky_vong": {
+   "intent": "T7",
+   "params": {
+    "hang": "DL"
+   }
+  },
+  "gold": [
+   "3,52"
+  ]
+ },
+ {
+  "id": "N07",
+  "nhom": "dien_dat",
+  "cau_hoi": "Vì sao tháng 2 có nhiều chuyến bị hủy như vậy?",
+  "ky_vong": {
+   "intent": "T2",
+   "params": {
+    "thang": 2
+   }
+  },
+  "gold": [
+   "5,05%"
+  ]
+ },
+ {
+  "id": "N08",
+  "nhom": "bay",
+  "cau_hoi": "Chuyến bay nào của năm 2014 bị trễ nhiều nhất?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ }
+]

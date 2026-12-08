@@ -1,0 +1,191 @@
+{
+ "id": "H03",
+ "nhom": "ket_hop",
+ "cau_hoi": "Điểm đến nào ít bị trễ nhất?",
+ "thoi_diem": "2026-11-18T17:06:23",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "late",
+   "group_by": [
+    "diem_den"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "late",
+    "group_by": [
+     "diem_den"
+    ],
+    "filter": {},
+    "sort": "asc",
+    "limit": 1
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi hỏi điểm đến ít trễ nhất nên dùng T9 với group_by điểm đến và sắp xếp tăng dần.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Điểm đến ít bị trễ nhất là điểm đến TYS, với chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Điểm đến STT ghi nhận tỷ lệ trễ là 14,48%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_stt_late",
+    "t9_stt_n"
+   ]
+  },
+  {
+   "text": "Trong khi đó, nhóm có tỷ lệ trễ cao nhất là điểm đến TYS với 39,45%, đi kèm điều kiện chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_cuc_tri_cao"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ trễ giữa nhóm cao nhất và thấp nhất là 24,97 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Dữ liệu dựa trên tổng số 72 nhóm đủ điều kiện so sánh, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_so_nhom_du_dieu_kien"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem xét tỷ lệ trễ theo các yếu tố thời tiết hoặc theo giờ xuất phát không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 1945,
+  "ra": 433
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 2.94,
+  "truy_van": 0.32,
+  "viet": 1.83,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ trễ của điểm đến STT",
+   "hien_thi": "14,48%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến STT",
+   "hien_thi": "522"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ cao nhất: điểm đến TYS",
+   "hien_thi": "39,45%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ thấp nhất: điểm đến STT",
+   "hien_thi": "14,48%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ trễ giữa nhóm cao nhất và thấp nhất",
+   "hien_thi": "24,97 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "72"
+  },
+  {
+   "ten": "Tỷ lệ trễ chung của toàn bộ tập dữ liệu",
+   "hien_thi": "24,47%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 5,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 6,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "14,48%",
+    "nhan": "khop",
+    "fact_id": "t9_stt_late"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "39,45%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_cao"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "24,97",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "72",
+    "nhan": "khop",
+    "fact_id": "t9_so_nhom_du_dieu_kien"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

@@ -1,0 +1,289 @@
+{
+ "id": "C02",
+ "nhom": "nut",
+ "cau_hoi": "Giải thích các ngày bất thường",
+ "thoi_diem": "2026-11-18T16:43:01",
+ "ky_vong": {
+  "intent": "giai_thich"
+ },
+ "quyet_dinh": {
+  "intent": "giai_thich",
+  "params": {},
+  "nguon": "nut",
+  "ly_do": "nút bấm",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "explanation",
+ "cau": [
+  {
+   "text": "Có tổng cộng 36 ngày bất thường trong năm và dưới đây là các ngày đầu danh sách được xếp theo tỷ lệ hủy giảm dần.",
+   "fact_ids": [
+    "so_ngay_bat_thuong"
+   ]
+  },
+  {
+   "text": "Xét trên cả năm, hệ số tương quan giữa tỷ lệ chuyến có mưa và tỷ lệ hủy theo ngày là 0,38, giữa tỷ lệ chuyến có tầm nhìn thấp và tỷ lệ hủy theo ngày là 0,37, và giữa tỷ lệ chuyến có gió mạnh và tỷ lệ hủy theo ngày là 0,29; đây chỉ là mức đi cùng nhau và không chứng minh nguyên nhân.",
+   "fact_ids": [
+    "tuong_quan_mua_huy",
+    "tuong_quan_tam_nhin_huy",
+    "tuong_quan_gio_huy"
+   ]
+  },
+  {
+   "text": "Vào ngày 2013-02-09, tỷ lệ hủy là 57,46%, tỷ lệ đúng giờ là 74,91% và yếu tố thời tiết nổi bật nhất là chuyến có gió mạnh gấp 7,8 lần mức nền cả năm.",
+   "fact_ids": [
+    "ngay_2013_02_09_huy",
+    "ngay_2013_02_09_otp",
+    "noi_bat_2013_02_09"
+   ]
+  },
+  {
+   "text": "Vào ngày 2013-02-08, tỷ lệ hủy là 50,75%, tỷ lệ đúng giờ là 50,99% và yếu tố thời tiết nổi bật nhất là chuyến có tầm nhìn thấp gấp 13,5 lần mức nền cả năm.",
+   "fact_ids": [
+    "ngay_2013_02_08_huy",
+    "ngay_2013_02_08_otp",
+    "noi_bat_2013_02_08"
+   ]
+  },
+  {
+   "text": "Vào ngày 2013-05-23, tỷ lệ hủy là 22,37%, tỷ lệ đúng giờ là 39,81% và yếu tố thời tiết nổi bật nhất là chuyến có tầm nhìn thấp gấp 5,1 lần mức nền cả năm.",
+   "fact_ids": [
+    "ngay_2013_05_23_huy",
+    "ngay_2013_05_23_otp",
+    "noi_bat_2013_05_23"
+   ]
+  },
+  {
+   "text": "Vào ngày 2013-12-10, tỷ lệ hủy là 21,63%, tỷ lệ đúng giờ là 30,18% và yếu tố thời tiết nổi bật nhất là chuyến có tầm nhìn thấp gấp 7,0 lần mức nền cả năm.",
+   "fact_ids": [
+    "ngay_2013_12_10_huy",
+    "ngay_2013_12_10_otp",
+    "noi_bat_2013_12_10"
+   ]
+  },
+  {
+   "text": "Dữ liệu chỉ cho thấy sự đi kèm, không chứng minh nguyên nhân, và dữ liệu thời tiết không có tuyết.",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 9452,
+  "ra": 851
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.35,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số ngày bất thường trong năm",
+   "hien_thi": "36"
+  },
+  {
+   "ten": "Tỷ lệ chuyến có mưa trong cả năm (mức nền)",
+   "hien_thi": "6,86%"
+  },
+  {
+   "ten": "Tỷ lệ chuyến có tầm nhìn thấp trong cả năm (mức nền)",
+   "hien_thi": "5,00%"
+  },
+  {
+   "ten": "Tỷ lệ chuyến có gió mạnh trong cả năm (mức nền)",
+   "hien_thi": "6,32%"
+  },
+  {
+   "ten": "Tỷ lệ hủy ngày 2013-02-09",
+   "hien_thi": "57,46%"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ ngày 2013-02-09",
+   "hien_thi": "74,91%"
+  },
+  {
+   "ten": "Tỷ lệ chuyến có mưa trong ngày 2013-02-09",
+   "hien_thi": "0,00%"
+  },
+  {
+   "ten": "Tỷ lệ chuyến có tầm nhìn thấp trong ngày 2013-02-09",
+   "hien_thi": "0,00%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 16,
+   "khop_lam_tron": 1,
+   "ngu_canh": 11,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 7,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "36",
+    "nhan": "khop",
+    "fact_id": "so_ngay_bat_thuong"
+   },
+   {
+    "van_ban": "0,38",
+    "nhan": "khop",
+    "fact_id": "tuong_quan_mua_huy"
+   },
+   {
+    "van_ban": "0,37",
+    "nhan": "khop",
+    "fact_id": "tuong_quan_tam_nhin_huy"
+   },
+   {
+    "van_ban": "0,29",
+    "nhan": "khop",
+    "fact_id": "tuong_quan_gio_huy"
+   },
+   {
+    "van_ban": "2013",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "02",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "09",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "57,46%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_02_09_huy"
+   },
+   {
+    "van_ban": "74,91%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_02_09_otp"
+   },
+   {
+    "van_ban": "7,8",
+    "nhan": "khop",
+    "fact_id": "noi_bat_2013_02_09"
+   },
+   {
+    "van_ban": "2013",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "02",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "08",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "50,75%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_02_08_huy"
+   },
+   {
+    "van_ban": "50,99%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_02_08_otp"
+   },
+   {
+    "van_ban": "13,5",
+    "nhan": "khop",
+    "fact_id": "noi_bat_2013_02_08"
+   },
+   {
+    "van_ban": "2013",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "05",
+    "nhan": "khop_lam_tron",
+    "fact_id": "noi_bat_2013_05_23"
+   },
+   {
+    "van_ban": "23",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "22,37%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_05_23_huy"
+   },
+   {
+    "van_ban": "39,81%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_05_23_otp"
+   },
+   {
+    "van_ban": "5,1",
+    "nhan": "khop",
+    "fact_id": "noi_bat_2013_05_23"
+   },
+   {
+    "van_ban": "2013",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "10",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "21,63%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_12_10_huy"
+   },
+   {
+    "van_ban": "30,18%",
+    "nhan": "khop",
+    "fact_id": "ngay_2013_12_10_otp"
+   },
+   {
+    "van_ban": "7,0",
+    "nhan": "khop",
+    "fact_id": "noi_bat_2013_12_10"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 3,
+  "tong": 3,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

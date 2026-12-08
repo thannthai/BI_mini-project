@@ -1,0 +1,139 @@
+{
+ "id": "H02",
+ "nhom": "mau",
+ "cau_hoi": "Hãng nào đúng giờ nhất và kém nhất ở EWR?",
+ "thoi_diem": "2026-12-08T01:35:02",
+ "ky_vong": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "EWR"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "EWR"
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T3",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay EWR, hãng AS (Alaska Airlines Inc.) đúng giờ nhất với tỷ lệ 85,33%, trong khi hãng EV (ExpressJet Airlines Inc.) kém nhất với tỷ lệ đúng giờ 66,71%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "ewr_otp_cuc_tri_cao",
+    "ewr_as_otp",
+    "ewr_otp_cuc_tri_thap",
+    "ewr_ev_otp"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ đúng giờ giữa hãng cao nhất và thấp nhất tại EWR là 18,62 điểm phần trăm.",
+   "fact_ids": [
+    "ewr_chenh_cao_thap"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 10026,
+  "ra": 231
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.6,
+  "viet": 7.98,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "1.268"
+  },
+  {
+   "ten": "Số chuyến đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "997"
+  },
+  {
+   "ten": "Số chuyến trễ của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "196"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "83,57%"
+  },
+  {
+   "ten": "Số chuyến bị hủy của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "68"
+  },
+  {
+   "ten": "Tỷ lệ hủy của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "5,36%"
+  },
+  {
+   "ten": "Số chuyến của hãng AA (American Airlines Inc.) tại sân bay EWR",
+   "hien_thi": "3.487"
+  },
+  {
+   "ten": "Số chuyến đúng giờ của hãng AA (American Airlines Inc.) tại sân bay EWR",
+   "hien_thi": "2.727"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 3,
+   "khop_lam_tron": 0,
+   "ngu_canh": 1,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "85,33%",
+    "nhan": "khop",
+    "fact_id": "ewr_otp_cuc_tri_cao"
+   },
+   {
+    "van_ban": "66,71%",
+    "nhan": "khop",
+    "fact_id": "ewr_otp_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "18,62",
+    "nhan": "khop",
+    "fact_id": "ewr_chenh_cao_thap"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

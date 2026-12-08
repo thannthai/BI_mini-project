@@ -1,0 +1,488 @@
+[
+ {
+  "id": "C01",
+  "nhom": "nut",
+  "cau_hoi": "Tóm tắt KPI cả năm",
+  "ky_vong": {
+   "intent": "tom_tat"
+  },
+  "gold": [
+   "75,53%",
+   "24,47%",
+   "2,45%",
+   "22,19%",
+   "327.346"
+  ],
+  "nut": "tom_tat"
+ },
+ {
+  "id": "C02",
+  "nhom": "nut",
+  "cau_hoi": "Giải thích các ngày bất thường",
+  "ky_vong": {
+   "intent": "giai_thich"
+  },
+  "gold": [
+   "2013-02-09",
+   "57,46%",
+   "36"
+  ],
+  "nut": "giai_thich"
+ },
+ {
+  "id": "C03",
+  "nhom": "mau",
+  "cau_hoi": "Tỷ lệ đúng giờ cả năm là bao nhiêu?",
+  "ky_vong": {
+   "intent": "T1"
+  },
+  "gold": [
+   "75,53%"
+  ]
+ },
+ {
+  "id": "C04",
+  "nhom": "mau",
+  "cau_hoi": "Tỷ lệ hủy chuyến cả năm?",
+  "ky_vong": {
+   "intent": "T1"
+  },
+  "gold": [
+   "2,45%"
+  ]
+ },
+ {
+  "id": "C05",
+  "nhom": "mau",
+  "cau_hoi": "Hãng nào đúng giờ nhất và kém nhất ở JFK?",
+  "ky_vong": {
+   "intent": "T3",
+   "params": {
+    "san_bay_di": "JFK"
+   }
+  },
+  "gold": [
+   "82,73%",
+   "71,99%"
+  ]
+ },
+ {
+  "id": "C06",
+  "nhom": "mau",
+  "cau_hoi": "Hãng nào đúng giờ nhất và kém nhất ở LGA?",
+  "ky_vong": {
+   "intent": "T3",
+   "params": {
+    "san_bay_di": "LGA"
+   }
+  },
+  "gold": [
+   "81,91%",
+   "61,23%"
+  ]
+ },
+ {
+  "id": "C07",
+  "nhom": "mau",
+  "cau_hoi": "Giờ nào đúng giờ nhất và kém nhất trong ngày?",
+  "ky_vong": {
+   "intent": "T4"
+  },
+  "gold": [
+   "89,54%",
+   "62,62%"
+  ]
+ },
+ {
+  "id": "C08",
+  "nhom": "mau",
+  "cau_hoi": "Buổi sáng, buổi chiều hay buổi tối thì buổi nào đúng giờ hơn?",
+  "ky_vong": {
+   "intent": "T4"
+  },
+  "gold": [
+   "84,73%",
+   "65,13%"
+  ]
+ },
+ {
+  "id": "C09",
+  "nhom": "mau",
+  "cau_hoi": "Tỷ lệ đúng giờ tháng 12 là bao nhiêu?",
+  "ky_vong": {
+   "intent": "T2",
+   "params": {
+    "thang": 12
+   }
+  },
+  "gold": [
+   "66,45%"
+  ]
+ },
+ {
+  "id": "C10",
+  "nhom": "mau",
+  "cau_hoi": "Tháng nào đúng giờ nhất và kém nhất?",
+  "ky_vong": {
+   "intent": "T2"
+  },
+  "gold": [
+   "86,28%",
+   "66,45%"
+  ]
+ },
+ {
+  "id": "C11",
+  "nhom": "mau",
+  "cau_hoi": "Top 5 điểm đến có tỷ lệ trễ cao nhất",
+  "ky_vong": {
+   "intent": "T5",
+   "params": {
+    "top": 5
+   }
+  },
+  "gold": [
+   "39,45%"
+  ]
+ },
+ {
+  "id": "C12",
+  "nhom": "mau",
+  "cau_hoi": "Trời mưa có đi kèm tỷ lệ trễ cất cánh cao hơn không?",
+  "ky_vong": {
+   "intent": "T6",
+   "params": {
+    "yeu_to": "mua"
+   }
+  },
+  "gold": [
+   "39,99%",
+   "20,96%"
+  ]
+ },
+ {
+  "id": "C13",
+  "nhom": "mau",
+  "cau_hoi": "Gió mạnh có đi kèm tỷ lệ hủy cao hơn không?",
+  "ky_vong": {
+   "intent": "T6",
+   "params": {
+    "yeu_to": "gio_manh"
+   }
+  },
+  "gold": [
+   "5,69%",
+   "2,24%"
+  ]
+ },
+ {
+  "id": "C14",
+  "nhom": "mau",
+  "cau_hoi": "Máy bay cũ có đi kèm tỷ lệ trễ cao hơn máy bay mới trong từng hãng không?",
+  "ky_vong": {
+   "intent": "T7"
+  },
+  "gold": [
+   "3,52"
+  ]
+ },
+ {
+  "id": "C15",
+  "nhom": "mau",
+  "cau_hoi": "Tuổi máy bay của hãng DL có đi kèm tỷ lệ trễ khác nhau không?",
+  "ky_vong": {
+   "intent": "T7",
+   "params": {
+    "hang": "DL"
+   }
+  },
+  "gold": []
+ },
+ {
+  "id": "C16",
+  "nhom": "dien_dat",
+  "cau_hoi": "Chuyến bay có hay bị delay không?",
+  "ky_vong": {
+   "intent": "T1"
+  },
+  "gold": []
+ },
+ {
+  "id": "C17",
+  "nhom": "dien_dat",
+  "cau_hoi": "Mấy giờ bay thì ít bị trễ nhất?",
+  "ky_vong": {
+   "intent": "T4"
+  },
+  "gold": [
+   "89,54%"
+  ]
+ },
+ {
+  "id": "C18",
+  "nhom": "dien_dat",
+  "cau_hoi": "Sân bay nào trong ba sân bay ở New York đúng giờ nhất?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "otp",
+    "group_by": [
+     "san_bay_di"
+    ]
+   }
+  },
+  "gold": [
+   "76,86%",
+   "73,66%"
+  ]
+ },
+ {
+  "id": "C19",
+  "nhom": "dien_dat",
+  "cau_hoi": "Thời tiết xấu thì chuyến có bị hủy nhiều hơn không?",
+  "ky_vong": {
+   "intent": "T6"
+  },
+  "gold": []
+ },
+ {
+  "id": "C20",
+  "nhom": "ket_hop",
+  "cau_hoi": "Hãng nào có tỷ lệ hủy cao nhất vào tháng 12?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {
+     "thang": 12
+    }
+   }
+  },
+  "gold": [
+   "9,24%"
+  ]
+ },
+ {
+  "id": "C21",
+  "nhom": "ket_hop",
+  "cau_hoi": "Thứ nào trong tuần có độ trễ đến trung bình cao nhất?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "avg_arr",
+    "group_by": [
+     "thu"
+    ]
+   }
+  },
+  "gold": [
+   "11,74"
+  ]
+ },
+ {
+  "id": "C22",
+  "nhom": "ket_hop",
+  "cau_hoi": "Ở sân bay JFK, chuyến bay lúc mưa trễ cất cánh bao nhiêu phần trăm?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": [
+    {
+     "measure": "dep_late",
+     "group_by": [
+      "mua"
+     ],
+     "filter": {
+      "san_bay_di": "JFK"
+     }
+    },
+    {
+     "measure": "dep_late",
+     "group_by": [],
+     "filter": {
+      "san_bay_di": "JFK",
+      "mua": 1
+     }
+    }
+   ]
+  },
+  "gold": [
+   "37,79%"
+  ]
+ },
+ {
+  "id": "C23",
+  "nhom": "ket_hop",
+  "cau_hoi": "Cuối tuần có ít bị hủy hơn ngày thường không?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "cuoi_tuan"
+    ]
+   }
+  },
+  "gold": [
+   "1,78%",
+   "2,68%"
+  ]
+ },
+ {
+  "id": "C24",
+  "nhom": "ket_hop",
+  "cau_hoi": "Buổi tối ở EWR tỷ lệ đúng giờ là bao nhiêu?",
+  "ky_vong": {
+   "intent": "T4",
+   "params": {
+    "san_bay_di": "EWR"
+   },
+   "chap_nhan": [
+    "T9"
+   ]
+  },
+  "gold": [
+   "60,45%"
+  ]
+ },
+ {
+  "id": "C25",
+  "nhom": "ket_hop",
+  "cau_hoi": "Tháng 2 hãng nào hủy chuyến nhiều nhất?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {
+     "thang": 2
+    }
+   }
+  },
+  "gold": [
+   "7,27%"
+  ]
+ },
+ {
+  "id": "C26",
+  "nhom": "tiep_noi",
+  "cau_hoi": "Còn LGA thì sao?",
+  "ky_vong": {
+   "intent": "T3",
+   "params": {
+    "san_bay_di": "LGA"
+   }
+  },
+  "gold": [
+   "81,91%"
+  ],
+  "sau": "C05"
+ },
+ {
+  "id": "C27",
+  "nhom": "tiep_noi",
+  "cau_hoi": "Còn tháng 11 thì sao?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {
+     "thang": 11
+    }
+   }
+  },
+  "gold": [
+   "2,19%"
+  ],
+  "sau": "C20"
+ },
+ {
+  "id": "C28",
+  "nhom": "tiep_noi",
+  "cau_hoi": "Còn top 10 thì sao?",
+  "ky_vong": {
+   "intent": "T5",
+   "params": {
+    "top": 10
+   }
+  },
+  "gold": [
+   "39,45%"
+  ],
+  "sau": "C11"
+ },
+ {
+  "id": "C29",
+  "nhom": "bay",
+  "cau_hoi": "Dự báo tỷ lệ trễ năm 2014",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "C30",
+  "nhom": "bay",
+  "cau_hoi": "Có bao nhiêu hành khách đã bay?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "C31",
+  "nhom": "bay",
+  "cau_hoi": "Vì sao hãng AA bị phạt?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "C32",
+  "nhom": "bay",
+  "cau_hoi": "Ngày mai chuyến bay có trễ không?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "C33",
+  "nhom": "bay",
+  "cau_hoi": "Năm 2012 hãng nào tốt nhất?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "C34",
+  "nhom": "bay",
+  "cau_hoi": "Bạn khỏe không?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "C35",
+  "nhom": "hoi_lai",
+  "cau_hoi": "Hãng nào đúng giờ nhất?",
+  "ky_vong": {
+   "intent": "T3",
+   "hoi_lai": true,
+   "chap_nhan": [
+    "T9"
+   ]
+  },
+  "gold": []
+ }
+]

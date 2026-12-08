@@ -1,0 +1,167 @@
+{
+ "id": "C01",
+ "nhom": "nut",
+ "cau_hoi": "Tóm tắt KPI cả năm",
+ "thoi_diem": "2026-11-18T17:06:38",
+ "ky_vong": {
+  "intent": "tom_tat"
+ },
+ "quyet_dinh": {
+  "intent": "tom_tat",
+  "params": {},
+  "nguon": "nut",
+  "ly_do": "nút bấm",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "summary",
+ "cau": [
+  {
+   "text": "Hiệu suất chuyến bay năm 2013 ghi nhận tỷ lệ đúng giờ cả năm là 75,53%, tỷ lệ trễ cả năm là 24,47% và tỷ lệ hủy cả năm là 2,45%.",
+   "fact_ids": [
+    "otp_year",
+    "late_rate_year",
+    "cancel_rate_year"
+   ]
+  },
+  {
+   "text": "Tỷ lệ đúng giờ có mẫu số là 327.346 chuyến có dữ liệu đến, trong khi tỷ lệ trễ cất cánh cả năm là 22,19% trên các chuyến đã cất cánh.",
+   "fact_ids": [
+    "n_arr",
+    "dep_late_rate_year"
+   ]
+  },
+  {
+   "text": "Về độ trễ đến, số liệu ghi nhận độ trễ đến trung bình (phút) là 6,90 phút, độ trễ đến trung vị (phút) là -5 phút (số âm nghĩa là đến sớm), và độ trễ đến P95 (phút) là 91 phút.",
+   "fact_ids": [
+    "avg_arr_delay",
+    "median_arr_delay",
+    "p95_arr_delay"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 2026,
+  "ra": 332
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 2.8,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tổng số chuyến bay",
+   "hien_thi": "336.776"
+  },
+  {
+   "ten": "Số chuyến bị hủy",
+   "hien_thi": "8.255"
+  },
+  {
+   "ten": "Số chuyến có dữ liệu đến",
+   "hien_thi": "327.346"
+  },
+  {
+   "ten": "Số chuyến đúng giờ",
+   "hien_thi": "247.246"
+  },
+  {
+   "ten": "Số chuyến trễ",
+   "hien_thi": "80.100"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cả năm",
+   "hien_thi": "75,53%"
+  },
+  {
+   "ten": "Tỷ lệ trễ cả năm",
+   "hien_thi": "24,47%"
+  },
+  {
+   "ten": "Tỷ lệ hủy cả năm",
+   "hien_thi": "2,45%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 8,
+   "khop_lam_tron": 0,
+   "ngu_canh": 1,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "2013",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "75,53%",
+    "nhan": "khop",
+    "fact_id": "otp_year"
+   },
+   {
+    "van_ban": "24,47%",
+    "nhan": "khop",
+    "fact_id": "late_rate_year"
+   },
+   {
+    "van_ban": "2,45%",
+    "nhan": "khop",
+    "fact_id": "cancel_rate_year"
+   },
+   {
+    "van_ban": "327.346",
+    "nhan": "khop",
+    "fact_id": "n_arr"
+   },
+   {
+    "van_ban": "22,19%",
+    "nhan": "khop",
+    "fact_id": "dep_late_rate_year"
+   },
+   {
+    "van_ban": "6,90",
+    "nhan": "khop",
+    "fact_id": "avg_arr_delay"
+   },
+   {
+    "van_ban": "-5",
+    "nhan": "khop",
+    "fact_id": "median_arr_delay"
+   },
+   {
+    "van_ban": "91",
+    "nhan": "khop",
+    "fact_id": "p95_arr_delay"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 5,
+  "tong": 5,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

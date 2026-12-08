@@ -1,0 +1,85 @@
+{
+ "id": "H11",
+ "nhom": "dien_dat",
+ "cau_hoi": "Tại sao tháng 12 lại trễ nhiều?",
+ "thoi_diem": "2026-12-08T01:22:41",
+ "ky_vong": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T2",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "refusal",
+ "cau": [],
+ "ly_do_tu_choi": "Dữ liệu hiện có ghi nhận tình trạng trễ của tháng 12 nhưng không chứa thông tin về nguyên nhân.",
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 2525,
+  "ra": 49
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.55,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến trong tháng 12",
+   "hien_thi": "28.135"
+  },
+  {
+   "ten": "Số chuyến bị hủy trong tháng 12",
+   "hien_thi": "1.025"
+  },
+  {
+   "ten": "Số chuyến đúng giờ trong tháng 12",
+   "hien_thi": "17.956"
+  },
+  {
+   "ten": "Số chuyến trễ trong tháng 12",
+   "hien_thi": "9.064"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ trong tháng 12",
+   "hien_thi": "66,45%"
+  },
+  {
+   "ten": "Tỷ lệ trễ trong tháng 12",
+   "hien_thi": "33,55%"
+  },
+  {
+   "ten": "Tỷ lệ hủy trong tháng 12",
+   "hien_thi": "3,64%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình trong tháng 12 (phút)",
+   "hien_thi": "14,87 phút"
+  }
+ ],
+ "gold": {
+  "trung": 0,
+  "tong": 1,
+  "thieu": [
+   "66,45%"
+  ]
+ },
+ "ly_do_that_bai": [
+  "từ chối nhầm câu hợp lệ",
+  "thiếu số chuẩn: 66,45%"
+ ],
+ "dung": false
+}

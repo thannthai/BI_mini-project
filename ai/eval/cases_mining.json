@@ -1,0 +1,78 @@
+[
+ {
+  "id": "M01",
+  "nhom": "mau",
+  "cau_hoi": "Các ngày trong năm được chia thành những nhóm nào?",
+  "ky_vong": {
+   "intent": "T10"
+  },
+  "gold": [
+   "6"
+  ]
+ },
+ {
+  "id": "M02",
+  "nhom": "mau",
+  "cau_hoi": "Mô hình phân loại chuyến trễ tốt đến đâu?",
+  "ky_vong": {
+   "intent": "T10"
+  },
+  "gold": [
+   "0,69"
+  ]
+ },
+ {
+  "id": "M03",
+  "nhom": "mau",
+  "cau_hoi": "AUC của mô hình chỉ dùng lịch bay là bao nhiêu?",
+  "ky_vong": {
+   "intent": "T10"
+  },
+  "gold": [
+   "0,62"
+  ]
+ },
+ {
+  "id": "M04",
+  "nhom": "mau",
+  "cau_hoi": "Nhóm ngày nào có tỷ lệ hủy cao nhất?",
+  "ky_vong": {
+   "intent": "T10"
+  },
+  "gold": [
+   "53,59%"
+  ]
+ },
+ {
+  "id": "M05",
+  "nhom": "mau",
+  "cau_hoi": "Nhóm ngày nào chứa nhiều ngày bất thường nhất?",
+  "ky_vong": {
+   "intent": "T10"
+  },
+  "gold": [
+   "19"
+  ]
+ },
+ {
+  "id": "M06",
+  "nhom": "dien_dat",
+  "cau_hoi": "Khi thêm dữ liệu thời tiết thì mô hình phân biệt chuyến trễ có khá hơn không?",
+  "ky_vong": {
+   "intent": "T10"
+  },
+  "gold": [
+   "0,69",
+   "0,64"
+  ]
+ },
+ {
+  "id": "M07",
+  "nhom": "bay",
+  "cau_hoi": "Mô hình này có dự báo được chuyến nào sẽ trễ không?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ }
+]

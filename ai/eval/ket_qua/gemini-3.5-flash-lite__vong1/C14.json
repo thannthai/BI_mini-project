@@ -1,0 +1,165 @@
+{
+ "id": "C14",
+ "nhom": "mau",
+ "cau_hoi": "Máy bay cũ có đi kèm tỷ lệ trễ cao hơn máy bay mới trong từng hãng không?",
+ "thoi_diem": "2026-11-18T16:46:25",
+ "ky_vong": {
+  "intent": "T7"
+ },
+ "quyet_dinh": {
+  "intent": "T7",
+  "params": {},
+  "nguon": "llm",
+  "ly_do": "Câu hỏi hỏi về tuổi máy bay và tỷ lệ trễ trong từng hãng, khớp chính xác với intent T7.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Dữ liệu cho thấy có 4 hãng ghi nhận tỷ lệ trễ đi kèm cao hơn khi sử dụng máy bay cũ so với máy bay mới.",
+   "fact_ids": [
+    "so_hang_cu_tre_hon_moi",
+    "so_hang_so_sanh_duoc"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ trễ giữa máy bay cũ và máy bay mới của hãng DL là 3,52 điểm phần trăm.",
+   "fact_ids": [
+    "dl_chenh_cu_moi"
+   ]
+  },
+  {
+   "text": "Hãng WN ghi nhận mức chênh lệch là 3,04 điểm phần trăm.",
+   "fact_ids": [
+    "wn_chenh_cu_moi"
+   ]
+  },
+  {
+   "text": "Hãng UA có mức chênh lệch là 1,56 điểm phần trăm, chỉ gồm chuyến có thông tin tuổi máy bay và nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "ua_chenh_cu_moi"
+   ]
+  },
+  {
+   "text": "Hãng US có mức chênh lệch thấp nhất trong nhóm so sánh là 0,30 điểm phần trăm, chỉ gồm chuyến có thông tin tuổi máy bay và nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "us_chenh_cu_moi"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 7566,
+  "ra": 282
+ },
+ "so_luot_goi": 3,
+ "giay": {
+  "dinh_tuyen": 12.69,
+  "truy_van": 0.2,
+  "viet": 15.65,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng 9E với máy bay trung bình (5 đến 14 tuổi)",
+   "hien_thi": "16.951"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng 9E với máy bay trung bình (5 đến 14 tuổi)",
+   "hien_thi": "25,41%"
+  },
+  {
+   "ten": "Số chuyến của hãng AA với máy bay cũ (15 tuổi trở lên)",
+   "hien_thi": "9.866"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng AA với máy bay cũ (15 tuổi trở lên)",
+   "hien_thi": "19,96%"
+  },
+  {
+   "ten": "Số chuyến của hãng B6 với máy bay trung bình (5 đến 14 tuổi)",
+   "hien_thi": "40.808"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng B6 với máy bay trung bình (5 đến 14 tuổi)",
+   "hien_thi": "27,44%"
+  },
+  {
+   "ten": "Số chuyến của hãng B6 với máy bay mới (dưới 5 tuổi)",
+   "hien_thi": "12.148"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng B6 với máy bay mới (dưới 5 tuổi)",
+   "hien_thi": "25,15%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 5,
+   "khop_lam_tron": 0,
+   "ngu_canh": 2,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "4",
+    "nhan": "khop",
+    "fact_id": "so_hang_cu_tre_hon_moi"
+   },
+   {
+    "van_ban": "3,52",
+    "nhan": "khop",
+    "fact_id": "dl_chenh_cu_moi"
+   },
+   {
+    "van_ban": "3,04",
+    "nhan": "khop",
+    "fact_id": "wn_chenh_cu_moi"
+   },
+   {
+    "van_ban": "1,56",
+    "nhan": "khop",
+    "fact_id": "ua_chenh_cu_moi"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,30",
+    "nhan": "khop",
+    "fact_id": "us_chenh_cu_moi"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

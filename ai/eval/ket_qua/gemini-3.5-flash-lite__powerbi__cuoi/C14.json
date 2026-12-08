@@ -1,0 +1,173 @@
+{
+ "id": "C14",
+ "nhom": "mau",
+ "cau_hoi": "Máy bay cũ có đi kèm tỷ lệ trễ cao hơn máy bay mới trong từng hãng không?",
+ "thoi_diem": "2026-12-08T01:32:51",
+ "ky_vong": {
+  "intent": "T7"
+ },
+ "quyet_dinh": {
+  "intent": "T7",
+  "params": {},
+  "nguon": "llm",
+  "ly_do": "Câu hỏi hỏi về mối quan hệ giữa tuổi máy bay và tỷ lệ trễ trong từng hãng, khớp chính xác với intent T7.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Số liệu cho thấy máy bay cũ đi kèm tỷ lệ trễ cao hơn máy bay mới ở cả 4 hãng có đủ dữ liệu để so sánh, khi chỉ so sánh máy bay mới với máy bay cũ (bỏ nhóm trung bình), chỉ gồm chuyến có thông tin tuổi máy bay và nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "so_hang_so_sanh_duoc",
+    "so_hang_cu_tre_hon_moi"
+   ]
+  },
+  {
+   "text": "Cụ thể, hãng DL có chênh lệch tỷ lệ trễ giữa máy bay cũ (15 tuổi trở lên) và máy bay mới (dưới 5 tuổi) lớn nhất với mức 3,52 điểm phần trăm, đi kèm tỷ lệ trễ của máy bay cũ là 20,03% và máy bay mới là 16,50%.",
+   "fact_ids": [
+    "hang_chenh_cu_moi_lon_nhat",
+    "dl_chenh_cu_moi",
+    "dl_old_late",
+    "dl_new_late"
+   ]
+  },
+  {
+   "text": "Các hãng UA, WN và US lần lượt ghi nhận chênh lệch tỷ lệ trễ giữa máy bay cũ và máy bay mới là 1,56 điểm phần trăm, 3,04 điểm phần trăm và 0,30 điểm phần trăm.",
+   "fact_ids": [
+    "ua_chenh_cu_moi",
+    "wn_chenh_cu_moi",
+    "us_chenh_cu_moi"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 7638,
+  "ra": 411
+ },
+ "so_luot_goi": 3,
+ "giay": {
+  "dinh_tuyen": 1.07,
+  "truy_van": 1.82,
+  "viet": 8.11,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng AA với máy bay cũ (15 tuổi trở lên)",
+   "hien_thi": "9.866"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng AA với máy bay cũ (15 tuổi trở lên)",
+   "hien_thi": "19,96%"
+  },
+  {
+   "ten": "Số chuyến của hãng B6 với máy bay mới (dưới 5 tuổi)",
+   "hien_thi": "12.148"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng B6 với máy bay mới (dưới 5 tuổi)",
+   "hien_thi": "25,15%"
+  },
+  {
+   "ten": "Số chuyến của hãng DL với máy bay mới (dưới 5 tuổi)",
+   "hien_thi": "833"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng DL với máy bay mới (dưới 5 tuổi)",
+   "hien_thi": "16,50%"
+  },
+  {
+   "ten": "Số chuyến của hãng DL với máy bay cũ (15 tuổi trở lên)",
+   "hien_thi": "23.970"
+  },
+  {
+   "ten": "Tỷ lệ trễ của hãng DL với máy bay cũ (15 tuổi trở lên)",
+   "hien_thi": "20,03%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 7,
+   "khop_lam_tron": 0,
+   "ngu_canh": 3,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "4",
+    "nhan": "khop",
+    "fact_id": "so_hang_so_sanh_duoc"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "15",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "5",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "3,52",
+    "nhan": "khop",
+    "fact_id": "hang_chenh_cu_moi_lon_nhat"
+   },
+   {
+    "van_ban": "20,03%",
+    "nhan": "khop",
+    "fact_id": "dl_old_late"
+   },
+   {
+    "van_ban": "16,50%",
+    "nhan": "khop",
+    "fact_id": "dl_new_late"
+   },
+   {
+    "van_ban": "1,56",
+    "nhan": "khop",
+    "fact_id": "ua_chenh_cu_moi"
+   },
+   {
+    "van_ban": "3,04",
+    "nhan": "khop",
+    "fact_id": "wn_chenh_cu_moi"
+   },
+   {
+    "van_ban": "0,30",
+    "nhan": "khop",
+    "fact_id": "us_chenh_cu_moi"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

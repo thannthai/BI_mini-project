@@ -1,0 +1,153 @@
+{
+ "id": "C18",
+ "nhom": "dien_dat",
+ "cau_hoi": "Sân bay nào trong ba sân bay ở New York đúng giờ nhất?",
+ "thoi_diem": "2026-11-18T16:47:28",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "otp",
+   "group_by": [
+    "san_bay_di"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "EWR"
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi so sánh các sân bay ở New York về độ đúng giờ, dùng T3 với một sân bay đại diện.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": false,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "FACTS hiện tại chỉ có dữ liệu về tỷ lệ đúng giờ của các hãng tại sân bay EWR mà chưa có thông tin so sánh với các sân bay JFK và LGA.",
+   "fact_ids": []
+  },
+  {
+   "text": "Tại sân bay EWR, hãng AS (Alaska Airlines Inc.) đạt tỷ lệ đúng giờ cao nhất là 85,33%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "ewr_otp_cuc_tri_cao",
+    "ewr_as_otp"
+   ]
+  },
+  {
+   "text": "Tỷ lệ đúng giờ chung của các hãng đủ điều kiện tại EWR là 73,66%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "ewr_otp_chung"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 5924,
+  "ra": 181
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 4.32,
+  "truy_van": 0.13,
+  "viet": 1.97,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "1.268"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "83,57%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của hãng 9E (Endeavor Air Inc.) tại sân bay EWR",
+   "hien_thi": "5,36%"
+  },
+  {
+   "ten": "Số chuyến của hãng AA (American Airlines Inc.) tại sân bay EWR",
+   "hien_thi": "3.487"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng AA (American Airlines Inc.) tại sân bay EWR",
+   "hien_thi": "81,09%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của hãng AA (American Airlines Inc.) tại sân bay EWR",
+   "hien_thi": "2,84%"
+  },
+  {
+   "ten": "Số chuyến của hãng AS (Alaska Airlines Inc.) tại sân bay EWR",
+   "hien_thi": "714"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng AS (Alaska Airlines Inc.) tại sân bay EWR",
+   "hien_thi": "85,33%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": false,
+  "thong_ke": {
+   "khop": 2,
+   "khop_lam_tron": 0,
+   "ngu_canh": 2,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 1,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 2,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "85,33%",
+    "nhan": "khop",
+    "fact_id": "ewr_otp_cuc_tri_cao"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "73,66%",
+    "nhan": "khop",
+    "fact_id": "ewr_otp_chung"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [
+   "JFK",
+   "LGA"
+  ],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 2,
+  "thieu": [
+   "76,86%"
+  ]
+ },
+ "ly_do_that_bai": [
+  "định tuyến sai: được T3, kỳ vọng T9",
+  "thực thể không có trong facts",
+  "thiếu số chuẩn: 76,86%"
+ ],
+ "dung": false
+}

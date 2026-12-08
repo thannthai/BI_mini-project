@@ -1,0 +1,261 @@
+{
+ "id": "C28",
+ "nhom": "tiep_noi",
+ "cau_hoi": "Còn top 10 thì sao?",
+ "thoi_diem": "2026-12-08T01:34:20",
+ "ky_vong": {
+  "intent": "T5",
+  "params": {
+   "top": 10
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T5",
+  "params": {
+   "top": 10
+  },
+  "nguon": "luat",
+  "ly_do": "câu hỏi tiếp nối: dùng lại T5, đổi ['top']",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Dữ liệu hiện có ghi nhận tổng cộng 10 điểm đến thuộc top đầu bảng về tỷ lệ trễ, áp dụng chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "ctx_top",
+    "den_tys_late"
+   ]
+  },
+  {
+   "text": "Trong nhóm này, điểm đến TYS (Mc Ghee Tyson) dẫn đầu với tỷ lệ trễ là 39,45% (với 578 chuyến), tiếp theo là RIC (Richmond Intl) với 36,57% (2.346 chuyến), MSN (Dane Co Rgnl Truax Fld) với 35,43% (556 chuyến), và DSM (Des Moines Intl) với 35,18% (523 chuyến).",
+   "fact_ids": [
+    "den_tys_late",
+    "den_tys_n",
+    "den_ric_late",
+    "den_ric_n",
+    "den_msn_late",
+    "den_msn_n",
+    "den_dsm_late",
+    "den_dsm_n"
+   ]
+  },
+  {
+   "text": "Các vị trí tiếp theo gồm GRR (Gerald R Ford Intl) đạt 34,62% (728 chuyến), GSP (Greenville-Spartanburg International) đạt 34,18% (790 chuyến), OMA (Eppley Afld) đạt 33,41% (817 chuyến), và MCI (Kansas City Intl) đạt 32,63% (1.885 chuyến).",
+   "fact_ids": [
+    "den_grr_late",
+    "den_grr_n",
+    "den_gsp_late",
+    "den_gsp_n",
+    "den_oma_late",
+    "den_oma_n",
+    "den_mci_late",
+    "den_mci_n"
+   ]
+  },
+  {
+   "text": "Hai điểm đến cuối trong top 10 là CAK (Akron Canton Regional Airport) với tỷ lệ trễ 32,30% (842 chuyến) và GSO (Piedmont Triad) với 31,43% (1.492 chuyến).",
+   "fact_ids": [
+    "den_cak_late",
+    "den_cak_n",
+    "den_gso_late",
+    "den_gso_n"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 4409,
+  "ra": 633
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.55,
+  "viet": 2.33,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "631"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến TYS (Mc Ghee Tyson)",
+   "hien_thi": "39,45%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "2.454"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến RIC (Richmond Intl)",
+   "hien_thi": "36,57%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "572"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến MSN (Dane Co Rgnl Truax Fld)",
+   "hien_thi": "35,43%"
+  },
+  {
+   "ten": "Số chuyến của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "569"
+  },
+  {
+   "ten": "Tỷ lệ trễ của điểm đến DSM (Des Moines Intl)",
+   "hien_thi": "35,18%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 21,
+   "khop_lam_tron": 0,
+   "ngu_canh": 2,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 4,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "10",
+    "nhan": "khop",
+    "fact_id": "ctx_top"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "39,45%",
+    "nhan": "khop",
+    "fact_id": "den_tys_late"
+   },
+   {
+    "van_ban": "578",
+    "nhan": "khop",
+    "fact_id": "den_tys_late"
+   },
+   {
+    "van_ban": "36,57%",
+    "nhan": "khop",
+    "fact_id": "den_ric_late"
+   },
+   {
+    "van_ban": "2.346",
+    "nhan": "khop",
+    "fact_id": "den_ric_late"
+   },
+   {
+    "van_ban": "35,43%",
+    "nhan": "khop",
+    "fact_id": "den_msn_late"
+   },
+   {
+    "van_ban": "556",
+    "nhan": "khop",
+    "fact_id": "den_msn_late"
+   },
+   {
+    "van_ban": "35,18%",
+    "nhan": "khop",
+    "fact_id": "den_dsm_late"
+   },
+   {
+    "van_ban": "523",
+    "nhan": "khop",
+    "fact_id": "den_dsm_late"
+   },
+   {
+    "van_ban": "34,62%",
+    "nhan": "khop",
+    "fact_id": "den_grr_late"
+   },
+   {
+    "van_ban": "728",
+    "nhan": "khop",
+    "fact_id": "den_grr_late"
+   },
+   {
+    "van_ban": "34,18%",
+    "nhan": "khop",
+    "fact_id": "den_gsp_late"
+   },
+   {
+    "van_ban": "790",
+    "nhan": "khop",
+    "fact_id": "den_gsp_late"
+   },
+   {
+    "van_ban": "33,41%",
+    "nhan": "khop",
+    "fact_id": "den_oma_late"
+   },
+   {
+    "van_ban": "817",
+    "nhan": "khop",
+    "fact_id": "den_oma_late"
+   },
+   {
+    "van_ban": "32,63%",
+    "nhan": "khop",
+    "fact_id": "den_mci_late"
+   },
+   {
+    "van_ban": "1.885",
+    "nhan": "khop",
+    "fact_id": "den_mci_late"
+   },
+   {
+    "van_ban": "10",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "32,30%",
+    "nhan": "khop",
+    "fact_id": "den_cak_late"
+   },
+   {
+    "van_ban": "842",
+    "nhan": "khop",
+    "fact_id": "den_cak_late"
+   },
+   {
+    "van_ban": "31,43%",
+    "nhan": "khop",
+    "fact_id": "den_gso_late"
+   },
+   {
+    "van_ban": "1.492",
+    "nhan": "khop",
+    "fact_id": "den_gso_late"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

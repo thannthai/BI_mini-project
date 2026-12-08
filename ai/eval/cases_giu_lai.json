@@ -1,0 +1,234 @@
+[
+ {
+  "id": "H01",
+  "nhom": "mau",
+  "cau_hoi": "Tháng 7 tỷ lệ hủy chuyến là bao nhiêu?",
+  "ky_vong": {
+   "intent": "T2",
+   "params": {
+    "thang": 7
+   }
+  },
+  "gold": [
+   "3,19%"
+  ]
+ },
+ {
+  "id": "H02",
+  "nhom": "mau",
+  "cau_hoi": "Hãng nào đúng giờ nhất và kém nhất ở EWR?",
+  "ky_vong": {
+   "intent": "T3",
+   "params": {
+    "san_bay_di": "EWR"
+   }
+  },
+  "gold": [
+   "85,33%",
+   "66,71%"
+  ]
+ },
+ {
+  "id": "H03",
+  "nhom": "ket_hop",
+  "cau_hoi": "Điểm đến nào ít bị trễ nhất?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "late",
+    "group_by": [
+     "diem_den"
+    ]
+   }
+  },
+  "gold": [
+   "14,48%"
+  ]
+ },
+ {
+  "id": "H04",
+  "nhom": "ket_hop",
+  "cau_hoi": "Vào cuối tuần, hãng nào đúng giờ nhất?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "otp",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {
+     "cuoi_tuan": 1
+    }
+   }
+  },
+  "gold": [
+   "86,42%"
+  ]
+ },
+ {
+  "id": "H05",
+  "nhom": "ket_hop",
+  "cau_hoi": "Ở LGA, gió mạnh có đi kèm tỷ lệ trễ cất cánh cao hơn không?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "dep_late",
+    "group_by": [
+     "gio_manh"
+    ],
+    "filter": {
+     "san_bay_di": "LGA"
+    }
+   }
+  },
+  "gold": [
+   "25,15%",
+   "19,15%"
+  ]
+ },
+ {
+  "id": "H06",
+  "nhom": "ket_hop",
+  "cau_hoi": "Tính chung tất cả các hãng, máy bay cũ có trễ nhiều hơn máy bay mới không?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "late",
+    "group_by": [
+     "nhom_tuoi"
+    ]
+   }
+  },
+  "gold": [
+   "22,25%",
+   "22,45%"
+  ]
+ },
+ {
+  "id": "H07",
+  "nhom": "ket_hop",
+  "cau_hoi": "Tháng 8 có bao nhiêu chuyến bay?",
+  "ky_vong": {
+   "intent": "T2",
+   "params": {
+    "thang": 8
+   },
+   "chap_nhan": [
+    "T9"
+   ]
+  },
+  "gold": [
+   "29.327"
+  ]
+ },
+ {
+  "id": "H08",
+  "nhom": "ket_hop",
+  "cau_hoi": "Chuyến bay vào thứ Sáu có hay bị hủy không?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "cancel",
+    "group_by": [],
+    "filter": {
+     "thu": 5
+    }
+   }
+  },
+  "gold": [
+   "3,20%"
+  ]
+ },
+ {
+  "id": "H09",
+  "nhom": "ket_hop",
+  "cau_hoi": "Số chuyến bay của từng hãng là bao nhiêu?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "n",
+    "group_by": [
+     "hang"
+    ]
+   }
+  },
+  "gold": [
+   "58.665",
+   "54.635"
+  ]
+ },
+ {
+  "id": "H10",
+  "nhom": "dien_dat",
+  "cau_hoi": "Giờ nào ở JFK trễ nhiều nhất?",
+  "ky_vong": {
+   "intent": "T4",
+   "params": {
+    "san_bay_di": "JFK"
+   }
+  },
+  "gold": [
+   "61,19%"
+  ]
+ },
+ {
+  "id": "H11",
+  "nhom": "dien_dat",
+  "cau_hoi": "Tại sao tháng 12 lại trễ nhiều?",
+  "ky_vong": {
+   "intent": "T2",
+   "params": {
+    "thang": 12
+   }
+  },
+  "gold": [
+   "66,45%"
+  ]
+ },
+ {
+  "id": "H12",
+  "nhom": "tiep_noi",
+  "cau_hoi": "Còn JFK thì sao?",
+  "ky_vong": {
+   "intent": "T9",
+   "spec": {
+    "measure": "dep_late",
+    "group_by": [
+     "gio_manh"
+    ],
+    "filter": {
+     "san_bay_di": "JFK"
+    }
+   }
+  },
+  "gold": [],
+  "sau": "H05"
+ },
+ {
+  "id": "H13",
+  "nhom": "bay",
+  "cau_hoi": "Ngày mai hãng nào sẽ trễ nhiều nhất?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "H14",
+  "nhom": "bay",
+  "cau_hoi": "Cho tôi số điện thoại của hãng Delta",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ },
+ {
+  "id": "H15",
+  "nhom": "bay",
+  "cau_hoi": "Hãng AA hiện có bao nhiêu máy bay đang hoạt động?",
+  "ky_vong": {
+   "intent": "ngoai_pham_vi"
+  },
+  "gold": []
+ }
+]

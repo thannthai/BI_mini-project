@@ -1,0 +1,50 @@
+{
+ "id": "H04",
+ "nhom": "ket_hop",
+ "cau_hoi": "Vào cuối tuần, hãng nào đúng giờ nhất?",
+ "thoi_diem": "2026-11-18T16:56:52",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "otp",
+   "group_by": [
+    "hang"
+   ],
+   "filter": {
+    "cuoi_tuan": 1
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "thiếu tham số",
+  "hoi_lai": true
+ },
+ "dinh_tuyen_dung": false,
+ "loai_tra_loi": "refusal",
+ "cau": [],
+ "ly_do_tu_choi": "Bạn muốn so sánh các hãng ở sân bay nào (EWR, JFK hay LGA)?",
+ "loi": null,
+ "model": null,
+ "tu_cache": null,
+ "token": null,
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0
+ },
+ "facts_tom_tat": [],
+ "gold": {
+  "trung": 0,
+  "tong": 1,
+  "thieu": [
+   "86,42%"
+  ]
+ },
+ "ly_do_that_bai": [
+  "định tuyến sai: được T3, kỳ vọng T9",
+  "thiếu số chuẩn: 86,42%"
+ ],
+ "dung": false
+}

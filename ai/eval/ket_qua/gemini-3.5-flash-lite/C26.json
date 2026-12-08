@@ -1,0 +1,202 @@
+{
+ "id": "C26",
+ "nhom": "tiep_noi",
+ "cau_hoi": "Còn LGA thì sao?",
+ "thoi_diem": "2026-11-18T17:07:49",
+ "ky_vong": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "LGA"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "LGA"
+  },
+  "nguon": "luat",
+  "ly_do": "câu hỏi tiếp nối: dùng lại T3, đổi ['san_bay_di']",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay LGA, tỷ lệ đúng giờ chung của các hãng đủ điều kiện là 76,86% với 12 hãng đạt tiêu chuẩn, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_otp_chung",
+    "lga_so_hang_du_dieu_kien"
+   ]
+  },
+  {
+   "text": "Hãng AA (American Airlines Inc.) đạt tỷ lệ đúng giờ cao nhất là 81,91%, vượt mức chung 5,05 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_otp_cuc_tri_cao",
+    "lga_chenh_cao_so_voi_chung"
+   ]
+  },
+  {
+   "text": "Hãng F9 (Frontier Airlines Inc.) có tỷ lệ đúng giờ thấp nhất ở mức 61,23%, thấp hơn mức chung -15,63 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_otp_cuc_tri_thap",
+    "lga_chenh_thap_so_voi_chung"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ đúng giờ giữa hãng cao nhất và thấp nhất tại LGA là 20,68 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Có 5 hãng ghi nhận tỷ lệ đúng giờ cao hơn mức chung tại LGA, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_so_hang_tren_muc_chung"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 6231,
+  "ra": 480
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.09,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "2.541"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "78,72%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "6,65%"
+  },
+  {
+   "ten": "Số chuyến của hãng AA (American Airlines Inc.) tại sân bay LGA",
+   "hien_thi": "15.459"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng AA (American Airlines Inc.) tại sân bay LGA",
+   "hien_thi": "81,91%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của hãng AA (American Airlines Inc.) tại sân bay LGA",
+   "hien_thi": "2,56%"
+  },
+  {
+   "ten": "Số chuyến của hãng B6 (JetBlue Airways) tại sân bay LGA",
+   "hien_thi": "6.002"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng B6 (JetBlue Airways) tại sân bay LGA",
+   "hien_thi": "69,53%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 8,
+   "khop_lam_tron": 0,
+   "ngu_canh": 5,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "76,86%",
+    "nhan": "khop",
+    "fact_id": "lga_otp_chung"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "khop",
+    "fact_id": "lga_so_hang_du_dieu_kien"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "81,91%",
+    "nhan": "khop",
+    "fact_id": "lga_otp_cuc_tri_cao"
+   },
+   {
+    "van_ban": "5,05",
+    "nhan": "khop",
+    "fact_id": "lga_chenh_cao_so_voi_chung"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "61,23%",
+    "nhan": "khop",
+    "fact_id": "lga_otp_cuc_tri_thap"
+   },
+   {
+    "van_ban": "-15,63",
+    "nhan": "khop",
+    "fact_id": "lga_chenh_thap_so_voi_chung"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "20,68",
+    "nhan": "khop",
+    "fact_id": "lga_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "5",
+    "nhan": "khop",
+    "fact_id": "lga_so_hang_tren_muc_chung"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

@@ -1,0 +1,130 @@
+{
+ "id": "H10",
+ "nhom": "dien_dat",
+ "cau_hoi": "Giờ nào ở JFK trễ nhiều nhất?",
+ "thoi_diem": "2026-12-08T01:22:40",
+ "ky_vong": {
+  "intent": "T4",
+  "params": {
+   "san_bay_di": "JFK"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T4",
+  "params": {
+   "san_bay_di": "JFK"
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T4",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay JFK, giờ cất cánh có độ trễ đến trung bình cao nhất là 21 giờ với độ trễ đạt 19,72 phút, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "gio_tre_tb_cao_nhat",
+    "gio21_avg"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 18646,
+  "ra": 120
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.01,
+  "viet": 0.01,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "750"
+  },
+  {
+   "ten": "Số chuyến đúng giờ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "665"
+  },
+  {
+   "ten": "Số chuyến trễ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "80"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "89,26%"
+  },
+  {
+   "ten": "Số chuyến bị hủy cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "4"
+  },
+  {
+   "ten": "Tỷ lệ hủy cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "0,53%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình cho các chuyến lên lịch cất cánh lúc 5 giờ (sáng) tại sân bay JFK (phút)",
+   "hien_thi": "-4,56 phút"
+  },
+  {
+   "ten": "Số chuyến cho các chuyến lên lịch cất cánh lúc 6 giờ (sáng) tại sân bay JFK",
+   "hien_thi": "6.260"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 1,
+   "khop_lam_tron": 0,
+   "ngu_canh": 2,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 1,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "21",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "19,72",
+    "nhan": "khop",
+    "fact_id": "gio_tre_tb_cao_nhat"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 0,
+  "tong": 1,
+  "thieu": [
+   "61,19%"
+  ]
+ },
+ "ly_do_that_bai": [
+  "thiếu số chuẩn: 61,19%"
+ ],
+ "dung": false
+}

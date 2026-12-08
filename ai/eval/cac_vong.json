@@ -1,0 +1,92 @@
+[
+ {
+  "nhan": "Bộ chính, vòng 1 (trước khi sửa)",
+  "cases": "cases.json",
+  "thu_muc": "gemini-3.5-flash-lite__vong1",
+  "ghi_chu": "Lần chạy đầu tiên; kết quả được đóng băng trước khi sửa lỗi"
+ },
+ {
+  "nhan": "Bộ chính, sau khi sửa",
+  "cases": "cases.json",
+  "thu_muc": "gemini-3.5-flash-lite",
+  "ghi_chu": "LẠC QUAN: các lỗi được sửa chính là lỗi thấy ở vòng 1 trên bộ câu hỏi này"
+ },
+ {
+  "nhan": "Tập giữ lại, trước khi sửa",
+  "cases": "cases_giu_lai.json",
+  "thu_muc": "gemini-3.5-flash-lite__giu_lai__truoc_sua",
+  "ghi_chu": "Câu hỏi chưa từng thấy, chạy một lần: ước lượng trung thực khả năng tổng quát"
+ },
+ {
+  "nhan": "Tập giữ lại, sau khi sửa",
+  "cases": "cases_giu_lai.json",
+  "thu_muc": "gemini-3.5-flash-lite__giu_lai",
+  "ghi_chu": "LẠC QUAN: đã sửa theo đúng các lỗi của tập này; cần một tập câu hỏi mới để kiểm tra tiếp"
+ },
+ {
+  "nhan": "Nguồn Power BI, bộ chính (28 câu, bỏ 7 câu T9), sau khi sửa C35",
+  "cases": "cases.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi",
+  "ghi_chu": "LẠC QUAN: lần chạy đầu đúng 27/28 (C35 sai vì T9 không có ở nguồn Power BI, theo màn hình terminal; tệp kết quả lần đầu không được lưu), rồi sửa bộ định tuyến và chạy lại 4 câu dùng Gemini định tuyến"
+ },
+ {
+  "nhan": "Nguồn Power BI, tập giữ lại (8 câu, bỏ 7 câu kết hợp), chạy một lần, trước khi sửa V3",
+  "cases": "cases_giu_lai.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__giu_lai__truoc_sua",
+  "ghi_chu": "Chưa sửa gì sau lần chạy này: ước lượng trung thực. Hai câu sai (H10 thiếu số chuẩn; H11 từ chỉ nguyên nhân do cụm \"lý do\" và thiếu số chuẩn)"
+ },
+ {
+  "nhan": "Nguồn Power BI, bộ câu hỏi data mining T10 (7 câu), chạy một lần, trước khi sửa",
+  "cases": "cases_mining.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__mining__truoc_sua",
+  "ghi_chu": "Lần chạy đầu của mẫu T10: M02 sai (dùng 'cao nhất' khi chưa có fact nhận xét), M06 thiếu số chuẩn 0,64; chưa sửa gì sau lần chạy này"
+ },
+ {
+  "nhan": "Nguồn Power BI, tập giữ lại, sau khi sửa V3 (chỉ chạy lại H10 và H11)",
+  "cases": "cases_giu_lai.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__giu_lai",
+  "ghi_chu": "LẠC QUAN và HỖN HỢP: 6 câu còn lại giữ kết quả lần chạy trước (prompt cũ), chỉ H10 và H11 chạy lại với prompt mới. H10 vẫn thiếu số chuẩn 61,19%; H11 nay bị Gemini từ chối thay vì trả lời"
+ },
+ {
+  "nhan": "Nguồn Power BI, bộ data mining T10, sau khi thêm fact nhận xét (chỉ chạy lại M02 và M06)",
+  "cases": "cases_mining.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__mining",
+  "ghi_chu": "LẠC QUAN và HỖN HỢP: 5 câu còn lại giữ kết quả lần chạy trước, chỉ M02 và M06 chạy lại. M02 đúng sau khi thêm fact mh_auc_cao_nhat; M06 vẫn thiếu số chuẩn 0,64"
+ },
+ {
+  "nhan": "CUỐI, nguồn Power BI: bộ chính (28 câu)",
+  "cases": "cases.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__cuoi",
+  "ghi_chu": "Chạy lại đầy đủ với prompt đã chốt (đã thêm quy tắc câu \"tại sao\" và câu \"nhất\"). LẠC QUAN: bộ này đã được dùng để sửa lỗi ở các vòng trước"
+ },
+ {
+  "nhan": "CUỐI, nguồn Power BI: tập giữ lại (8 câu)",
+  "cases": "cases_giu_lai.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__giu_lai__cuoi",
+  "ghi_chu": "Chạy lại đầy đủ với prompt đã chốt. LẠC QUAN: H10 và H11 đã bị nhìn thấy và sửa theo ở vòng trước"
+ },
+ {
+  "nhan": "CUỐI, nguồn Power BI: bộ data mining T10 (7 câu)",
+  "cases": "cases_mining.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__mining__cuoi",
+  "ghi_chu": "Chạy lại đầy đủ với prompt đã chốt. LẠC QUAN: M02 và M06 đã bị nhìn thấy; M06 vẫn thiếu số chuẩn 0,64"
+ },
+ {
+  "nhan": "CUỐI, nguồn Power BI: bộ câu hỏi MỚI (8 câu, viết trước khi chạy)",
+  "cases": "cases_moi.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__moi__cuoi",
+  "ghi_chu": "KHÁCH QUAN: câu hỏi chưa từng chạy, chạy một lần với prompt đã chốt (trước khi chạy chỉ sửa router cho câu N03 theo kiểm tra luật, không theo đầu ra của Gemini)"
+ },
+ {
+  "nhan": "Nguồn Power BI, bộ data mining T10 (7 câu), với mô tả nhóm và prompt khai_pha, lần 1",
+  "cases": "cases_mining.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__mining__cuoi2__lan1",
+  "ghi_chu": "Sau khi thêm mô tả nhóm ngày và prompt riêng. M06 đạt. M04 và M05 sai do prompt câu một con số làm Gemini bỏ lưu ý bắt buộc; sẽ chạy lại hai câu này sau khi sửa prompt (kết quả đó là LẠC QUAN)"
+ },
+ {
+  "nhan": "CUỐI (cập nhật), nguồn Power BI: bộ data mining T10 (7 câu), sau khi sửa prompt câu một con số",
+  "cases": "cases_mining.json",
+  "thu_muc": "gemini-3.5-flash-lite__powerbi__mining__cuoi2",
+  "ghi_chu": "LẠC QUAN: 5 câu giữ kết quả lần 1 (prompt khai_pha), chỉ M04 và M05 chạy lại sau khi sửa prompt. Lần 1 đúng 5/7 (M04, M05 thiếu lưu ý bắt buộc); M06 đạt từ lần 1"
+ }
+]

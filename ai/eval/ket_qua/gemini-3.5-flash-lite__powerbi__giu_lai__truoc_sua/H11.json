@@ -1,0 +1,164 @@
+{
+ "id": "H11",
+ "nhom": "dien_dat",
+ "cau_hoi": "Tại sao tháng 12 lại trễ nhiều?",
+ "thoi_diem": "2026-12-08T00:48:48",
+ "ky_vong": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T2",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Dữ liệu hiện có không chứa nguyên nhân giải thích lý do tháng 12 trễ nhiều.",
+   "fact_ids": []
+  },
+  {
+   "text": "Trong tháng 12, số chuyến trễ là 9.064 trên tổng số 27.020 chuyến có dữ liệu đến.",
+   "fact_ids": [
+    "thang12_n_late",
+    "thang12_otp"
+   ]
+  },
+  {
+   "text": "Tỷ lệ trễ trong tháng 12 đi kèm mức 33,55%, chênh lệch -9,08 điểm phần trăm về tỷ lệ đúng giờ so với cả năm.",
+   "fact_ids": [
+    "thang12_late",
+    "chenh_otp_thang_so_voi_nam"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2425,
+  "ra": 235
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.75,
+  "viet": 9.7,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến trong tháng 12",
+   "hien_thi": "28.135"
+  },
+  {
+   "ten": "Số chuyến bị hủy trong tháng 12",
+   "hien_thi": "1.025"
+  },
+  {
+   "ten": "Số chuyến đúng giờ trong tháng 12",
+   "hien_thi": "17.956"
+  },
+  {
+   "ten": "Số chuyến trễ trong tháng 12",
+   "hien_thi": "9.064"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ trong tháng 12",
+   "hien_thi": "66,45%"
+  },
+  {
+   "ten": "Tỷ lệ trễ trong tháng 12",
+   "hien_thi": "33,55%"
+  },
+  {
+   "ten": "Tỷ lệ hủy trong tháng 12",
+   "hien_thi": "3,64%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình trong tháng 12 (phút)",
+   "hien_thi": "14,87 phút"
+  }
+ ],
+ "kiem_tra": {
+  "dat": false,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 3,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 1,
+   "cau_nguyen_nhan": 1,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "9.064",
+    "nhan": "khop",
+    "fact_id": "thang12_n_late"
+   },
+   {
+    "van_ban": "27.020",
+    "nhan": "khop",
+    "fact_id": "thang12_otp"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "33,55%",
+    "nhan": "khop",
+    "fact_id": "thang12_late"
+   },
+   {
+    "van_ban": "-9,08",
+    "nhan": "khop",
+    "fact_id": "chenh_otp_thang_so_voi_nam"
+   }
+  ],
+  "cau_nguyen_nhan": [
+   "Dữ liệu hiện có không chứa nguyên nhân giải thích lý do tháng 12 trễ nhiều."
+  ],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 0,
+  "tong": 1,
+  "thieu": [
+   "66,45%"
+  ]
+ },
+ "ly_do_that_bai": [
+  "dùng từ chỉ nguyên nhân",
+  "thiếu số chuẩn: 66,45%"
+ ],
+ "dung": false
+}

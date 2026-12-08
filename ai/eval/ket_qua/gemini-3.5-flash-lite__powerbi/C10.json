@@ -1,0 +1,137 @@
+{
+ "id": "C10",
+ "nhom": "mau",
+ "cau_hoi": "Tháng nào đúng giờ nhất và kém nhất?",
+ "thoi_diem": "2026-12-08T00:37:06",
+ "ky_vong": {
+  "intent": "T2"
+ },
+ "quyet_dinh": {
+  "intent": "T2",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T2",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tháng 9 là tháng đúng giờ nhất với tỷ lệ đạt 86,28%, trong khi tháng 12 kém nhất với tỷ lệ đạt 66,45%.",
+   "fact_ids": [
+    "thang_otp_cao_nhat",
+    "thang_otp_thap_nhat"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ đúng giờ giữa tháng cao nhất và thấp nhất là 19,83 điểm phần trăm.",
+   "fact_ids": [
+    "chenh_otp_cao_thap"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 9501,
+  "ra": 168
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.6,
+  "viet": 8.04,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến trong tháng 1",
+   "hien_thi": "27.004"
+  },
+  {
+   "ten": "Số chuyến bị hủy trong tháng 1",
+   "hien_thi": "521"
+  },
+  {
+   "ten": "Số chuyến đúng giờ trong tháng 1",
+   "hien_thi": "20.197"
+  },
+  {
+   "ten": "Số chuyến trễ trong tháng 1",
+   "hien_thi": "6.201"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ trong tháng 1",
+   "hien_thi": "76,51%"
+  },
+  {
+   "ten": "Tỷ lệ trễ trong tháng 1",
+   "hien_thi": "23,49%"
+  },
+  {
+   "ten": "Tỷ lệ hủy trong tháng 1",
+   "hien_thi": "1,93%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình trong tháng 1 (phút)",
+   "hien_thi": "6,13 phút"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 3,
+   "khop_lam_tron": 0,
+   "ngu_canh": 2,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "9",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "86,28%",
+    "nhan": "khop",
+    "fact_id": "thang_otp_cao_nhat"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "66,45%",
+    "nhan": "khop",
+    "fact_id": "thang_otp_thap_nhat"
+   },
+   {
+    "van_ban": "19,83",
+    "nhan": "khop",
+    "fact_id": "chenh_otp_cao_thap"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

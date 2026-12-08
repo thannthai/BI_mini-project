@@ -1,0 +1,215 @@
+{
+ "id": "H11",
+ "nhom": "dien_dat",
+ "cau_hoi": "Tại sao tháng 12 lại trễ nhiều?",
+ "thoi_diem": "2026-11-18T17:06:08",
+ "ky_vong": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T2",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Dữ liệu không chứng minh nguyên nhân tại sao tháng 12 trễ nhiều, nhưng ghi nhận tháng này có tỷ lệ trễ đi kèm các con số cụ thể.",
+   "fact_ids": [
+    "thang12_late",
+    "thang12_otp",
+    "chenh_otp_thang_so_voi_nam"
+   ]
+  },
+  {
+   "text": "Trong tháng 12, tỷ lệ trễ là 33,55% trên tổng số 27.020 chuyến có dữ liệu đến và độ trễ đến trung bình là 14,87 phút.",
+   "fact_ids": [
+    "thang12_late",
+    "thang12_avg"
+   ]
+  },
+  {
+   "text": "Tỷ lệ đúng giờ trong tháng 12 là 66,45%, thấp hơn mức nền cả năm là 75,53% với chênh lệch là -9,08 điểm phần trăm.",
+   "fact_ids": [
+    "thang12_otp",
+    "nen_otp_nam",
+    "chenh_otp_thang_so_voi_nam"
+   ]
+  },
+  {
+   "text": "Bên cạnh đó, tháng 12 ghi nhận 28.135 chuyến, tỷ lệ hủy là 3,64% trên tổng số 28.135 chuyến, cao hơn mức nền hủy cả năm là 2,45% với chênh lệch là 1,19 điểm phần trăm.",
+   "fact_ids": [
+    "thang12_n",
+    "thang12_cancel",
+    "nen_huy_nam",
+    "chenh_huy_thang_so_voi_nam"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem tỷ lệ đúng giờ và độ trễ thay đổi như thế nào giữa các tháng khác trong năm không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 1972,
+  "ra": 502
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.2,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến trong tháng 12",
+   "hien_thi": "28.135"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ trong tháng 12",
+   "hien_thi": "66,45%"
+  },
+  {
+   "ten": "Tỷ lệ trễ trong tháng 12",
+   "hien_thi": "33,55%"
+  },
+  {
+   "ten": "Tỷ lệ hủy trong tháng 12",
+   "hien_thi": "3,64%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình trong tháng 12 (phút)",
+   "hien_thi": "14,87 phút"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "75,53%"
+  },
+  {
+   "ten": "Tỷ lệ hủy cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "2,45%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ đúng giờ tháng 12 so với cả năm",
+   "hien_thi": "-9,08 điểm phần trăm"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 11,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "33,55%",
+    "nhan": "khop",
+    "fact_id": "thang12_late"
+   },
+   {
+    "van_ban": "27.020",
+    "nhan": "khop",
+    "fact_id": "thang12_late"
+   },
+   {
+    "van_ban": "14,87",
+    "nhan": "khop",
+    "fact_id": "thang12_avg"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "66,45%",
+    "nhan": "khop",
+    "fact_id": "thang12_otp"
+   },
+   {
+    "van_ban": "75,53%",
+    "nhan": "khop",
+    "fact_id": "nen_otp_nam"
+   },
+   {
+    "van_ban": "-9,08",
+    "nhan": "khop",
+    "fact_id": "chenh_otp_thang_so_voi_nam"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "28.135",
+    "nhan": "khop",
+    "fact_id": "thang12_n"
+   },
+   {
+    "van_ban": "3,64%",
+    "nhan": "khop",
+    "fact_id": "thang12_cancel"
+   },
+   {
+    "van_ban": "28.135",
+    "nhan": "khop",
+    "fact_id": "thang12_n"
+   },
+   {
+    "van_ban": "2,45%",
+    "nhan": "khop",
+    "fact_id": "nen_huy_nam"
+   },
+   {
+    "van_ban": "1,19",
+    "nhan": "khop",
+    "fact_id": "chenh_huy_thang_so_voi_nam"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

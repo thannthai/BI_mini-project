@@ -1,0 +1,181 @@
+{
+ "id": "H01",
+ "nhom": "mau",
+ "cau_hoi": "Tháng 7 tỷ lệ hủy chuyến là bao nhiêu?",
+ "thoi_diem": "2026-11-18T17:05:05",
+ "ky_vong": {
+  "intent": "T2",
+  "params": {
+   "thang": 7
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T2",
+  "params": {
+   "thang": 7
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T2",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tỷ lệ hủy chuyến trong tháng 7 là 3,19%.",
+   "fact_ids": [
+    "thang7_cancel"
+   ]
+  },
+  {
+   "text": "Dữ liệu cho thấy có 29.425 chuyến trong tháng 7 đi kèm tỷ lệ hủy này.",
+   "fact_ids": [
+    "thang7_n",
+    "thang7_cancel"
+   ]
+  },
+  {
+   "text": "Mức tỷ lệ hủy này cao hơn mức nền tỷ lệ hủy cả năm là 2,45% với chênh lệch là 0,74 điểm phần trăm.",
+   "fact_ids": [
+    "thang7_cancel",
+    "nen_huy_nam",
+    "chenh_huy_thang_so_voi_nam"
+   ]
+  },
+  {
+   "text": "Ngoài ra, tỷ lệ đúng giờ trong tháng 7 ghi nhận là 67,79% đi kèm độ trễ đến trung bình là 16,71 phút.",
+   "fact_ids": [
+    "thang7_otp",
+    "thang7_avg"
+   ]
+  },
+  {
+   "text": "Lưu ý rằng dữ liệu chỉ phản ánh con số thống kê đi kèm chứ không chứng minh nguyên nhân dẫn đến việc hủy chuyến.",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 1959,
+  "ra": 364
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.21,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến trong tháng 7",
+   "hien_thi": "29.425"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ trong tháng 7",
+   "hien_thi": "67,79%"
+  },
+  {
+   "ten": "Tỷ lệ trễ trong tháng 7",
+   "hien_thi": "32,21%"
+  },
+  {
+   "ten": "Tỷ lệ hủy trong tháng 7",
+   "hien_thi": "3,19%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình trong tháng 7 (phút)",
+   "hien_thi": "16,71 phút"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "75,53%"
+  },
+  {
+   "ten": "Tỷ lệ hủy cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "2,45%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ đúng giờ tháng 7 so với cả năm",
+   "hien_thi": "-7,74 điểm phần trăm"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 6,
+   "khop_lam_tron": 0,
+   "ngu_canh": 3,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "7",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "3,19%",
+    "nhan": "khop",
+    "fact_id": "thang7_cancel"
+   },
+   {
+    "van_ban": "29.425",
+    "nhan": "khop",
+    "fact_id": "thang7_n"
+   },
+   {
+    "van_ban": "7",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "2,45%",
+    "nhan": "khop",
+    "fact_id": "nen_huy_nam"
+   },
+   {
+    "van_ban": "0,74",
+    "nhan": "khop",
+    "fact_id": "chenh_huy_thang_so_voi_nam"
+   },
+   {
+    "van_ban": "7",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "67,79%",
+    "nhan": "khop",
+    "fact_id": "thang7_otp"
+   },
+   {
+    "van_ban": "16,71",
+    "nhan": "khop",
+    "fact_id": "thang7_avg"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

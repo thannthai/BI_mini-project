@@ -1,0 +1,183 @@
+{
+ "id": "H05",
+ "nhom": "ket_hop",
+ "cau_hoi": "Ở LGA, gió mạnh có đi kèm tỷ lệ trễ cất cánh cao hơn không?",
+ "thoi_diem": "2026-11-18T17:05:33",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "dep_late",
+   "group_by": [
+    "gio_manh"
+   ],
+   "filter": {
+    "san_bay_di": "LGA"
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "dep_late",
+    "group_by": [
+     "gio_manh"
+    ],
+    "filter": {
+     "san_bay_di": "LGA"
+    },
+    "sort": "desc",
+    "limit": 5
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "Câu hỏi phân tích mối quan hệ giữa gió mạnh và tỷ lệ trễ cất cánh tại sân bay LGA, phù hợp với T9.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay LGA, gió mạnh đi kèm tỷ lệ trễ cất cánh cao hơn, với nhóm gió mạnh đạt tỷ lệ 25,15% trong khi nhóm gió không mạnh đạt 19,15%, ghi nhận mức chênh lệch 6,00 điểm phần trăm.",
+   "fact_ids": [
+    "t9_true_dep_late",
+    "t9_false_dep_late",
+    "t9_chenh_cao_thap",
+    "t9_cuc_tri_cao",
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Số chuyến được ghi nhận là 6.174 chuyến khi gió mạnh và 98.120 chuyến khi gió không mạnh, chỉ tính các nhóm từ 500 chuyến trở lên; đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_true_n",
+    "t9_false_n"
+   ]
+  },
+  {
+   "text": "Dữ liệu chỉ cho thấy sự đi kèm và không chứng minh nguyên nhân, chỉ tính các nhóm từ 500 chuyến trở lên; đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "t9_true_dep_late",
+    "t9_false_dep_late"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem xét tỷ lệ trễ cất cánh theo các yếu tố thời tiết khác ở sân bay LGA không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 2296,
+  "ra": 404
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.23,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi gió mạnh của sân bay LGA",
+   "hien_thi": "25,15%"
+  },
+  {
+   "ten": "Số chuyến khi gió mạnh của sân bay LGA",
+   "hien_thi": "6.174"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi gió không mạnh của sân bay LGA",
+   "hien_thi": "19,15%"
+  },
+  {
+   "ten": "Số chuyến khi gió không mạnh của sân bay LGA",
+   "hien_thi": "98.120"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ cất cánh cao nhất của sân bay LGA: gió mạnh",
+   "hien_thi": "25,15%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ cất cánh thấp nhất của sân bay LGA: gió không mạnh",
+   "hien_thi": "19,15%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ trễ cất cánh giữa nhóm cao nhất và thấp nhất của sân bay LGA",
+   "hien_thi": "6,00 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "2"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 5,
+   "khop_lam_tron": 0,
+   "ngu_canh": 2,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 4,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "25,15%",
+    "nhan": "khop",
+    "fact_id": "t9_true_dep_late"
+   },
+   {
+    "van_ban": "19,15%",
+    "nhan": "khop",
+    "fact_id": "t9_false_dep_late"
+   },
+   {
+    "van_ban": "6,00",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "6.174",
+    "nhan": "khop",
+    "fact_id": "t9_true_n"
+   },
+   {
+    "van_ban": "98.120",
+    "nhan": "khop",
+    "fact_id": "t9_false_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

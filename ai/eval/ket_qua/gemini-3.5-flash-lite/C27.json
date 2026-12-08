@@ -1,0 +1,200 @@
+{
+ "id": "C27",
+ "nhom": "tiep_noi",
+ "cau_hoi": "Còn tháng 11 thì sao?",
+ "thoi_diem": "2026-11-18T17:07:49",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "cancel",
+   "group_by": [
+    "hang"
+   ],
+   "filter": {
+    "thang": 11
+   }
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "hang"
+    ],
+    "filter": {
+     "thang": 11
+    },
+    "sort": "desc",
+    "limit": 1
+   }
+  },
+  "nguon": "luat",
+  "ly_do": "câu hỏi tiếp nối câu trước (đổi bộ lọc)",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Trong tháng 11, tỷ lệ hủy ghi nhận mức cao nhất ở hãng MQ và thấp nhất ở hãng DL, với tỷ lệ hủy chung của toàn bộ tập là 0,85% trên 27.268 chuyến.",
+   "fact_ids": [
+    "t9_cuc_tri_cao",
+    "t9_cuc_tri_thap",
+    "t9_nen"
+   ]
+  },
+  {
+   "text": "Cụ thể, hãng MQ có tỷ lệ hủy là 2,19% với 2.056 chuyến, trong khi hãng DL ghi nhận tỷ lệ hủy là 0,05% với 3.849 chuyến.",
+   "fact_ids": [
+    "t9_mq_cancel",
+    "t9_mq_n",
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất trong tháng 11 là 2,14 điểm phần trăm trên tổng số 9 nhóm đủ điều kiện so sánh.",
+   "fact_ids": [
+    "t9_chenh_cao_thap",
+    "t9_so_nhom_du_dieu_kien"
+   ]
+  },
+  {
+   "text": "Số liệu này chỉ tính các nhóm từ 500 chuyến trở lên và không chứng minh nguyên nhân.",
+   "fact_ids": [
+    "t9_cuc_tri_cao"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 2011,
+  "ra": 397
+ },
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.05,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ hủy của hãng MQ trong tháng 11",
+   "hien_thi": "2,19%"
+  },
+  {
+   "ten": "Số chuyến của hãng MQ trong tháng 11",
+   "hien_thi": "2.056"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy cao nhất trong tháng 11: hãng MQ",
+   "hien_thi": "2,19%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy thấp nhất trong tháng 11: hãng DL",
+   "hien_thi": "0,05%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất trong tháng 11",
+   "hien_thi": "2,14 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "9"
+  },
+  {
+   "ten": "Tỷ lệ hủy chung của toàn bộ tập trong tháng 11",
+   "hien_thi": "0,85%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 8,
+   "khop_lam_tron": 0,
+   "ngu_canh": 3,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 4,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "11",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,85%",
+    "nhan": "khop",
+    "fact_id": "t9_nen"
+   },
+   {
+    "van_ban": "27.268",
+    "nhan": "khop",
+    "fact_id": "t9_nen"
+   },
+   {
+    "van_ban": "2,19%",
+    "nhan": "khop",
+    "fact_id": "t9_mq_cancel"
+   },
+   {
+    "van_ban": "2.056",
+    "nhan": "khop",
+    "fact_id": "t9_mq_n"
+   },
+   {
+    "van_ban": "0,05%",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "3.849",
+    "nhan": "khop",
+    "fact_id": "t9_cuc_tri_thap"
+   },
+   {
+    "van_ban": "11",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "2,14",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "9",
+    "nhan": "khop",
+    "fact_id": "t9_so_nhom_du_dieu_kien"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

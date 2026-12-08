@@ -1,0 +1,200 @@
+{
+ "id": "C23",
+ "nhom": "ket_hop",
+ "cau_hoi": "Cuối tuần có ít bị hủy hơn ngày thường không?",
+ "thoi_diem": "2026-11-18T17:07:39",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "cancel",
+   "group_by": [
+    "cuoi_tuan"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "cancel",
+    "group_by": [
+     "cuoi_tuan"
+    ],
+    "filter": {},
+    "sort": "asc",
+    "limit": 2
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "So sánh tỷ lệ hủy chuyến giữa ngày cuối tuần và ngày thường.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Cuối tuần có tỷ lệ hủy thấp hơn so với ngày thường, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_true_cancel",
+    "t9_false_cancel",
+    "t9_cuc_tri_cao",
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Cụ thể, nhóm cuối tuần ghi nhận tỷ lệ hủy thấp nhất là 1,78% với 85.077 chuyến, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_true_cancel",
+    "t9_true_n",
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Trong khi đó, nhóm ngày thường có tỷ lệ hủy cao nhất là 2,68% với 251.699 chuyến, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_false_cancel",
+    "t9_false_n",
+    "t9_cuc_tri_cao"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất là 0,90 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "t9_chenh_cao_thap"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem tỷ lệ hủy thay đổi như thế nào theo từng tháng trong năm 2013 không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": true,
+ "token": {
+  "vao": 2133,
+  "ra": 440
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 1.83,
+  "truy_van": 0.48,
+  "viet": 0.0,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ hủy vào cuối tuần",
+   "hien_thi": "1,78%"
+  },
+  {
+   "ten": "Số chuyến vào cuối tuần",
+   "hien_thi": "85.077"
+  },
+  {
+   "ten": "Tỷ lệ hủy vào ngày thường",
+   "hien_thi": "2,68%"
+  },
+  {
+   "ten": "Số chuyến vào ngày thường",
+   "hien_thi": "251.699"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy cao nhất: ngày thường",
+   "hien_thi": "2,68%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ hủy thấp nhất: cuối tuần",
+   "hien_thi": "1,78%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất",
+   "hien_thi": "0,90 điểm phần trăm"
+  },
+  {
+   "ten": "Số nhóm đủ điều kiện so sánh",
+   "hien_thi": "2"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 5,
+   "khop_lam_tron": 0,
+   "ngu_canh": 5,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "1,78%",
+    "nhan": "khop",
+    "fact_id": "t9_true_cancel"
+   },
+   {
+    "van_ban": "85.077",
+    "nhan": "khop",
+    "fact_id": "t9_true_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "2,68%",
+    "nhan": "khop",
+    "fact_id": "t9_false_cancel"
+   },
+   {
+    "van_ban": "251.699",
+    "nhan": "khop",
+    "fact_id": "t9_false_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,90",
+    "nhan": "khop",
+    "fact_id": "t9_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "2013",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

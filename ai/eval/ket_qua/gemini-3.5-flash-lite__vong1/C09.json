@@ -1,0 +1,194 @@
+{
+ "id": "C09",
+ "nhom": "mau",
+ "cau_hoi": "Tỷ lệ đúng giờ tháng 12 là bao nhiêu?",
+ "thoi_diem": "2026-11-18T16:44:39",
+ "ky_vong": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T2",
+  "params": {
+   "thang": 12
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T2",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tỷ lệ đúng giờ trong tháng 12 đạt 66,45%.",
+   "fact_ids": [
+    "thang12_otp"
+   ]
+  },
+  {
+   "text": "Dữ liệu đi kèm cho thấy số chuyến trong tháng 12 là 28.135, với tỷ lệ trễ là 33,55% và tỷ lệ hủy là 3,64%.",
+   "fact_ids": [
+    "thang12_n",
+    "thang12_late",
+    "thang12_cancel"
+   ]
+  },
+  {
+   "text": "Độ trễ đến trung bình trong tháng 12 đi kèm ở mức 14,87 phút.",
+   "fact_ids": [
+    "thang12_avg"
+   ]
+  },
+  {
+   "text": "So với tỷ lệ đúng giờ cả năm là 75,53%, tháng 12 ghi nhận chênh lệch tỷ lệ đúng giờ là -9,08 điểm phần trăm.",
+   "fact_ids": [
+    "nen_otp_nam",
+    "chenh_otp_thang_so_voi_nam"
+   ]
+  },
+  {
+   "text": "Chỉ số này không chứng minh nguyên nhân và dữ liệu không bao gồm thông tin về thời tiết.",
+   "fact_ids": []
+  },
+  {
+   "text": "Bạn có muốn xem xét so sánh tỷ lệ đúng giờ theo các tháng khác trong năm không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 1974,
+  "ra": 395
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.23,
+  "viet": 8.57,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến trong tháng 12",
+   "hien_thi": "28.135"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ trong tháng 12",
+   "hien_thi": "66,45%"
+  },
+  {
+   "ten": "Tỷ lệ trễ trong tháng 12",
+   "hien_thi": "33,55%"
+  },
+  {
+   "ten": "Tỷ lệ hủy trong tháng 12",
+   "hien_thi": "3,64%"
+  },
+  {
+   "ten": "Độ trễ đến trung bình trong tháng 12 (phút)",
+   "hien_thi": "14,87 phút"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "75,53%"
+  },
+  {
+   "ten": "Tỷ lệ hủy cả năm (mức nền để so sánh các tháng)",
+   "hien_thi": "2,45%"
+  },
+  {
+   "ten": "Chênh lệch tỷ lệ đúng giờ tháng 12 so với cả năm",
+   "hien_thi": "-9,08 điểm phần trăm"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 7,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 6,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "66,45%",
+    "nhan": "khop",
+    "fact_id": "thang12_otp"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "28.135",
+    "nhan": "khop",
+    "fact_id": "thang12_n"
+   },
+   {
+    "van_ban": "33,55%",
+    "nhan": "khop",
+    "fact_id": "thang12_late"
+   },
+   {
+    "van_ban": "3,64%",
+    "nhan": "khop",
+    "fact_id": "thang12_cancel"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "14,87",
+    "nhan": "khop",
+    "fact_id": "thang12_avg"
+   },
+   {
+    "van_ban": "75,53%",
+    "nhan": "khop",
+    "fact_id": "nen_otp_nam"
+   },
+   {
+    "van_ban": "12",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "-9,08",
+    "nhan": "khop",
+    "fact_id": "chenh_otp_thang_so_voi_nam"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

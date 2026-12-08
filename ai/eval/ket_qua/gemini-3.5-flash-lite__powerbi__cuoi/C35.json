@@ -1,0 +1,40 @@
+{
+ "id": "C35",
+ "nhom": "hoi_lai",
+ "cau_hoi": "Hãng nào đúng giờ nhất?",
+ "thoi_diem": "2026-12-08T01:34:36",
+ "ky_vong": {
+  "intent": "T3",
+  "hoi_lai": true,
+  "chap_nhan": [
+   "T9"
+  ]
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {},
+  "nguon": "llm",
+  "ly_do": "Câu hỏi so sánh các hãng bay nhưng chưa nêu sân bay đi.",
+  "hoi_lai": true
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "refusal",
+ "cau": [],
+ "ly_do_tu_choi": "Bạn muốn so sánh các hãng ở sân bay nào (EWR, JFK hay LGA)?",
+ "loi": null,
+ "model": null,
+ "tu_cache": null,
+ "token": null,
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 3.72
+ },
+ "facts_tom_tat": [],
+ "gold": {
+  "trung": 0,
+  "tong": 0,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

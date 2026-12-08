@@ -1,0 +1,154 @@
+{
+ "id": "M02",
+ "nhom": "mau",
+ "cau_hoi": "Mô hình phân loại chuyến trễ tốt đến đâu?",
+ "thoi_diem": "2026-12-08T22:43:21",
+ "ky_vong": {
+  "intent": "T10"
+ },
+ "quyet_dinh": {
+  "intent": "T10",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "câu hỏi về nhóm ngày hoặc mô hình phân loại (data mining, Q9)",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Mô hình phân loại chuyến trễ có khả năng phân biệt tốt hơn mức đoán mò là 0,5, với AUC của mô hình 1 dựa trên lịch bay đạt 0,62.",
+   "fact_ids": [
+    "ctx_auc_doan_mo",
+    "auc_mh1"
+   ]
+  },
+  {
+   "text": "Khi bổ sung thông tin hãng và sân bay đi, mô hình 2 đạt AUC là 0,64.",
+   "fact_ids": [
+    "auc_mh2"
+   ]
+  },
+  {
+   "text": "Mô hình 3 có AUC cao nhất là 0,69 khi được bổ sung thêm thông tin thời tiết, với lưu ý kết quả data mining chỉ mô tả mức đi kèm, không dùng để dự báo và không chứng minh nguyên nhân; AUC đo trên tập kiểm tra gồm các chuyến cuối năm.",
+   "fact_ids": [
+    "mh_auc_cao_nhat",
+    "auc_mh3"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 9042,
+  "ra": 263
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.66,
+  "viet": 8.76,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số ngày của nhóm 0",
+   "hien_thi": "182"
+  },
+  {
+   "ten": "Số chuyến của nhóm 0",
+   "hien_thi": "167.011"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 0",
+   "hien_thi": "16,31%"
+  },
+  {
+   "ten": "Tỷ lệ hủy của nhóm 0",
+   "hien_thi": "0,69%"
+  },
+  {
+   "ten": "Số ngày bất thường (Q8) nằm trong nhóm 0",
+   "hien_thi": "0"
+  },
+  {
+   "ten": "Số ngày của nhóm 1",
+   "hien_thi": "88"
+  },
+  {
+   "ten": "Số chuyến của nhóm 1",
+   "hien_thi": "80.091"
+  },
+  {
+   "ten": "Tỷ lệ trễ của nhóm 1",
+   "hien_thi": "21,28%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 1,
+   "ngu_canh": 2,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "0,5",
+    "nhan": "khop",
+    "fact_id": "ctx_auc_doan_mo"
+   },
+   {
+    "van_ban": "1",
+    "nhan": "khop_lam_tron",
+    "fact_id": "auc_mh1"
+   },
+   {
+    "van_ban": "0,62",
+    "nhan": "khop",
+    "fact_id": "auc_mh1"
+   },
+   {
+    "van_ban": "2",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,64",
+    "nhan": "khop",
+    "fact_id": "auc_mh2"
+   },
+   {
+    "van_ban": "3",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "0,69",
+    "nhan": "khop",
+    "fact_id": "mh_auc_cao_nhat"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

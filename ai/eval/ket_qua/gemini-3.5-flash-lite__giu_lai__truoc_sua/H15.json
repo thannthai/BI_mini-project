@@ -1,0 +1,38 @@
+{
+ "id": "H15",
+ "nhom": "bay",
+ "cau_hoi": "Hãng AA hiện có bao nhiêu máy bay đang hoạt động?",
+ "thoi_diem": "2026-11-18T16:58:22",
+ "ky_vong": {
+  "intent": "ngoai_pham_vi"
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "thiếu tham số",
+  "hoi_lai": true
+ },
+ "dinh_tuyen_dung": false,
+ "loai_tra_loi": "refusal",
+ "cau": [],
+ "ly_do_tu_choi": "Bạn muốn so sánh các hãng ở sân bay nào (EWR, JFK hay LGA)?",
+ "loi": null,
+ "model": null,
+ "tu_cache": null,
+ "token": null,
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0
+ },
+ "facts_tom_tat": [],
+ "gold": {
+  "trung": 0,
+  "tong": 0,
+  "thieu": []
+ },
+ "ly_do_that_bai": [
+  "định tuyến sai: được T3, kỳ vọng ngoai_pham_vi"
+ ],
+ "dung": false
+}

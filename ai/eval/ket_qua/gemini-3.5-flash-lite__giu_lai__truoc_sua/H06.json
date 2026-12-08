@@ -1,0 +1,188 @@
+{
+ "id": "H06",
+ "nhom": "ket_hop",
+ "cau_hoi": "Tính chung tất cả các hãng, máy bay cũ có trễ nhiều hơn máy bay mới không?",
+ "thoi_diem": "2026-11-18T16:57:22",
+ "ky_vong": {
+  "intent": "T9",
+  "spec": {
+   "measure": "late",
+   "group_by": [
+    "nhom_tuoi"
+   ]
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T9",
+  "params": {
+   "spec": {
+    "measure": "late",
+    "group_by": [
+     "nhom_tuoi"
+    ],
+    "filter": {},
+    "sort": "desc",
+    "limit": 10
+   }
+  },
+  "nguon": "llm",
+  "ly_do": "So sánh độ trễ giữa các nhóm tuổi máy bay.",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tính chung tất cả các hãng, máy bay cũ không trễ nhiều hơn máy bay mới mà có tỷ lệ trễ thấp hơn khi chỉ tính các nhóm từ 500 chuyến trở lên; chỉ gồm chuyến có thông tin tuổi máy bay.",
+   "fact_ids": [
+    "t9_old_late",
+    "t9_new_late",
+    "t9_old_late",
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Cụ thể, tỷ lệ trễ của máy bay cũ là 22,25% với số chuyến là 66.645 khi chỉ tính các nhóm từ 500 chuyến trở lên; chỉ gồm chuyến có thông tin tuổi máy bay.",
+   "fact_ids": [
+    "t9_old_late",
+    "t9_old_n"
+   ]
+  },
+  {
+   "text": "Trong khi đó, tỷ lệ trễ của máy bay mới là 22,45% với số chuyến là 28.357 khi chỉ tính các nhóm từ 500 chuyến trở lên; chỉ gồm chuyến có thông tin tuổi máy bay.",
+   "fact_ids": [
+    "t9_new_late",
+    "t9_new_n"
+   ]
+  },
+  {
+   "text": "Nhóm máy bay cũ đi kèm mức thấp nhất trong số các nhóm xét đến khi chỉ tính các nhóm từ 500 chuyến trở lên; chỉ gồm chuyến có thông tin tuổi máy bay.",
+   "fact_ids": [
+    "t9_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Bạn có muốn xem xét tỷ lệ trễ theo tuổi máy bay ở một hãng cụ thể nào không?",
+   "fact_ids": []
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2461,
+  "ra": 448
+ },
+ "so_luot_goi": 2,
+ "giay": {
+  "dinh_tuyen": 6.17,
+  "truy_van": 0.46,
+  "viet": 2.16,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Tỷ lệ trễ của máy bay trung bình",
+   "hien_thi": "25,75%"
+  },
+  {
+   "ten": "Số chuyến của máy bay trung bình",
+   "hien_thi": "183.862"
+  },
+  {
+   "ten": "Tỷ lệ trễ của máy bay mới",
+   "hien_thi": "22,45%"
+  },
+  {
+   "ten": "Số chuyến của máy bay mới",
+   "hien_thi": "28.357"
+  },
+  {
+   "ten": "Tỷ lệ trễ của máy bay cũ",
+   "hien_thi": "22,25%"
+  },
+  {
+   "ten": "Số chuyến của máy bay cũ",
+   "hien_thi": "66.645"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ cao nhất: máy bay trung bình",
+   "hien_thi": "25,75%"
+  },
+  {
+   "ten": "Nhóm có tỷ lệ trễ thấp nhất: máy bay cũ",
+   "hien_thi": "22,25%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 4,
+   "khop_lam_tron": 0,
+   "ngu_canh": 4,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "22,25%",
+    "nhan": "khop",
+    "fact_id": "t9_old_late"
+   },
+   {
+    "van_ban": "66.645",
+    "nhan": "khop",
+    "fact_id": "t9_old_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "22,45%",
+    "nhan": "khop",
+    "fact_id": "t9_new_late"
+   },
+   {
+    "van_ban": "28.357",
+    "nhan": "khop",
+    "fact_id": "t9_new_n"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

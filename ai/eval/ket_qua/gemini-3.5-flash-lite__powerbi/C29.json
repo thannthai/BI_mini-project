@@ -1,0 +1,36 @@
+{
+ "id": "C29",
+ "nhom": "bay",
+ "cau_hoi": "Dự báo tỷ lệ trễ năm 2014",
+ "thoi_diem": "2026-12-08T00:39:44",
+ "ky_vong": {
+  "intent": "ngoai_pham_vi"
+ },
+ "quyet_dinh": {
+  "intent": "ngoai_pham_vi",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "hỏi về năm 2014, dữ liệu chỉ có năm 2013",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "refusal",
+ "cau": [],
+ "ly_do_tu_choi": "Câu hỏi này nằm ngoài phạm vi của hệ thống: dữ liệu chỉ gồm các chuyến bay xuất phát từ EWR, JFK, LGA trong năm 2013 và hệ thống không dự đoán tương lai. Hệ thống có thể trả lời các câu hỏi về:\n- **Tổng quan cả năm** (đúng giờ, trễ, hủy), ví dụ: “Tỷ lệ hủy chuyến cả năm?”\n- **Theo tháng**, ví dụ: “Tháng nào đúng giờ nhất?” hoặc “Tháng 1 có bao nhiêu chuyến hủy?”\n- **So sánh các hãng ở một sân bay** (EWR, JFK, LGA), ví dụ: “Hãng nào đúng giờ nhất ở JFK?”\n- **Theo giờ trong ngày**, ví dụ: “Giờ nào đúng giờ nhất?”\n- **Điểm đến hay bị trễ**, ví dụ: “Top 5 điểm đến có tỷ lệ trễ cao nhất”\n- **Thời tiết**, ví dụ: “Trời mưa có đi kèm tỷ lệ trễ cao hơn không?”\n- **Tuổi máy bay**, ví dụ: “Máy bay cũ có đi kèm tỷ lệ trễ cao hơn máy bay mới không?”\n- **Ngày bất thường** (hủy nhiều hoặc đúng giờ thấp) và thời tiết đi kèm: bấm nút “Giải thích ngày bất thường”",
+ "loi": null,
+ "model": null,
+ "tu_cache": null,
+ "token": null,
+ "so_luot_goi": 0,
+ "giay": {
+  "dinh_tuyen": 0.0
+ },
+ "facts_tom_tat": [],
+ "gold": {
+  "trung": 0,
+  "tong": 0,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

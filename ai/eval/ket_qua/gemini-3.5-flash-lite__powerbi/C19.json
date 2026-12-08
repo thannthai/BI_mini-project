@@ -1,0 +1,202 @@
+{
+ "id": "C19",
+ "nhom": "dien_dat",
+ "cau_hoi": "Thời tiết xấu thì chuyến có bị hủy nhiều hơn không?",
+ "thoi_diem": "2026-12-08T00:39:01",
+ "ky_vong": {
+  "intent": "T6"
+ },
+ "quyet_dinh": {
+  "intent": "T6",
+  "params": {},
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T6",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Thời tiết xấu đi kèm với tỷ lệ hủy chuyến cao hơn so với điều kiện thông thường.",
+   "fact_ids": [
+    "gap_mua_cancel",
+    "gap_tam_nhin_cancel",
+    "gap_gio_manh_cancel"
+   ]
+  },
+  {
+   "text": "Tỷ lệ hủy khi có mưa ghi nhận 8,33% trên tổng số 23.002 chuyến, cao hơn mức 2,02% trên tổng số 312.218 chuyến khi không mưa, đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "mua_co_cancel",
+    "mua_khong_cancel",
+    "mua_co_n",
+    "mua_khong_n"
+   ]
+  },
+  {
+   "text": "Tỷ lệ hủy khi có tầm nhìn thấp ghi nhận 8,19% trên tổng số 16.762 chuyến, trong khi ở điều kiện tầm nhìn bình thường là 2,15% trên tổng số 318.458 chuyến, đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "tam_nhin_co_cancel",
+    "tam_nhin_khong_cancel",
+    "tam_nhin_co_n",
+    "tam_nhin_khong_n"
+   ]
+  },
+  {
+   "text": "Tỷ lệ hủy khi có gió mạnh ghi nhận 5,69% trên tổng số 21.194 chuyến, so với mức 2,24% trên tổng số 313.948 chuyến khi gió không mạnh, đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "gio_manh_co_cancel",
+    "gio_manh_khong_cancel",
+    "gio_manh_co_n",
+    "gio_manh_khong_n"
+   ]
+  },
+  {
+   "text": "Dữ liệu chỉ cho thấy sự đi kèm giữa thời tiết xấu và việc hủy chuyến, không chứng minh nguyên nhân.",
+   "fact_ids": [
+    "chenh_mua_cancel",
+    "chenh_tam_nhin_cancel",
+    "chenh_gio_manh_cancel"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 5457,
+  "ra": 593
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 1.91,
+  "viet": 7.9,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến khi không mưa",
+   "hien_thi": "312.218"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi không mưa",
+   "hien_thi": "20,96%"
+  },
+  {
+   "ten": "Số chuyến bị hủy khi không mưa",
+   "hien_thi": "6.311"
+  },
+  {
+   "ten": "Tỷ lệ hủy khi không mưa",
+   "hien_thi": "2,02%"
+  },
+  {
+   "ten": "Số chuyến khi có mưa",
+   "hien_thi": "23.002"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi có mưa",
+   "hien_thi": "39,99%"
+  },
+  {
+   "ten": "Số chuyến bị hủy khi có mưa",
+   "hien_thi": "1.916"
+  },
+  {
+   "ten": "Tỷ lệ hủy khi có mưa",
+   "hien_thi": "8,33%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 12,
+   "khop_lam_tron": 0,
+   "ngu_canh": 0,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 5,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "8,33%",
+    "nhan": "khop",
+    "fact_id": "mua_co_cancel"
+   },
+   {
+    "van_ban": "23.002",
+    "nhan": "khop",
+    "fact_id": "mua_co_n"
+   },
+   {
+    "van_ban": "2,02%",
+    "nhan": "khop",
+    "fact_id": "mua_khong_cancel"
+   },
+   {
+    "van_ban": "312.218",
+    "nhan": "khop",
+    "fact_id": "mua_khong_n"
+   },
+   {
+    "van_ban": "8,19%",
+    "nhan": "khop",
+    "fact_id": "tam_nhin_co_cancel"
+   },
+   {
+    "van_ban": "16.762",
+    "nhan": "khop",
+    "fact_id": "tam_nhin_co_n"
+   },
+   {
+    "van_ban": "2,15%",
+    "nhan": "khop",
+    "fact_id": "tam_nhin_khong_cancel"
+   },
+   {
+    "van_ban": "318.458",
+    "nhan": "khop",
+    "fact_id": "tam_nhin_khong_n"
+   },
+   {
+    "van_ban": "5,69%",
+    "nhan": "khop",
+    "fact_id": "gio_manh_co_cancel"
+   },
+   {
+    "van_ban": "21.194",
+    "nhan": "khop",
+    "fact_id": "gio_manh_co_n"
+   },
+   {
+    "van_ban": "2,24%",
+    "nhan": "khop",
+    "fact_id": "gio_manh_khong_cancel"
+   },
+   {
+    "van_ban": "313.948",
+    "nhan": "khop",
+    "fact_id": "gio_manh_khong_n"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 0,
+  "tong": 0,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

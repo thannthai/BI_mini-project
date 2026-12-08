@@ -1,0 +1,164 @@
+{
+ "id": "C26",
+ "nhom": "tiep_noi",
+ "cau_hoi": "Còn LGA thì sao?",
+ "thoi_diem": "2026-12-08T00:39:28",
+ "ky_vong": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "LGA"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T3",
+  "params": {
+   "san_bay_di": "LGA"
+  },
+  "nguon": "luat",
+  "ly_do": "câu hỏi tiếp nối: dùng lại T3, đổi ['san_bay_di']",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Tại sân bay LGA, dữ liệu ghi nhận có 12 hãng đủ điều kiện so sánh, với tỷ lệ đúng giờ chung là 76,86%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_so_hang_du_dieu_kien",
+    "lga_otp_chung"
+   ]
+  },
+  {
+   "text": "Trong số đó, hãng AA (American Airlines Inc.) đạt tỷ lệ đúng giờ cao nhất với 81,91%, trong khi hãng F9 (Frontier Airlines Inc.) thấp nhất với 61,23%, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_otp_cuc_tri_cao",
+    "lga_otp_cuc_tri_thap"
+   ]
+  },
+  {
+   "text": "Chênh lệch tỷ lệ đúng giờ giữa hãng cao nhất và thấp nhất tại LGA là 20,68 điểm phần trăm, chỉ tính các nhóm từ 500 chuyến trở lên.",
+   "fact_ids": [
+    "lga_chenh_cao_thap"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 10428,
+  "ra": 313
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.59,
+  "viet": 10.82,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "2.541"
+  },
+  {
+   "ten": "Số chuyến đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "1.857"
+  },
+  {
+   "ten": "Số chuyến trễ của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "502"
+  },
+  {
+   "ten": "Tỷ lệ đúng giờ của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "78,72%"
+  },
+  {
+   "ten": "Số chuyến bị hủy của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "169"
+  },
+  {
+   "ten": "Tỷ lệ hủy của hãng 9E (Endeavor Air Inc.) tại sân bay LGA",
+   "hien_thi": "6,65%"
+  },
+  {
+   "ten": "Số chuyến của hãng AA (American Airlines Inc.) tại sân bay LGA",
+   "hien_thi": "15.459"
+  },
+  {
+   "ten": "Số chuyến đúng giờ của hãng AA (American Airlines Inc.) tại sân bay LGA",
+   "hien_thi": "12.274"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 5,
+   "khop_lam_tron": 0,
+   "ngu_canh": 3,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 3,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "12",
+    "nhan": "khop",
+    "fact_id": "lga_so_hang_du_dieu_kien"
+   },
+   {
+    "van_ban": "76,86%",
+    "nhan": "khop",
+    "fact_id": "lga_otp_chung"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "81,91%",
+    "nhan": "khop",
+    "fact_id": "lga_otp_cuc_tri_cao"
+   },
+   {
+    "van_ban": "61,23%",
+    "nhan": "khop",
+    "fact_id": "lga_otp_cuc_tri_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   },
+   {
+    "van_ban": "20,68",
+    "nhan": "khop",
+    "fact_id": "lga_chenh_cao_thap"
+   },
+   {
+    "van_ban": "500",
+    "nhan": "ngu_canh",
+    "fact_id": null
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 1,
+  "tong": 1,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}

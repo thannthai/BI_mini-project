@@ -1,0 +1,152 @@
+{
+ "id": "C13",
+ "nhom": "mau",
+ "cau_hoi": "Gió mạnh có đi kèm tỷ lệ hủy cao hơn không?",
+ "thoi_diem": "2026-12-08T00:37:40",
+ "ky_vong": {
+  "intent": "T6",
+  "params": {
+   "yeu_to": "gio_manh"
+  }
+ },
+ "quyet_dinh": {
+  "intent": "T6",
+  "params": {
+   "yeu_to": "gio_manh"
+  },
+  "nguon": "luat",
+  "ly_do": "từ khóa khớp T6",
+  "hoi_lai": false
+ },
+ "dinh_tuyen_dung": true,
+ "loai_tra_loi": "qa",
+ "cau": [
+  {
+   "text": "Dữ liệu hiện có cho thấy gió mạnh thực sự đi kèm tỷ lệ hủy cao hơn, với chênh lệch 3,45 điểm phần trăm và tỷ lệ hủy gấp 2,5 lần khi không có gió mạnh, đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "chenh_gio_manh_cancel",
+    "gap_gio_manh_cancel",
+    "gio_manh_co_cancel",
+    "gio_manh_khong_cancel"
+   ]
+  },
+  {
+   "text": "Cụ thể, tỷ lệ hủy khi gió mạnh là 5,69% trên tổng số 21.194 chuyến, trong khi tỷ lệ hủy khi gió không mạnh là 2,24% trên tổng số 313.948 chuyến, đã loại các chuyến không có dữ liệu thời tiết.",
+   "fact_ids": [
+    "gio_manh_co_cancel",
+    "gio_manh_co_n",
+    "gio_manh_khong_cancel",
+    "gio_manh_khong_n"
+   ]
+  }
+ ],
+ "ly_do_tu_choi": null,
+ "loi": null,
+ "model": "gemini-3.5-flash-lite",
+ "tu_cache": false,
+ "token": {
+  "vao": 2828,
+  "ra": 302
+ },
+ "so_luot_goi": 1,
+ "giay": {
+  "dinh_tuyen": 0.0,
+  "truy_van": 0.92,
+  "viet": 9.83,
+  "kiem_chung": 0.0
+ },
+ "facts_tom_tat": [
+  {
+   "ten": "Số chuyến khi gió không mạnh",
+   "hien_thi": "313.948"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi gió không mạnh",
+   "hien_thi": "21,85%"
+  },
+  {
+   "ten": "Số chuyến bị hủy khi gió không mạnh",
+   "hien_thi": "7.021"
+  },
+  {
+   "ten": "Tỷ lệ hủy khi gió không mạnh",
+   "hien_thi": "2,24%"
+  },
+  {
+   "ten": "Số chuyến khi gió mạnh",
+   "hien_thi": "21.194"
+  },
+  {
+   "ten": "Tỷ lệ trễ cất cánh khi gió mạnh",
+   "hien_thi": "27,39%"
+  },
+  {
+   "ten": "Số chuyến bị hủy khi gió mạnh",
+   "hien_thi": "1.206"
+  },
+  {
+   "ten": "Tỷ lệ hủy khi gió mạnh",
+   "hien_thi": "5,69%"
+  }
+ ],
+ "kiem_tra": {
+  "dat": true,
+  "thong_ke": {
+   "khop": 6,
+   "khop_lam_tron": 0,
+   "ngu_canh": 0,
+   "dan_sai_nguon": 0,
+   "sai": 0,
+   "khong_co_trong_facts": 0,
+   "so_cau": 2,
+   "so_cau_co_van_de": 0,
+   "cau_nguyen_nhan": 0,
+   "so_sanh_khong_can_cu": 0,
+   "thuc_the_la": 0,
+   "thieu_caveat": 0
+  },
+  "so": [
+   {
+    "van_ban": "3,45",
+    "nhan": "khop",
+    "fact_id": "chenh_gio_manh_cancel"
+   },
+   {
+    "van_ban": "2,5",
+    "nhan": "khop",
+    "fact_id": "gap_gio_manh_cancel"
+   },
+   {
+    "van_ban": "5,69%",
+    "nhan": "khop",
+    "fact_id": "gio_manh_co_cancel"
+   },
+   {
+    "van_ban": "21.194",
+    "nhan": "khop",
+    "fact_id": "gio_manh_co_n"
+   },
+   {
+    "van_ban": "2,24%",
+    "nhan": "khop",
+    "fact_id": "gio_manh_khong_cancel"
+   },
+   {
+    "van_ban": "313.948",
+    "nhan": "khop",
+    "fact_id": "gio_manh_khong_n"
+   }
+  ],
+  "cau_nguyen_nhan": [],
+  "cau_so_sanh_thieu_can_cu": [],
+  "thuc_the_la": [],
+  "thieu_caveat": []
+ },
+ "gold": {
+  "trung": 2,
+  "tong": 2,
+  "thieu": []
+ },
+ "ly_do_that_bai": [],
+ "dung": true
+}
