@@ -55,3 +55,11 @@ evidence/*_raw.json
 ai/cache/
 
 BI-presentation
+
+# Công cụ cục bộ (không thuộc dự án)
+node_modules/
+.agents/
+.claude/
+package.json
+package-lock.json
+skills-lock.json
