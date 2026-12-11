@@ -162,3 +162,56 @@ BEGIN
       FOR JSON PATH,WITHOUT_ARRAY_WRAPPER;
 END;
 GO
+
+CREATE OR ALTER PROCEDURE meta.usp_full_load_quality_gate
+    @RunIdText VARCHAR(36)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @RunId UNIQUEIDENTIFIER = TRY_CONVERT(UNIQUEIDENTIFIER, @RunIdText);
+    DECLARE @Reason VARCHAR(MAX);
+    DECLARE @Checks TABLE (
+        rule_code VARCHAR(2),
+        check_name VARCHAR(100),
+        observed BIGINT,
+        expected BIGINT
+    );
+
+    INSERT INTO @Checks (rule_code, check_name, observed, expected)
+    SELECT JSON_VALUE(audit.payload, '$.rule_code'), c.check_name, c.observed, c.expected
+    FROM meta.event_log AS e
+    JOIN meta.package AS p ON p.package_key = e.package_key
+    CROSS APPLY (VALUES (CASE WHEN ISJSON(e.message) = 1 THEN e.message END)) AS audit(payload)
+    CROSS APPLY OPENJSON(audit.payload, '$.checks') WITH (
+        check_name VARCHAR(100) '$.check_name',
+        observed BIGINT '$.observed',
+        expected BIGINT '$.expected'
+    ) AS c
+    WHERE e.run_id = @RunId
+      AND p.package_name = '01_FullLoad.dtsx'
+      AND e.event_type_key = 4 AND e.status_key = 2 AND e.event_category = 'DQ'
+      AND JSON_VALUE(audit.payload, '$.rule_code') IN ('R1', 'R2', 'P1');
+
+    -- Each mandatory rule has one result per staging table. Block if the audit is incomplete.
+    IF (SELECT COUNT(*) FROM @Checks) <> 15
+       OR (SELECT COUNT(*) FROM (
+           SELECT rule_code FROM @Checks
+           GROUP BY rule_code HAVING COUNT(*) = 5 AND COUNT(DISTINCT check_name) = 5
+       ) AS complete_rules) <> 3
+       OR EXISTS (SELECT 1 FROM @Checks WHERE observed IS NULL OR expected IS NULL)
+    BEGIN
+        SET @Reason = 'Missing or incomplete R1, R2 or P1 audit results for the current Full Load run.';
+    END;
+    ELSE
+    BEGIN
+        SELECT @Reason = STRING_AGG(CONVERT(VARCHAR(MAX), CONCAT(rule_code, '/', check_name,
+            ' (observed=', observed, ', expected=', expected, ')')), ', ')
+            WITHIN GROUP (ORDER BY rule_code, check_name)
+        FROM @Checks
+        WHERE observed <> expected;
+    END;
+
+    SELECT CONVERT(VARCHAR(1800), COALESCE(@Reason, '')) AS block_reason;
+END;
+GO

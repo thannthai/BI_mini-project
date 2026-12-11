@@ -31,7 +31,7 @@ Nếu SQLCMD đã có trong PATH, bỏ `-SqlcmdPath`. Script chạy lần lượ
 | 4 | `sql/09_incremental_error_handler.sql` | Procedure ghi lỗi Incremental |
 | 5 | `sql/17_meta_extension_ddl.sql` | Bảng metadata của TV4 và cột audit mới trong `meta.event_log` |
 | 6 | `sql/18_meta_seed.sql` | Nạp quy tắc R1–R5 và các tham số metadata |
-| 7 | `sql/12_quality_audit_v2.sql` | Procedure audit R1–R5 gắn `rule_key`, cộng P1/P2 |
+| 7 | `sql/12_quality_audit_v2.sql` | Audit R1–R5, P1/P2 và Quality Gate của Full Load |
 | 8 | `sql/22_sync_reference_data.sql` | Đồng bộ Incremental cho airlines, airports và planes |
 
 Có thể mở từng file trong SSMS và Execute theo thứ tự trong bảng. Setup tạo cấu trúc, nạp metadata và cài procedure. Chạy `sql/21_check_meta_extension.sql` để kiểm tra metadata sau setup. File 05–06 dành cho demo reset dữ liệu.
@@ -64,6 +64,10 @@ Trong VS, chọn `01_FullLoad.dtsx` → Execute Package. Hoặc tại MiniProjec
 ```
 
 Full Load thay thế dữ liệu cả 5 bảng staging; không reset watermark Incremental. Chỉ chạy khi có thể thay thế dữ liệu staging của nhóm. Không chạy đồng thời với dbt đang đọc/nạp hoặc một package khác.
+
+Với database đã setup trước đây, chạy lại `sql/12_quality_audit_v2.sql` để cài `meta.usp_full_load_quality_gate`. Nếu đích là database thử, đổi dòng `USE` sang database đó trước khi chạy file SQL. `Quality Audit` và `Quality Gate` dùng chung `run_id`. Gate chỉ cho chạy `Log Success` khi R1 (khóa rỗng), R2 (khóa trùng) và P1 (số dòng) đạt. Nhánh `Reject Full Load` lưu lý do qua `OnError`. Gate chạy sau khi các bảng staging đã được nạp, nên dùng database thử và bản sao CSV cho ca demo bị chặn.
+
+Trên nhánh đạt, `Prepare Profile Folder` là File System Task tạo thư mục theo `run_id`. `Profile Staging Data` là Data Profiling Task đo số NULL trong `planes` và `weather`, đồng thời kiểm chứng khóa `airlines.carrier`. Mở `logs/profiling/<run_id>/staging_profile.xml` bằng Data Profile Viewer. `Summarize Profile XML` kiểm tra đủ năm kết quả, rồi dùng XSLT tạo `profiling_summary.xml` trước `Log Success`. Trên máy khác, đặt `User::ProfileOutputDirectory` thành đường dẫn cục bộ có quyền ghi. `CM_ProfileSql` dùng Windows Authentication và lấy server, database từ kết nối Full Load khi chạy. Nhánh `Reject Full Load` dừng trước bước profiling.
 
 ### Tiếp tục Incremental
 
