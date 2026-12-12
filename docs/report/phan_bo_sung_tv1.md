@@ -1,21 +1,16 @@
-# Nội dung TV1 đóng góp Chương 11–13
+# Tài liệu đối chiếu Chương 5 và phần giới hạn của SSIS
 
-## 11.3. Hạn chế triển khai phía TV1
+[Báo cáo chung](Bao_cao_Mini_Project_BI_hoan_chinh.docx) · [Nội dung Chương 5](chuong_5_tv1.md) · [Hướng dẫn chạy](../BAT_DAU_BAN_GIAO_TV1.md)
 
-Pipeline xử lý snapshot năm 2013 cố định; Incremental chèn bản ghi chưa có theo khóa tự nhiên, chưa theo dõi update/delete như CDC. Bảng đệm dùng chung nên chưa hỗ trợ hai lượt nạp đồng thời. Kết nối và đường dẫn CSV lưu trong Connection Managers theo máy; Project.params chưa được tham số hóa. Các thiếu hụt nguồn và outlier được giữ ở staging để lớp biến đổi xử lý, vì vậy staging thành công không đồng nghĩa mọi bản ghi đều đủ dữ liệu cho mọi phân tích.
+## Kết quả kiểm chứng ngày 12/12/2026
 
-Audit v2 tự chạy trong Full Load, đã đúng R1–R5 của outline và có kiểm thử trên clone cho lỗi dữ liệu, OnError và retry. Chưa tích hợp schema metadata mở rộng của TV4 và chưa nghiệm thu từ setup trên máy teammate. Bộ thử hiện không bao phủ mọi lỗi component hoặc mất mạng giữa transaction. Hai cảnh báo cấu hình đã được sửa, lượt chạy sạch không warning. Các giới hạn này giữ trong báo cáo đến khi có bằng chứng xử lý.
+- Full Load nạp 367.687 dòng vào năm bảng. Quality Gate chặn tệp 16 dòng chỉ có 15 mã hãng. Lỗi khi ghi bảng thứ năm làm giao dịch công bố hoàn tác.
+- Incremental Load đồng bộ ba danh mục theo khóa và xử lý flights cùng weather theo tháng. Sau hai đợt 6 tháng, cả bốn phép so sánh hai chiều của flights và weather với bản chụp Full Load đều trả về 0 dòng.
+- Khi sửa độ trễ một chuyến trong tháng 1, gói cập nhật 1 dòng, giữ nguyên 27.003 dòng và không thêm dòng mới. Đổi đồng thời tháng 1 và 12 cho kế hoạch 100000000001. Mỗi chữ số đại diện một tháng từ trái sang phải.
+- Audit ghi 30 phép đạt, 5 cảnh báo, 0 thất bại. R4 đọc ngưỡng từ meta.dq_rule. [Truy vấn kiểm tra dữ liệu và nhật ký](../../sql/demo_etl_smart_load.sql) và [thử đổi ngưỡng R4](../../sql/demo_r4_threshold.sql) phục vụ hai tình huống riêng.
 
-## 11.4. Hướng phát triển phía TV1
+## Giới hạn cần giữ khi tổng hợp báo cáo
 
-Tham số hóa server/database và thư mục nguồn; tích hợp schema audit với TV4 và liên kết run_id audit với lượt nạp; bổ sung khóa chạy hoặc bảng đệm theo run_id để hỗ trợ đồng thời. Nếu nguồn phát sinh chỉnh sửa lịch sử, thiết kế upsert/CDC và kiểm thử update/delete trước khi mở rộng. Duy trì suite lỗi đã có trên dữ liệu thử riêng, bổ sung các loại lỗi mới và đối chiếu snapshot cho mỗi phiên bản.
+Nguồn là các tệp năm 2013. SHA-256 giúp chọn lại tháng đã chỉnh sửa. Việc đồng bộ dựa trên khóa có thể thêm và sửa dòng, chưa tự xóa khóa biến mất. Các mốc đối chiếu số dòng gắn với bộ dữ liệu này. Khóa phiên SQL ngăn chạy chồng trên cùng cơ sở dữ liệu. Ba danh mục đồng bộ riêng, còn mỗi tháng của flights và weather có một giao dịch chung.
 
-## 12.1–12.3. Môi trường, cách chạy và xử lý sự cố
-
-Nội dung có thể ghép từ `HUONG_DAN_SETUP_VA_CHAY.md`: mục 1 là môi trường TV1, mục 2–6 là cách setup/chạy, mục 9 là xử lý sự cố. TV2–TV4 bổ sung môi trường dbt, Power BI, AI và hướng dẫn tương ứng trước khi gọi đây là hướng dẫn toàn hệ thống.
-
-## Chương 13. Kết luận — phần đã có bằng chứng
-
-Phần TV1 đã tạo được nền tảng SQL Server staging và metadata, Full Load đủ năm bảng nguồn và Incremental theo 12 tháng cho flights/weather. Truy vấn kiểm chứng cho thấy tổng dòng khớp nguồn, không trùng khóa tự nhiên và không khác biệt với snapshot Full Load ở hai bảng Incremental. Checkpoint và log hỗ trợ kiểm tra tiến độ, từ chối batch sai số dòng và chạy lại mà không chèn trùng. Audit chất lượng làm rõ các thiếu hụt liên kết và outlier để các thành viên xử lý có truy vết.
-
-Kết luận toàn đề tài cần bổ sung kết quả thực tế của DW/dbt, dashboard, KPI và AI, cùng kiểm thử đầu cuối trên một máy sạch. Không khẳng định các phần đó đã hoàn thành từ kết quả staging của TV1.
+Lần thử tập lệnh Scheduler dùng cơ sở dữ liệu thử trên cùng máy. Kết quả đó chưa xác nhận lịch tự kích hoạt trên máy khác hoặc tự động hóa dbt, data mining và Power BI. Khi kiểm thử trên máy thành viên, đối chiếu kết nối, quyền đọc tệp và kết quả truy vấn trước khi chạy các bước tiếp theo.

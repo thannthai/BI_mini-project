@@ -317,7 +317,7 @@ flowchart LR
 
 Luồng xử lý gồm các bước:
 
-1. **Nạp dữ liệu (SSIS):** đọc các tệp CSV, đổi chữ `NA` thành giá trị rỗng (NULL), ép kiểu, kiểm tra chất lượng cơ bản và ghi vào schema `staging`. Bảng flights và weather nạp tăng dần theo tháng (giờ New York); các bảng airlines, airports, planes nạp đầy đủ.
+1. **Nạp dữ liệu (SSIS):** đọc các tệp CSV, đổi chữ `NA` thành giá trị rỗng (NULL), ép kiểu, kiểm tra chất lượng cơ bản và ghi vào schema `staging`. Khi nạp tăng dần, SSIS chọn các tháng cần xử lý cho flights và weather theo giờ New York, đồng thời đồng bộ airlines, airports và planes theo khóa.
 2. **Biến đổi (dbt):** đọc `staging`, làm sạch, tích hợp và dựng các bảng dimension, fact trong schema `dw`; chạy dbt tests để kiểm tra chất lượng dữ liệu.
 3. **Phân tích (Power BI):** kết nối schema `dw`, xây dựng semantic model và dashboard.
 4. **AI (Python + Gemini):** đọc các KPI đã tính từ `dw`, đưa vào mô hình ngôn ngữ để tóm tắt và giải thích.

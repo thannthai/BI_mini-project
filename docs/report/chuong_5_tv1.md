@@ -1,113 +1,93 @@
-# Chương 5. Nạp dữ liệu staging bằng SSIS — bản nháp TV1
+# Chương 5. Nạp dữ liệu staging bằng SSIS
 
-Ngày kiểm chứng: 09/11/2026. Nội dung chỉ mô tả phần đã triển khai; xem các mục còn mở cuối chương trước khi ghép báo cáo chính thức.
+## 5.1. Chuẩn bị năm nguồn CSV
 
-## 5.1. Tổ chức package và môi trường
+Hai gói SSIS trong dự án `NYCFlights_ETL` cùng xử lý năm tệp CSV năm 2013. Full Load thay toàn bộ dữ liệu sau khi kiểm tra. Incremental Load chọn từng danh mục và từng tháng cần đồng bộ. Cả hai dùng khóa phiên SQL Server (`sp_getapplock`) để tránh hai lượt chạy cùng ghi vào vùng đệm.
 
-Hệ thống nạp dữ liệu gồm `01_FullLoad.dtsx` và `02_IncrementalLoad.dtsx`, lưu trong project `ssis/NYCFlights_ETL/NYCFlights_ETL`. Nguồn là năm CSV NYC Flights 2013; đích là database SQL Server `NYCFlightsBI`. Môi trường kiểm chứng dùng SQL Server 17.0.1000.7, SSIS runtime 64 bit và Microsoft OLE DB Driver for SQL Server.
+Tác vụ Check CSV and SHA256 gọi PowerShell để kiểm tra tên và thứ tự cột, tính mã băm SHA-256 và chuẩn bị tệp theo tháng cho flights và weather. Tháng lấy theo ngày địa phương tại New York. Cột `time_hour` giữ mốc UTC để nối chuyến bay với quan trắc thời tiết.
 
-Schema `staging` lưu dữ liệu đã ép kiểu, schema `meta` lưu trạng thái vận hành và watermark. Schema `dw` dành cho giai đoạn của TV2. Kiến trúc triển khai phía TV1 phù hợp chuỗi CSV → SSIS → staging/meta; phần staging → dbt → DW → Power BI/AI chưa được kiểm chứng trong lượt bàn giao này.
+Trong Data Flow, Derived Column chuyển ký hiệu thiếu `NA` thành NULL trước khi Data Conversion ép kiểu. Năm sản xuất của máy bay được đổi tên thành `manufacture_year` để phân biệt với năm của chuyến bay. Row Count đếm số dòng đi qua luồng để đối chiếu với kết quả ghi vào SQL Server.
 
-## 5.2. Full Load
+## 5.2. Full Load và điều kiện công bố dữ liệu
 
-Package Full Load chuẩn bị bảng đích, lần lượt nạp airlines, airports, planes, weather và flights, rồi đối chiếu số dòng và ghi kết quả. Các Data Flow gồm Flat File Source, xử lý NULL bằng Derived Column, Data Conversion, Row Count và OLE DB Destination. Nhánh lỗi chuyển kiểu được thiết kế để lưu dữ liệu lỗi vào `meta.ingest_error`.
+![Hình 5.1. Control Flow của 01_FullLoad.dtsx trong Visual Studio.](tv1_full_load.png)
 
-| Nguồn | Đích | Số dòng kiểm chứng |
-|---|---|---:|
-| nyc_airlines.csv | staging.airlines | 16 |
-| nyc_airports.csv | staging.airports | 1.458 |
-| nyc_planes.csv | staging.planes | 3.322 |
-| nyc_weather.csv | staging.weather | 26.115 |
-| nyc_flights.csv | staging.flights | 336.776 |
+Mỗi tác vụ Prepare làm trống bảng đệm tương ứng trong nhóm `staging.*_full`. Năm tác vụ Load ghi vào vùng đệm để các bảng mà dbt đang đọc vẫn giữ dữ liệu của lần công bố trước. Quality Audit kiểm tra bản vừa nạp. Quality Gate chỉ cho đi tiếp khi cả năm bảng đạt yêu cầu về số dòng, khóa không rỗng và khóa duy nhất, tổng cộng 15 điều kiện bắt buộc.
 
-Tổng cộng 367.687 dòng. Kết quả lấy từ truy vấn database thật tại `evidence/sql_handoff.json`; không suy ra chỉ từ số dòng CSV.
+Nếu vi phạm, nhánh Reject Full Load ghi nhận lỗi và dừng gói. Nếu đạt, File System Task chuẩn bị thư mục, Data Profiling Task thống kê dữ liệu và XML Task dùng XSLT để rút gọn kết quả. Chẳng hạn, 3.299 trong 3.322 máy bay thiếu tốc độ (99,31%). Vì vậy nhóm giữ NULL để người phân tích biết mức độ thiếu của thuộc tính này.
 
-Chuỗi `NA` được đổi thành SQL NULL. Độ trễ thiếu không được điền bằng 0 vì sẽ thay đổi ý nghĩa thống kê. Cột năm chế tạo máy bay được đổi tên từ `year` sang `manufacture_year`. HHMM 2400 và giá trị gió bất thường được giữ ở staging để xử lý có truy vết ở bước sau. `time_hour` biểu diễn UTC, còn các trường lịch nguồn giữ giờ địa phương New York; không áp dụng phép cộng/trừ giờ cố định thay cho xử lý timezone/DST.
+Tác vụ Publish and Log Success thay năm bảng chính, ghi mã băm và nhật ký thành công trong cùng một giao dịch. Nếu bước ghi cuối cùng lỗi, SQL Server hoàn tác cả giao dịch. Tệp XML có thể đã được tạo trước thời điểm đó, nên nhóm xác nhận thành công bằng sự kiện END trong nhật ký. Full Load giữ nguyên mốc tiến độ của Incremental Load.
 
-Lượt chạy kiểm chứng cuối của Full Load trả `DTSER_SUCCESS (0)`. Mapping year_num/month_num/day_num đã sửa; lượt kiểm chứng mới nhất không có warning.
+## 5.3. Incremental Load cho năm bảng
 
-## 5.3. Incremental Load theo tháng
+![Hình 5.2. Năm tác vụ Load trong vòng lặp Load Remaining Months.](tv1_incremental_load.png)
 
-Incremental xử lý weather và flights theo tháng của năm 2013. `Read Next Month` đọc checkpoint; vòng lặp chuẩn bị tháng, nạp weather trước flights vào hai bảng đệm, sau đó gọi Commit Batch. Khoảng batch dùng dạng nửa mở `[batch_start, batch_end_exclusive)` để tránh trùng biên tháng.
+Ở vòng đầu, SSIS kiểm tra riêng airlines theo `carrier`, airports theo `faa` và planes theo `tailnum`. Nếu mã băm và số dòng khớp, gói bỏ qua danh mục đó. Nếu có thay đổi, gói thêm khóa mới và cập nhật thuộc tính khác biệt. Ba danh mục không có tháng nghiệp vụ nên chỉ cần xét một lần trong mỗi lượt chạy.
 
-`meta.usp_begin_incremental` tạo run_id và ghi START. `meta.usp_commit_incremental` so sánh buffer với `meta.batch_control`, kiểm tra tháng và khóa trùng, chèn các khóa chưa tồn tại rồi cập nhật cả hai watermark trong một transaction. Khi lỗi, transaction rollback và ghi ERROR; không tiến LSET. Chạy lại batch đã có không chèn thêm và không làm giảm checkpoint.
+Với flights và weather, Read Next Month chọn các tháng còn thiếu hoặc đã thay đổi trong phạm vi `ThroughMonth`. SSIS đối chiếu mã băm và số dòng của từng tháng. Khi một trong hai nguồn thay đổi, gói xử lý lại cặp dữ liệu của tháng đó. Commit Batch ghi hai bảng, mã băm và tiến độ trong cùng giao dịch.
 
-| Tháng | Weather | Flights |
-|---|---:|---:|
-| 1 | 2.226 | 27.004 |
-| 2 | 2.010 | 24.951 |
-| 3 | 2.227 | 28.834 |
-| 4 | 2.159 | 28.330 |
-| 5 | 2.232 | 28.796 |
-| 6 | 2.160 | 28.243 |
-| 7 | 2.228 | 29.425 |
-| 8 | 2.217 | 29.327 |
-| 9 | 2.159 | 27.574 |
-| 10 | 2.212 | 28.889 |
-| 11 | 2.141 | 27.268 |
-| 12 | 2.144 | 28.135 |
-| Tổng | 26.115 | 336.776 |
+**Bảng 5.1. Kết quả nạp hai đợt trên cơ sở dữ liệu thử ban đầu trống**
 
-Đủ 12 tháng có số dòng thực tế bằng kỳ vọng. Hai checkpoint kết thúc ở `2014-01-01`; khi đã hoàn tất năm, package trả tháng 13 và không thực hiện thêm batch. Lượt kiểm chứng cuối thành công là no-op tại checkpoint này, không được mô tả là vừa nạp mới 12 tháng. Bằng chứng nạp mới 12 tháng nằm trong ledger sau DEMO_RESET và truy vấn `07_validate_incremental_demo.sql`.
+| Phạm vi đã nạp | Chuyến bay lũy kế | Thời tiết lũy kế | Mốc LSET |
+| --- | ---: | ---: | --- |
+| Tháng 1–6 | 166.158 | 13.014 | 01/07/2013 |
+| Tháng 1–12 | 336.776 | 26.115 | 01/01/2014 |
 
-Suite lỗi v2 còn thực hiện retry nạp mới đủ 12 tháng trên DB clone. Lượt nạp thực này có warning 0x80047076 cho ba output year_num/month_num/day_num chưa dùng ở Incremental flights; dữ liệu vẫn khớp snapshot. Lượt no-op không phát warning nên không được suy ra mọi lượt Incremental đều không warning. Cảnh báo mapping này chưa được sửa XML trong suite.
+LSET đánh dấu biên kết thúc của phần đã nạp thành công. CET là biên đang xét. Khi tháng 6 hoàn tất, lần kế tiếp bắt đầu từ tháng 7. Nếu một tháng cũ được sửa sau khi đã nạp đủ năm, gói xử lý lại tháng đó và giữ mốc 01/01/2014.
 
-## 5.4. Kiểm tra trước, trong và sau nạp
+## 5.4. Kiểm tra dữ liệu và đối chiếu hai cách nạp
 
-Trước nạp, kiểm tra tồn tại nguồn, cấu trúc CSV và cấu hình connection; số dòng và SHA-256 được lưu trong `evidence/config_audit.json`. Trong nạp, Data Conversion kiểm tra kiểu, Row Count theo dõi số dòng, batch controls kiểm tra số dòng từng tháng. Sau nạp, đối chiếu tổng, khóa trùng, snapshot và quy tắc chất lượng.
+Ngày 12/12/2026, nhóm kiểm tra hai gói SSIS trên SQL Server bằng bộ CSV năm 2013. Bảng 5.2 trình bày số dòng trong năm bảng sau khi nạp đủ năm. Cột khóa cho biết cách nhận diện một bản ghi khi kiểm tra trùng hoặc cập nhật dữ liệu.
 
-Audit v2 trong `sql/12_quality_audit_v2.sql` đã chuẩn hóa đúng mã/ngưỡng R1–R5 ở outline, tách tổng dòng và NULL profile thành P1/P2. Log V1 được giữ nguyên để truy vết. Full Load có task Quality Audit tự gọi cùng procedure `meta.usp_quality_audit` trước Log Success.
+**Bảng 5.2. Số dòng và khóa tự nhiên của từng bảng staging**
 
-| Nhóm | Nội dung | Kết quả kiểm chứng |
-|---|---|---|
-| R1 | NULL khóa tự nhiên đủ 5 bảng | 5 PASS |
-| R2 | Khóa trùng đủ 5 bảng | 5 PASS |
-| R3 | Lịch flights/weather, HHMM, lịch bay, độ ẩm/hướng gió | 6 PASS |
-| R4 | Gió >200 mph đúng outline | 1 WARN |
-| R5 | Tailnum NULL, máy bay/destination/weather thiếu, carrier/origin | 2 PASS, 4 WARN |
-| P1 | Tổng dòng snapshot nguồn | 5 PASS |
-| P2 | NULL/NA profile bổ sung | 7 PASS |
+| Bảng | Khóa tự nhiên | Số dòng |
+| --- | --- | ---: |
+| airlines | carrier | 16 |
+| airports | faa | 1.458 |
+| planes | tailnum | 3.322 |
+| weather | origin, time_hour | 26.115 |
+| flights | year, month, day, carrier, flight, origin, sched_dep_time | 336.776 |
+| Tổng | Năm bảng | 367.687 |
 
-Tổng: 35 phép kiểm tra, 30 PASS, 5 WARN, 0 FAIL. Audit ghi 7 event VALIDATION (R1–R5, P1–P2); JSON có audit_version=2.0. Trạng thái SUCCEEDED biểu thị audit thực thi được; chất lượng từng phép kiểm tra đọc trong checks/result. V1 lưu tại evidence/history và log cũ.
+Nhóm so sánh flights và weather sau hai đợt nạp với bản chụp Full Load. Với mỗi bảng, phép `EXCEPT` được thực hiện theo cả hai chiều để tìm dòng thiếu hoặc dòng thừa. Cả bốn phép so sánh đều trả về 0 dòng. Truy vấn nhóm theo khóa cũng không phát hiện khóa trùng ở hai bảng.
 
-| Ngoại lệ/thiếu liên kết | Số dòng | Quyết định tại staging |
-|---|---:|---|
-| wind_speed >200 mph | 1 | Ngưỡng theo outline; giữ ở staging, TV2/dbt từ chối khỏi DW |
-| tailnum NULL | 2.512 | Giữ chuyến, ghi đúng R5 |
-| Chuyến bay không ghép được weather theo origin + time_hour | 1.556 | Giữ chuyến bay; TV2/TV3 công bố độ phủ khi phân tích thời tiết |
-| tailnum có giá trị nhưng không tra được planes | 50.094 | Giữ mã gốc; dùng Unknown ở DW theo thiết kế TV2 |
-| Destination không tra được airports | 7.602 | Giữ chuyến bay và mã gốc; xử lý dimension thiếu ở DW |
+## 5.5. Kiểm thử lỗi và khả năng chạy lại
 
-NULL tiêu biểu được kiểm chứng: manufacture_year 70; plane speed 3.299; dep_delay 8.255; arr_delay 9.430; tailnum 2.512; pressure 2.729; wind_gust 20.778. Đây là thiếu dữ liệu nguồn được giữ lại, không phải dòng bị reject do lỗi ép kiểu.
+Nhóm thay đổi từng bản sao CSV trên cơ sở dữ liệu thử và theo dõi cả dữ liệu đã công bố lẫn nhật ký. Ca trùng mã hãng giữ nguyên số dòng để kiểm tra xem Quality Gate có phát hiện được lỗi mà phép đếm bỏ sót hay không.
 
-## 5.5. Logging, lỗi và khả năng chạy lại
+**Bảng 5.3. Kết quả thử lỗi và khôi phục**
 
-`meta.package`, `meta.data_flow`, `meta.status`, `meta.event_type`, `meta.event_log` lưu package/flow, START/END/ERROR/VALIDATION, số dòng và run_id. `meta.ingest_error` lưu source_file, raw_payload, mã lỗi và ErrorColumn; ErrorColumn là lineage ID của SSIS, không tự diễn giải thành số thứ tự cột CSV. `error_at_utc` dùng default của SQL nên Destination có thể để unmapped nếu default còn tồn tại.
+| Tình huống | Kết quả quan sát |
+| --- | --- |
+| Đổi tên cột carrier thành airline | Gói từ chối cấu trúc tệp trước khi nạp. |
+| Đổi mã 9E thành AA | Tệp vẫn có 16 dòng nhưng chỉ còn 15 mã khác nhau. Quality Gate chặn công bố. Bảng chính vẫn có 16 mã. |
+| Gây lỗi khi ghi bảng thứ năm | SQL Server hoàn tác cả giao dịch. Dữ liệu đã thay thử ở bảng hãng và thời tiết không xuất hiện ở bảng chính. |
+| Đặt nhiệt độ thành BAD_TEMP | Dòng sai kiểu được ghi vào meta.ingest_error. Lô thiếu dòng bị từ chối và LSET giữ nguyên. |
+| Khôi phục tệp sạch và chạy lại | Gói nạp đủ 12 tháng. Lần kế tiếp ghi SKIP khi dữ liệu và số dòng đều khớp. |
 
-Trong kiểm thử trước đó, Commit Batch đã từ chối buffer flights chứa cả năm thay vì đúng tháng; sau khi sửa nhánh Conditional Split, số dòng tháng khớp và commit thành công. Bảng đích sau Incremental có 0 nhóm khóa trùng. Bốn phép so sánh `EXCEPT` hai chiều giữa weather/flights đích và snapshot Full Load đều có 0 dòng khác biệt.
+Khi xử lý sự cố, nhóm dùng `run_id` để tìm sự kiện ERROR và đọc dòng nguồn trong `meta.ingest_error` nếu lỗi xảy ra lúc chuyển kiểu. Sau khi sửa tệp, gói tiếp tục từ mốc thành công gần nhất. CET có thể phản ánh lần thử bị lỗi nên không dùng riêng CET để kết luận đã nạp xong.
 
-Package Incremental có OnError gọi `meta.usp_log_incremental_error`. Kiểm thử trên clone bằng package SSIS thật đã xác nhận: một ô temp sai kiểu được ghi ingest_error, Commit từ chối buffer thiếu và giữ LSET; ô temp quá dài làm nguồn thất bại trước Commit, OnError ghi đúng một event ERROR. Sau khi dùng lại CSV sạch, retry nạp mới đủ 12 tháng; chạy tiếp no-op, không trùng và bốn EXCEPT đều bằng 0. CSV/package gốc và dữ liệu/checkpoint DB chính không đổi trong suite. Xem docs/KIEM_THU_LOI_VA_AUDIT_V2.md và evidence/latest_fault_test.json.
+## 5.6. Metadata và nhật ký kiểm tra chất lượng
 
-Data Conversion của Incremental weather đã đặt RedirectRow cho lỗi và truncation của 14 output. Weather Error Details dùng FailComponent cho lỗi nội bộ; nhánh ghi lỗi đã được kiểm chứng bằng nguồn lỗi thử riêng. LSET không tiến khi thất bại; CET có thể giữ biên tháng đang thử, không được diễn giải là checkpoint thành công đã tiến. Lượt dữ liệu sạch không còn warning.
+Bảng `meta.data_flow` lưu tiến độ từng luồng. Bảng `meta.file_registry` lưu 27 mã băm sau khi nạp đủ năm, gồm ba danh mục và 24 tệp tháng của hai bảng nghiệp vụ. Bảng `meta.event_log` liên kết từng lượt chạy với kết quả kiểm tra, số dòng và trạng thái qua `run_id`.
 
-## 5.6. Audit phía SSIS và hợp đồng metadata
+**Bảng 5.4. Kiểm chứng việc cập nhật dữ liệu lịch sử qua nhật ký SSIS**
 
-SQL setup cài metadata của TV4 và seed quy tắc trước khi cài `meta.usp_quality_audit`. Mỗi lượt audit ghi 7 event `VALIDATION` với `event_category = 'DQ'`. Các nhóm R1–R5 liên kết với `meta.dq_rule` qua `rule_key` của phiên bản còn mở. P1/P2 dùng khóa `NULL`.
+| Thao tác trên bản sao CSV | Tháng được chọn | Kết quả trong nhật ký |
+| --- | --- | --- |
+| Sửa độ trễ chuyến UA 1545 ngày 01/01 từ 2 lên 45 phút | Tháng 1 | Đọc 27.004 chuyến, sửa 1 dòng, giữ nguyên 27.003 dòng, thêm 0 dòng. |
+| Sửa dữ liệu tháng 1 và tháng 12 | Tháng 1 và 12 | Mặt nạ 100000000001. Mười tháng ở giữa được bỏ qua. |
+| Chạy lại khi nguồn không đổi | Không có | SKIP với mặt nạ 000000000000. |
 
-Audit R4 đọc khóa và ngưỡng gió từ cùng phiên bản luật đang hoạt động, ghi ngưỡng đã dùng (`threshold_mph`) và số dòng vượt ngưỡng (`observed`) vào log. Trên `NYCFlightsBI_MetaTest2`, cùng bộ dữ liệu cho 1 dòng vượt 200 mph và 5 dòng vượt 40 mph. File `sql/demo_r4_threshold.sql` chạy hai lượt trong một giao dịch rồi rollback. Nếu thiếu luật đang hoạt động hoặc ngưỡng không hợp lệ, procedure báo lỗi cấu hình.
+Mỗi vị trí trong mặt nạ ứng với một tháng từ trái sang phải, bắt đầu từ tháng 1. Giá trị 1 nghĩa là tháng đó cần xử lý. Ở phép thử đầu tiên, khóa chuyến bay giữ nguyên nên SSIS sửa đúng giá trị `dep_delay` mà không tạo thêm chuyến. Cách này phát hiện chỉnh sửa trên bản chụp CSV, nhưng chưa tự xóa bản ghi khi khóa biến mất khỏi nguồn.
 
-Trên bản restore `NYCFlightsBI_MetaTest2`, kiểm tra metadata đạt 19/19. Đối chiếu trước/sau cho thấy 168 dòng log cũ và trạng thái các luồng khớp nhau. Gọi procedure trực tiếp trên DB thử và `NYCFlightsBI` đều trả đúng 7 dòng log với khóa như trên. Hai lượt kiểm tra audit được rollback sau khi đọc kết quả.
+**Kết quả kiểm tra chất lượng**
 
-`meta.batch_control` điều khiển phạm vi và số dòng dự kiến của từng batch Incremental. `meta.ingest_error` lưu lỗi chuyển đổi trong lúc nạp CSV. TV2 dùng `meta.dq_reject` cho các dòng vi phạm luật bị loại tại dbt. TV4 phụ trách nạp danh mục bảng/cột và `data_mapping`.
+Thủ tục `meta.usp_quality_audit` ghi bảy sự kiện VALIDATION cho các nhóm R1–R5 và P1–P2. Năm nhóm R liên kết với phiên bản luật đang hoạt động trong `meta.dq_rule` qua `rule_key`. Trên bộ CSV gốc, 35 phép kiểm tra cho kết quả 30 đạt, 5 cảnh báo và 0 thất bại.
 
-## Bằng chứng và điều kiện nghiệm thu
+Ngưỡng gió R4 mặc định là 200 mph. Khi hạ xuống 40 mph trong một giao dịch thử, số quan trắc vượt ngưỡng tăng từ 1 lên 5. Nhóm hoàn tác giao dịch để khôi phục cấu hình. Bốn cảnh báo R5 còn lại ghi nhận 1.556 chuyến thiếu quan trắc thời tiết, 2.512 chuyến thiếu số đăng ký, 50.094 chuyến có số đăng ký không tra được trong planes và 7.602 chuyến có sân bay đến không tra được trong airports. Các chuyến này được giữ lại ở staging.
 
-- `evidence/runs/latest_run.json` và các log được tham chiếu: exit code cả hai package.
-- `evidence/sql_handoff.json`: row counts, checkpoint, 12 tháng, snapshot, schema và lịch sử log.
-- `evidence/incremental_validation.txt`: kết quả truy vấn đối chiếu demo.
-- `evidence/quality_audit.json`: audit v2, 35 phép kiểm tra, WARN có số dòng.
-- `evidence/latest_fault_test.json`: trỏ đến kết quả, log và bằng chứng SQL của suite 12 kiểm tra trên clone.
-- `evidence/config_audit.json`: kiểm kê CSV, SHA-256 và cấu hình package đọc từ file đã lưu.
-- Ảnh `evidence/06_incremental_noop_success.png`: lần chạy Incremental đã hoàn tất năm; không thay thế ảnh 12 batch.
+**Vận hành theo lịch**
 
-Cần bổ sung ảnh Control Flow/Data Flow rõ toàn bộ và chạy lại từ setup trên máy thành viên để TV2 review. Audit R1–R5 đã được đối chiếu với metadata của TV4. Các bài thử lỗi weather/OnError/retry đã có bằng chứng.
+Windows Task Scheduler có thể gọi `run_incremental_etl.ps1` để nạp theo lịch. Khi chạy thử tập lệnh trên cơ sở dữ liệu đã đủ năm, tiến trình trả mã 0 và nhật ký ghi SKIP. Phép thử này kiểm chứng tập lệnh nạp SSIS. Các bước dựng kho bằng dbt và làm mới Power BI được thực hiện riêng.
