@@ -1,8 +1,13 @@
 param(
     [ValidateSet('Full','Incremental','All')][string]$Mode = 'All',
-    [string]$DtexecPath = 'C:\Program Files\Microsoft SQL Server\170\DTS\Binn\DTExec.exe'
+    [string]$DtexecPath = 'C:\Program Files\Microsoft SQL Server\170\DTS\Binn\DTExec.exe',
+    [ValidateNotNullOrEmpty()][string]$Server,
+    [ValidatePattern('^[A-Za-z0-9_]+$')][string]$Database = 'NYCFlightsBI'
 )
 $ErrorActionPreference = 'Stop'
+if ($PSBoundParameters.ContainsKey('Database') -and !$Server) {
+    throw 'Specify -Server when overriding -Database.'
+}
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $packageRoot = Join-Path $projectRoot 'ssis\NYCFlights_ETL\NYCFlights_ETL'
 $logRoot = Join-Path $projectRoot 'evidence\runs'
@@ -19,7 +24,21 @@ foreach ($packageName in $packages) {
     $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
     $logPath = Join-Path $logRoot "$stamp-$packageName.log"
     $startedAt = (Get-Date).ToUniversalTime().ToString('o')
-    & $DtexecPath /FILE $packagePath /REPORTING EW 2>&1 | Tee-Object -FilePath $logPath
+    $packageArgs = @('/FILE', $packagePath, '/REPORTING', 'EW',
+        '/SET', "\Package.Variables[User::ProjectRoot].Properties[Value];$projectRoot",
+        '/SET', "\Package.Variables[User::ReferenceDataRoot].Properties[Value];$projectRoot\data")
+    if ($packageName -eq '01_FullLoad.dtsx') {
+        $packageArgs += @('/SET', "\Package.Variables[User::ProfileOutputDirectory].Properties[Value];$projectRoot\logs\profiling")
+    }
+    if ($Server) {
+        $connection = "Data Source=$Server;Initial Catalog=$Database;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;"
+        $packageArgs += @('/CONNECTION', "CM_NYCFlightsBI;$connection")
+        if ($packageName -eq '02_IncrementalLoad.dtsx') {
+            $packageArgs += @('/CONNECTION', "CM_NYCFlightsBI 1;$connection")
+        }
+        Write-Host "Running $packageName on $Server / $Database"
+    }
+    & $DtexecPath @packageArgs 2>&1 | Tee-Object -FilePath $logPath
     $nativeExitCode = $LASTEXITCODE
     $results += [pscustomobject]@{
         package = $packageName

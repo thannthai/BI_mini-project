@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -41,7 +42,7 @@ def sql(statement,database='master'):
     global sequence
     sequence+=1
     path=work/f'query_{sequence:03d}.sql'
-    path.write_text('SET NOCOUNT ON;\n'+statement,encoding='utf-8')
+    path.write_text('SET NOCOUNT ON;\nGO\n'+statement,encoding='utf-8')
     command=[args.sqlcmd,'-S',args.server,'-E','-C','-b','-f','65001','-y','0','-w','65535',
              '-d',database,'-i',str(path)]
     run=subprocess.run(command,capture_output=True,timeout=180)
@@ -94,7 +95,9 @@ try:
     script=(ROOT/'sql'/'12_quality_audit_v2.sql').read_text(encoding='utf-8-sig')
     assert script.count('USE NYCFlightsBI;')==1
     sql(script.replace('USE NYCFlightsBI;',f'USE [{DB}];'))
-    sql((ROOT/'sql'/'22_sync_reference_data.sql').read_text(encoding='utf-8-sig'),DB)
+    for filename in ['25_etl_source_control.sql','04_incremental_procedures.sql','22_sync_reference_data.sql']:
+        ddl = (ROOT/'sql'/filename).read_text(encoding='utf-8-sig')
+        sql(ddl.replace('USE NYCFlightsBI;', f'USE [{DB}];'),DB)
     record('isolated_clone_created',source='NYCFlightsBI',target=DB)
 
     def audit(mutation=''):
@@ -159,14 +162,18 @@ try:
     assert len(sql_managers)==2,sql_managers
     connection=f'Data Source={args.server};Initial Catalog={DB};Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;'
 
+    test_data = work/'data'
+    test_data.mkdir()
+    for filename in ('airlines','airports','planes','flights'):
+        shutil.copyfile(ROOT/'data'/f'nyc_{filename}.csv',test_data/f'nyc_{filename}.csv')
+
     def execute(name,weather_path,validate=False):
+        shutil.copyfile(weather_path,test_data/'nyc_weather.csv')
         command=[args.dtexec,'/FILE',str(package),'/REPORTING','EW',
-                 '/SET',rf'\Package.Variables[User::ReferenceDataRoot].Properties[Value];{ROOT / "data"}']
+                 '/SET',rf'\Package.Variables[User::ProjectRoot].Properties[Value];{ROOT}',
+                 '/SET',rf'\Package.Variables[User::ReferenceDataRoot].Properties[Value];{test_data}']
         for manager in sql_managers:
             command+=['/CONNECTION',manager+';'+connection]
-        for manager,filename in [('FF_Airlines','airlines'),('FF_Airports','airports'),('FF_Planes','planes'),('FF_Flights','flights'),('FF_Weather','weather')]:
-            path=weather_path if filename=='weather' else ROOT/'data'/f'nyc_{filename}.csv'
-            command+=['/CONNECTION',manager+';'+str(path)]
         if validate:
             command+=['/VALIDATE']
         run=subprocess.run(command,capture_output=True,timeout=240)

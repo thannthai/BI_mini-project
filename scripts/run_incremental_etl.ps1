@@ -43,16 +43,12 @@ try {
 
     $sqlConnection = "Data Source=$Server;Initial Catalog=$Database;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;"
     $packageArgs = @('/FILE', $package, '/REPORTING', 'EW',
+        '/SET', "\Package.Variables[User::ProjectRoot].Properties[Value];$project",
         '/SET', "\Package.Variables[User::ReferenceDataRoot].Properties[Value];$DataRoot",
         '/SET', "\Package.Variables[User::ThroughMonth].Properties[Value];$ThroughMonth")
     foreach ($manager in @('CM_NYCFlightsBI', 'CM_NYCFlightsBI 1')) {
         $packageArgs += @('/CONNECTION', "$manager;$sqlConnection")
     }
-    foreach ($manager in $files.Keys) {
-        $csvPath = Join-Path $DataRoot $files[$manager]
-        $packageArgs += @('/CONNECTION', "$manager;$csvPath")
-    }
-
     Write-RunLog "Run SSIS: synchronize three reference tables, then load weather and flights through month $ThroughMonth"
     & $DtexecPath @packageArgs | ForEach-Object { Write-RunLog $_ }
     if ($LASTEXITCODE -ne 0) { throw "Incremental SSIS package failed (DTExec: $LASTEXITCODE)." }

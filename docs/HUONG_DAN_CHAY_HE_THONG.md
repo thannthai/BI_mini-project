@@ -67,34 +67,36 @@ Mở PowerShell tại thư mục gốc, thay `.\BI_LAB` bằng instance SQL Serv
 .\scripts\setup_db.ps1 -Server '.\BI_LAB' -SqlcmdPath 'C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\SQLCMD.EXE'
 ```
 
-Bỏ `-SqlcmdPath` nếu `sqlcmd` đã nằm trong PATH. Script chạy lần lượt `sql/01`, `03`, `04`, `09`, `17`, `18`, `12`, `22` (staging và metadata nền, bảng đệm batch, procedure Incremental và ghi lỗi, metadata mở rộng và quy tắc R1 đến R5, procedure audit, đồng bộ bảng danh mục). Có thể mở từng file trong SSMS và chạy theo đúng thứ tự đó.
+Bỏ `-SqlcmdPath` nếu `sqlcmd` đã nằm trong PATH. Script chạy lần lượt `sql/01`, `03`, `09`, `17`, `18`, `12`, `25`, `04`, `22` (staging và metadata nền, bảng đệm batch, procedure Incremental và ghi lỗi, metadata mở rộng và quy tắc R1 đến R5, procedure audit, đồng bộ bảng danh mục). Có thể mở từng file trong SSMS và chạy theo đúng thứ tự đó.
 
 **Kết quả mong đợi:** database `NYCFlightsBI` có các schema `staging`, `dw`, `meta`; chạy `sql/21_check_meta_extension.sql` không báo lỗi. Chi tiết: `HUONG_DAN_SETUP_VA_CHAY.md`, mục 2.
 
 ### Bước 2. SSIS nạp CSV vào staging
 
-1. Mở `ssis/NYCFlights_ETL/NYCFlights_ETL.slnx` bằng Visual Studio (nếu không nhận `.slnx`, mở file `.dtproj`).
-2. Trong từng package (`01_FullLoad.dtsx`, `02_IncrementalLoad.dtsx`), đổi **cả hai** Connection Manager SQL (`CM_NYCFlightsBI`, và `CM_NYCFlightsBI1` nếu có) về instance của bạn và database `NYCFlightsBI`; đổi từng Flat File Connection Manager về đường dẫn CSV trên máy bạn (gói đang lưu đường dẫn tuyệt đối của máy tác giả). **Save All**, không sửa tay tệp `.dtsx`.
-3. Nạp đầy đủ:
+Sau khi chạy lại setup ở bước 1, chọn lệnh phù hợp. Đổi tên instance mẫu thành tên trên máy bạn. Các lệnh PowerShell tự truyền đường dẫn và kết nối cho SSIS.
+
+**Máy mới cần dữ liệu cả năm** chạy Full Load. Lượt thành công thay cả năm bảng staging.
 
 ```powershell
-.\scripts\run_tv1.ps1 -Mode Full
+.\scripts\run_tv1.ps1 -Mode Full -Server '.\BI_LAB'
 ```
 
-4. Nạp tăng dần theo tháng (tiếp tục từ mốc LSET hiện tại; thời tiết nạp trước chuyến bay):
+**Máy đã nạp dữ liệu** chạy Incremental để cập nhật các tháng còn thiếu hoặc thay đổi. Lần đầu sau nâng cấp có thể xử lý lại các tháng đã nạp để lưu SHA-256.
 
 ```powershell
-.\scripts\run_tv1.ps1 -Mode Incremental
+.\scripts\run_incremental_etl.ps1 -Server '.\BI_LAB' -ThroughMonth 12
 ```
 
-5. Kiểm tra: chạy `sql/02_check_staging.sql`, rồi audit chất lượng:
+Nếu chạy trực tiếp trong Visual Studio, xem [hướng dẫn cấu hình SSIS](../HUONG_DAN_SETUP_VA_CHAY.md#3-cấu-hình-ssis-trên-máy-mới).
+
+Trong SSMS, chọn `NYCFlightsBI` và chạy [truy vấn kiểm tra ETL](../sql/demo_etl_smart_load.sql). Khi đã nạp đủ năm, có thể chạy thêm audit chất lượng.
 
 ```sql
 USE NYCFlightsBI;
 EXEC meta.usp_quality_audit @PackageName = '01_FullLoad.dtsx', @EmitJson = 1;
 ```
 
-**Kết quả mong đợi:** `staging.airlines` 16 dòng, `airports` 1.458, `planes` 3.322, `weather` 26.115, `flights` 336.776; exit code của package là 0 (log ở `evidence/runs`, `latest_run.json`); audit R1 đến R5 cùng P1, P2 ghi 7 sự kiện vào `meta.event_log`. Sau tháng 12, mốc LSET/CET là `2014-01-01` và lượt Incremental tiếp theo chạy thành công mà không nạp thêm (đó không phải lỗi). Muốn chứng minh nạp đủ 12 tháng thì làm theo quy trình demo ở `HUONG_DAN_SETUP_VA_CHAY.md`, mục 6 (chỉ trên database demo riêng, không chạy `sql/06` trên database đang dùng).
+**Kết quả mong đợi:** `staging.airlines` 16 dòng, `airports` 1.458, `planes` 3.322, `weather` 26.115, `flights` 336.776; exit code của package là 0 (log Full ở `evidence/runs/latest_run.json`, log Incremental qua runner riêng ở `logs/incremental/NYCFlightsBI/latest.json`); audit R1 đến R5 cùng P1, P2 ghi 7 sự kiện vào `meta.event_log`. Sau tháng 12, mốc LSET/CET là `2014-01-01` và lượt Incremental tiếp theo chạy thành công mà không nạp thêm (đó không phải lỗi). Muốn chứng minh nạp đủ 12 tháng thì làm theo quy trình demo ở `HUONG_DAN_SETUP_VA_CHAY.md`, mục 6 (chỉ trên database demo riêng, không chạy `sql/06` trên database đang dùng).
 
 Có thể đặt lịch chạy Incremental hằng ngày bằng `.\scripts\register_incremental_schedule.ps1 -At '07:00'` (xem mục 4 của hướng dẫn TV1).
 
@@ -207,7 +209,7 @@ PYTHONPATH=. .venv/bin/python scripts/dung_chuong_10.py    # đọc kết quả 
 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |
 |---|---|---|
-| Package SSIS báo lỗi kết nối hoặc không tìm thấy CSV | Connection Manager còn trỏ máy tác giả | Đổi **cả hai** SQL Connection Manager và từng Flat File Connection Manager (bước 2); Save All |
+| Package SSIS báo lỗi kết nối hoặc không tìm thấy CSV | Connection Manager còn trỏ máy tác giả | Đổi **cả hai** SQL Connection Manager và các biến đường dẫn (bước 2); Save All |
 | SSIS: `OLE DB Destination` đỏ | Sai mapping cột | Xem Error List và Mappings; ở Load flights, map `year_num`, `month_num`, `day_num` vào `year`, `month`, `day` |
 | SSIS: login timeout hoặc `0xC000F427` khi chạy bằng `DTExec` trên SQL Server Express | Lỗi kết nối hoặc runtime của máy thử | Kiểm tra lại kết nối trước khi chạy; chạy bằng Execute Package trong Visual Studio; nếu `DTExec` ở đường dẫn khác, truyền `-DtexecPath` |
 | Incremental xanh nhưng không thêm dòng | Mốc LSET đã là `2014-01-01` (đã xong năm 2013) | Bình thường; muốn nạp lại thì dùng database demo riêng (hướng dẫn TV1, mục 6) |

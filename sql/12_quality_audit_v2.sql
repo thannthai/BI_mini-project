@@ -6,10 +6,57 @@
 */
 USE NYCFlightsBI;
 GO
+-- Route the same audit rules to the published snapshot or the candidate rows.
+IF OBJECT_ID('staging.airlines_full','U') IS NULL
+    SELECT TOP (0) * INTO staging.airlines_full FROM staging.airlines;
+GO
+CREATE OR ALTER FUNCTION meta.audit_airlines(@UseBuffer bit)
+RETURNS TABLE AS RETURN (
+    SELECT * FROM staging.airlines WHERE @UseBuffer=0
+    UNION ALL SELECT * FROM staging.airlines_full WHERE @UseBuffer=1
+);
+GO
+IF OBJECT_ID('staging.airports_full','U') IS NULL
+    SELECT TOP (0) * INTO staging.airports_full FROM staging.airports;
+GO
+CREATE OR ALTER FUNCTION meta.audit_airports(@UseBuffer bit)
+RETURNS TABLE AS RETURN (
+    SELECT * FROM staging.airports WHERE @UseBuffer=0
+    UNION ALL SELECT * FROM staging.airports_full WHERE @UseBuffer=1
+);
+GO
+IF OBJECT_ID('staging.planes_full','U') IS NULL
+    SELECT TOP (0) * INTO staging.planes_full FROM staging.planes;
+GO
+CREATE OR ALTER FUNCTION meta.audit_planes(@UseBuffer bit)
+RETURNS TABLE AS RETURN (
+    SELECT * FROM staging.planes WHERE @UseBuffer=0
+    UNION ALL SELECT * FROM staging.planes_full WHERE @UseBuffer=1
+);
+GO
+IF OBJECT_ID('staging.weather_full','U') IS NULL
+    SELECT TOP (0) * INTO staging.weather_full FROM staging.weather;
+GO
+CREATE OR ALTER FUNCTION meta.audit_weather(@UseBuffer bit)
+RETURNS TABLE AS RETURN (
+    SELECT * FROM staging.weather WHERE @UseBuffer=0
+    UNION ALL SELECT * FROM staging.weather_full WHERE @UseBuffer=1
+);
+GO
+IF OBJECT_ID('staging.flights_full','U') IS NULL
+    SELECT TOP (0) * INTO staging.flights_full FROM staging.flights;
+GO
+CREATE OR ALTER FUNCTION meta.audit_flights(@UseBuffer bit)
+RETURNS TABLE AS RETURN (
+    SELECT * FROM staging.flights WHERE @UseBuffer=0
+    UNION ALL SELECT * FROM staging.flights_full WHERE @UseBuffer=1
+);
+GO
 CREATE OR ALTER PROCEDURE meta.usp_quality_audit
     @PackageName VARCHAR(150)='01_FullLoad.dtsx',
     @RunIdText VARCHAR(36)=NULL,
-    @EmitJson BIT=0
+    @EmitJson BIT=0,
+    @UseBuffer BIT=0
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -37,90 +84,90 @@ BEGIN
 
     -- R1: số dòng có ít nhất một thành phần khóa tự nhiên NULL.
     INSERT INTO @Q
-    SELECT 'R1','null_key_airlines',COUNT_BIG(*),0,'PASS',N'Khóa carrier' FROM staging.airlines WHERE carrier IS NULL
-    UNION ALL SELECT 'R1','null_key_airports',COUNT_BIG(*),0,'PASS',N'Khóa faa' FROM staging.airports WHERE faa IS NULL
-    UNION ALL SELECT 'R1','null_key_planes',COUNT_BIG(*),0,'PASS',N'Khóa tailnum' FROM staging.planes WHERE tailnum IS NULL
+    SELECT 'R1','null_key_airlines',COUNT_BIG(*),0,'PASS',N'Khóa carrier' FROM meta.audit_airlines(@UseBuffer) WHERE carrier IS NULL
+    UNION ALL SELECT 'R1','null_key_airports',COUNT_BIG(*),0,'PASS',N'Khóa faa' FROM meta.audit_airports(@UseBuffer) WHERE faa IS NULL
+    UNION ALL SELECT 'R1','null_key_planes',COUNT_BIG(*),0,'PASS',N'Khóa tailnum' FROM meta.audit_planes(@UseBuffer) WHERE tailnum IS NULL
     UNION ALL SELECT 'R1','null_key_weather',COUNT_BIG(*),0,'PASS',N'Khóa origin + time_hour UTC'
-      FROM staging.weather WHERE origin IS NULL OR time_hour IS NULL
+      FROM meta.audit_weather(@UseBuffer) WHERE origin IS NULL OR time_hour IS NULL
     UNION ALL SELECT 'R1','null_key_flights',COUNT_BIG(*),0,'PASS',N'Khóa tự nhiên 7 cột'
-      FROM staging.flights WHERE year IS NULL OR month IS NULL OR day IS NULL OR carrier IS NULL
+      FROM meta.audit_flights(@UseBuffer) WHERE year IS NULL OR month IS NULL OR day IS NULL OR carrier IS NULL
         OR flight IS NULL OR origin IS NULL OR sched_dep_time IS NULL;
 
     -- R2: số nhóm khóa trùng, không phải số dòng dư.
     INSERT INTO @Q
     SELECT 'R2','duplicate_airline_keys',COUNT_BIG(*),0,'PASS',N'Số nhóm carrier trùng'
-      FROM (SELECT carrier FROM staging.airlines GROUP BY carrier HAVING COUNT_BIG(*)>1)q
+      FROM (SELECT carrier FROM meta.audit_airlines(@UseBuffer) GROUP BY carrier HAVING COUNT_BIG(*)>1)q
     UNION ALL SELECT 'R2','duplicate_airport_keys',COUNT_BIG(*),0,'PASS',N'Số nhóm faa trùng'
-      FROM (SELECT faa FROM staging.airports GROUP BY faa HAVING COUNT_BIG(*)>1)q
+      FROM (SELECT faa FROM meta.audit_airports(@UseBuffer) GROUP BY faa HAVING COUNT_BIG(*)>1)q
     UNION ALL SELECT 'R2','duplicate_plane_keys',COUNT_BIG(*),0,'PASS',N'Số nhóm tailnum trùng'
-      FROM (SELECT tailnum FROM staging.planes GROUP BY tailnum HAVING COUNT_BIG(*)>1)q
+      FROM (SELECT tailnum FROM meta.audit_planes(@UseBuffer) GROUP BY tailnum HAVING COUNT_BIG(*)>1)q
     UNION ALL SELECT 'R2','duplicate_weather_keys',COUNT_BIG(*),0,'PASS',N'Số nhóm origin + time_hour trùng'
-      FROM (SELECT origin,time_hour FROM staging.weather GROUP BY origin,time_hour HAVING COUNT_BIG(*)>1)q
+      FROM (SELECT origin,time_hour FROM meta.audit_weather(@UseBuffer) GROUP BY origin,time_hour HAVING COUNT_BIG(*)>1)q
     UNION ALL SELECT 'R2','duplicate_flight_keys',COUNT_BIG(*),0,'PASS',N'Số nhóm khóa tự nhiên 7 cột trùng'
-      FROM (SELECT year,month,day,carrier,flight,origin,sched_dep_time FROM staging.flights
+      FROM (SELECT year,month,day,carrier,flight,origin,sched_dep_time FROM meta.audit_flights(@UseBuffer)
             GROUP BY year,month,day,carrier,flight,origin,sched_dep_time HAVING COUNT_BIG(*)>1)q;
 
     -- R3: ngày thực tế hợp lệ, không dùng offset UTC cố định thay giờ địa phương.
     INSERT INTO @Q
     SELECT 'R3','invalid_flight_calendar_fields',COUNT_BIG(*),0,'PASS',N'Năm 2013, ngày hợp lệ, giờ 0..23, phút 0..59'
-      FROM staging.flights WHERE year IS NULL OR year<>2013 OR month IS NULL OR month NOT BETWEEN 1 AND 12
+      FROM meta.audit_flights(@UseBuffer) WHERE year IS NULL OR year<>2013 OR month IS NULL OR month NOT BETWEEN 1 AND 12
         OR day IS NULL OR day NOT BETWEEN 1 AND 31 OR hour IS NULL OR hour NOT BETWEEN 0 AND 23
         OR minute IS NULL OR minute NOT BETWEEN 0 AND 59
         OR TRY_CONVERT(DATE,CONCAT(year,RIGHT(CONCAT('0',month),2),RIGHT(CONCAT('0',day),2)),112) IS NULL
     UNION ALL SELECT 'R3','invalid_weather_calendar_fields',COUNT_BIG(*),0,'PASS',N'Lịch weather: năm 2013, ngày hợp lệ, giờ 0..23'
-      FROM staging.weather WHERE year IS NULL OR year<>2013 OR month IS NULL OR month NOT BETWEEN 1 AND 12
+      FROM meta.audit_weather(@UseBuffer) WHERE year IS NULL OR year<>2013 OR month IS NULL OR month NOT BETWEEN 1 AND 12
         OR day IS NULL OR day NOT BETWEEN 1 AND 31 OR hour IS NULL OR hour NOT BETWEEN 0 AND 23
         OR TRY_CONVERT(DATE,CONCAT(year,RIGHT(CONCAT('0',month),2),RIGHT(CONCAT('0',day),2)),112) IS NULL
     UNION ALL SELECT 'R3','schedule_hour_minute_mismatch',COUNT_BIG(*),0,'PASS',N'Giờ/phút khớp sched_dep_time'
-      FROM staging.flights WHERE hour<>sched_dep_time/100 OR minute<>sched_dep_time%100
+      FROM meta.audit_flights(@UseBuffer) WHERE hour<>sched_dep_time/100 OR minute<>sched_dep_time%100
     UNION ALL SELECT 'R3','invalid_hhmm',COUNT_BIG(*),0,'PASS',N'Số giá trị HHMM sai; NULL giờ thực tế được giữ; 2400 hợp lệ'
-      FROM staging.flights f CROSS APPLY(VALUES(f.dep_time),(f.sched_dep_time),(f.arr_time),(f.sched_arr_time))t(v)
+      FROM meta.audit_flights(@UseBuffer) f CROSS APPLY(VALUES(f.dep_time),(f.sched_dep_time),(f.arr_time),(f.sched_arr_time))t(v)
       WHERE t.v IS NOT NULL AND (t.v<0 OR t.v>2400 OR(t.v/100>23 AND t.v<>2400) OR t.v%100>59)
     UNION ALL SELECT 'R3','humidity_out_of_range',COUNT_BIG(*),0,'PASS',N'Độ ẩm 0..100; NULL nguồn được giữ'
-      FROM staging.weather WHERE humid<0 OR humid>100
+      FROM meta.audit_weather(@UseBuffer) WHERE humid<0 OR humid>100
     UNION ALL SELECT 'R3','wind_direction_out_of_range',COUNT_BIG(*),0,'PASS',N'Hướng gió 0..360; NULL nguồn được giữ'
-      FROM staging.weather WHERE wind_dir<0 OR wind_dir>360;
+      FROM meta.audit_weather(@UseBuffer) WHERE wind_dir<0 OR wind_dir>360;
 
     INSERT INTO @Q
     SELECT 'R4',CONCAT('wind_speed_above_',@R4ThresholdText),COUNT_BIG(*),0,'PASS',
       CONCAT(N'Tốc độ gió vượt ',@R4ThresholdText,N' mph. Giữ dòng trong staging để đối chiếu.')
-      FROM staging.weather WHERE wind_speed>@R4Threshold;
+      FROM meta.audit_weather(@UseBuffer) WHERE wind_speed>@R4Threshold;
 
     INSERT INTO @Q
     SELECT 'R5','missing_weather_reference',COUNT_BIG(*),0,'PASS',N'Giữ chuyến bay; nối origin + time_hour UTC'
-      FROM staging.flights f WHERE NOT EXISTS(
-        SELECT 1 FROM staging.weather w WHERE w.origin=f.origin AND w.time_hour=f.time_hour)
+      FROM meta.audit_flights(@UseBuffer) f WHERE NOT EXISTS(
+        SELECT 1 FROM meta.audit_weather(@UseBuffer) w WHERE w.origin=f.origin AND w.time_hour=f.time_hour)
     UNION ALL SELECT 'R5','missing_tailnum',COUNT_BIG(*),0,'PASS',N'Tailnum NULL, tách biệt mã có giá trị nhưng không tra được'
-      FROM staging.flights WHERE tailnum IS NULL
+      FROM meta.audit_flights(@UseBuffer) WHERE tailnum IS NULL
     UNION ALL SELECT 'R5','unmatched_nonnull_tailnum',COUNT_BIG(*),0,'PASS',N'Giữ mã máy bay gốc; DW dùng Unknown'
-      FROM staging.flights f WHERE f.tailnum IS NOT NULL AND NOT EXISTS(
-        SELECT 1 FROM staging.planes p WHERE p.tailnum=f.tailnum)
+      FROM meta.audit_flights(@UseBuffer) f WHERE f.tailnum IS NOT NULL AND NOT EXISTS(
+        SELECT 1 FROM meta.audit_planes(@UseBuffer) p WHERE p.tailnum=f.tailnum)
     UNION ALL SELECT 'R5','unmatched_destination',COUNT_BIG(*),0,'PASS',N'Giữ mã sân bay đích gốc; DW dùng Unknown'
-      FROM staging.flights f WHERE NOT EXISTS(SELECT 1 FROM staging.airports a WHERE a.faa=f.dest)
+      FROM meta.audit_flights(@UseBuffer) f WHERE NOT EXISTS(SELECT 1 FROM meta.audit_airports(@UseBuffer) a WHERE a.faa=f.dest)
     UNION ALL SELECT 'R5','unmatched_carrier',COUNT_BIG(*),0,'PASS',N'Tham chiếu hãng bay bổ sung'
-      FROM staging.flights f WHERE NOT EXISTS(SELECT 1 FROM staging.airlines a WHERE a.carrier=f.carrier)
+      FROM meta.audit_flights(@UseBuffer) f WHERE NOT EXISTS(SELECT 1 FROM meta.audit_airlines(@UseBuffer) a WHERE a.carrier=f.carrier)
     UNION ALL SELECT 'R5','unmatched_origin',COUNT_BIG(*),0,'PASS',N'Tham chiếu sân bay đi bổ sung'
-      FROM staging.flights f WHERE NOT EXISTS(SELECT 1 FROM staging.airports a WHERE a.faa=f.origin);
+      FROM meta.audit_flights(@UseBuffer) f WHERE NOT EXISTS(SELECT 1 FROM meta.audit_airports(@UseBuffer) a WHERE a.faa=f.origin);
 
     INSERT INTO @Q
     SELECT 'P1',v.n,v.actual,v.expected,'PASS',N'Pipeline: số dòng snapshot CSV 2013 đầy đủ'
       FROM (VALUES
-        ('rowcount_airlines',(SELECT COUNT_BIG(*) FROM staging.airlines),16),
-        ('rowcount_airports',(SELECT COUNT_BIG(*) FROM staging.airports),1458),
-        ('rowcount_planes',(SELECT COUNT_BIG(*) FROM staging.planes),3322),
-        ('rowcount_weather',(SELECT COUNT_BIG(*) FROM staging.weather),26115),
-        ('rowcount_flights',(SELECT COUNT_BIG(*) FROM staging.flights),336776)
+        ('rowcount_airlines',(SELECT COUNT_BIG(*) FROM meta.audit_airlines(@UseBuffer)),16),
+        ('rowcount_airports',(SELECT COUNT_BIG(*) FROM meta.audit_airports(@UseBuffer)),1458),
+        ('rowcount_planes',(SELECT COUNT_BIG(*) FROM meta.audit_planes(@UseBuffer)),3322),
+        ('rowcount_weather',(SELECT COUNT_BIG(*) FROM meta.audit_weather(@UseBuffer)),26115),
+        ('rowcount_flights',(SELECT COUNT_BIG(*) FROM meta.audit_flights(@UseBuffer)),336776)
       )v(n,actual,expected);
     INSERT INTO @Q
     SELECT 'P2',v.n,v.actual,v.expected,'PASS',N'Snapshot: NA thành NULL, không điền 0'
       FROM (VALUES
-        ('missing_dep_delay',(SELECT COUNT_BIG(*) FROM staging.flights WHERE dep_delay IS NULL),8255),
-        ('missing_arr_delay',(SELECT COUNT_BIG(*) FROM staging.flights WHERE arr_delay IS NULL),9430),
-        ('literal_NA_tailnum',(SELECT COUNT_BIG(*) FROM staging.flights WHERE tailnum='NA'),0),
-        ('missing_manufacture_year',(SELECT COUNT_BIG(*) FROM staging.planes WHERE manufacture_year IS NULL),70),
-        ('missing_plane_speed',(SELECT COUNT_BIG(*) FROM staging.planes WHERE speed IS NULL),3299),
-        ('missing_wind_gust',(SELECT COUNT_BIG(*) FROM staging.weather WHERE wind_gust IS NULL),20778),
-        ('missing_pressure',(SELECT COUNT_BIG(*) FROM staging.weather WHERE pressure IS NULL),2729)
+        ('missing_dep_delay',(SELECT COUNT_BIG(*) FROM meta.audit_flights(@UseBuffer) WHERE dep_delay IS NULL),8255),
+        ('missing_arr_delay',(SELECT COUNT_BIG(*) FROM meta.audit_flights(@UseBuffer) WHERE arr_delay IS NULL),9430),
+        ('literal_NA_tailnum',(SELECT COUNT_BIG(*) FROM meta.audit_flights(@UseBuffer) WHERE tailnum='NA'),0),
+        ('missing_manufacture_year',(SELECT COUNT_BIG(*) FROM meta.audit_planes(@UseBuffer) WHERE manufacture_year IS NULL),70),
+        ('missing_plane_speed',(SELECT COUNT_BIG(*) FROM meta.audit_planes(@UseBuffer) WHERE speed IS NULL),3299),
+        ('missing_wind_gust',(SELECT COUNT_BIG(*) FROM meta.audit_weather(@UseBuffer) WHERE wind_gust IS NULL),20778),
+        ('missing_pressure',(SELECT COUNT_BIG(*) FROM meta.audit_weather(@UseBuffer) WHERE pressure IS NULL),2729)
       )v(n,actual,expected);
     UPDATE @Q SET result=CASE WHEN rule_code LIKE 'P%' THEN 'FAIL' ELSE 'WARN' END WHERE observed<>expected;
 

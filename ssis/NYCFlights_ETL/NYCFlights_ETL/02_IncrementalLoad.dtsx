@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="11/9/2026 12:56:36 PM"
@@ -23,6 +23,7 @@
       DTS:ObjectName="CM_NYCFlightsBI">
       <DTS:ObjectData>
         <DTS:ConnectionManager
+          DTS:Retain="True"
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
           DTS:ConnectionString="Data Source=.\BI_LAB;Initial Catalog=NYCFlightsBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-01_FullLoad-{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}.\BI_LAB.NYCFlightsBI;Auto Translate=False;" />
@@ -45,6 +46,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{426FD5BB-34DA-4704-B68D-51B879AEA88C}"
       DTS:ObjectName="FF_Airlines">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_airlines.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_airlines.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -83,6 +85,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{83F79251-A1D3-4473-9B12-6C3DA1058E22}"
       DTS:ObjectName="FF_Airports">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_airports.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_airports.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -175,6 +178,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{65D571BD-AFC5-41E2-911F-9DEF1D4A92DF}"
       DTS:ObjectName="FF_Flights">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_flights.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_flights_&quot; + (DT_WSTR,2)@[User::BatchMonth] + &quot;.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -366,6 +370,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{C205CF36-3957-4A83-9871-F5EA2C56D9A7}"
       DTS:ObjectName="FF_Planes">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_planes.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_planes.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -467,6 +472,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{7F304E9A-89C6-4BB3-B27A-7CB5B15390F9}"
       DTS:ObjectName="FF_Weather">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_weather.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_weather_&quot; + (DT_WSTR,2)@[User::BatchMonth] + &quot;.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -619,6 +625,21 @@
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
   <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{307351A5-8082-5DB6-89C3-9C9A40ADC2B6}" DTS:Namespace="User" DTS:ObjectName="ProjectRoot">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">C:\School\BI\BI_mini-project</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{13374206-B4AE-52B3-B71D-BAE13B2A9CE3}" DTS:Namespace="User" DTS:ObjectName="CacheKey">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">pending</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{6D6A3602-5B13-5A4C-930F-8A3B088FAEFA}" DTS:Namespace="User" DTS:ObjectName="SourceManifest">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{4F7149D0-C840-5D74-B2DD-57A962C3657C}" DTS:Namespace="User" DTS:ObjectName="SnapshotRoot" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::ProjectRoot] + &quot;\\logs\\etl_cache\\&quot; + @[User::CacheKey]">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">C:\School\BI\BI_mini-project\logs\etl_cache\pending</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{82F58FD1-B7A1-53AB-B20E-560458B0F266}" DTS:Namespace="User" DTS:ObjectName="MonthMask">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">0000000000000</DTS:VariableValue>
+    </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
       DTS:DTSID="{99A816C3-A993-4A81-B03F-93BBFBB8D4C9}"
@@ -712,6 +733,24 @@
     </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Lock ETL Session" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{3A96AC4A-6F81-5FB4-A757-ED073EC86814}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Lock ETL Session">
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}" SQLTask:ResultType="ResultSetType_SingleRow" SQLTask:SqlStatementSource="EXEC meta.usp_lock_etl;">
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::CacheKey" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Check CSV and SHA256" DTS:CreationName="Microsoft.ExecuteProcess" DTS:DTSID="{F907B33F-7010-574B-926A-E1A4D6000BFA}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="Check CSV and SHA256">
+      <DTS:Variables />
+      <DTS:PropertyExpression DTS:Name="Arguments">&quot;-NoLogo -NonInteractive -NoProfile -ExecutionPolicy RemoteSigned -File \&quot;&quot; + @[User::ProjectRoot] + &quot;\\scripts\\prepare_etl_sources.ps1\&quot; -DataRoot \&quot;&quot; + @[User::ReferenceDataRoot] + &quot;\&quot; -CacheRoot \&quot;&quot; + @[User::SnapshotRoot] + &quot;\&quot;&quot;</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="powershell.exe" StandardOutputVariable="User::SourceManifest" WindowStyle="Hidden" />
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Load Remaining Months"
       DTS:AssignExpression="@[User::BatchMonth] = @[User::BatchMonth] + 1"
@@ -832,7 +871,7 @@
                 SQLTask:ParameterSize="-1" />
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="1"
-                SQLTask:DtsVariableName="User::ReferenceDataRoot"
+                SQLTask:DtsVariableName="User::SnapshotRoot"
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="130"
                 SQLTask:ParameterSize="2048" />
@@ -857,7 +896,7 @@
               SQLTask:SqlStatementSource="EXEC meta.usp_sync_reference_data @DataRoot = ?, @Target = 'airports';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"
-                SQLTask:DtsVariableName="User::ReferenceDataRoot"
+                SQLTask:DtsVariableName="User::SnapshotRoot"
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="130"
                 SQLTask:ParameterSize="2048" />
@@ -866,7 +905,7 @@
         </DTS:Executable>
         <DTS:Executable
           DTS:refId="Package\Load Remaining Months\Load flights"
-          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True" DTS:CreationName="Microsoft.Pipeline"
           DTS:Description="Data Flow Task"
           DTS:DTSID="{426A6B9D-4E19-4BF5-BAF2-34115F47746F}"
           DTS:ExecutableType="Microsoft.Pipeline"
@@ -3104,7 +3143,7 @@
               SQLTask:SqlStatementSource="EXEC meta.usp_sync_reference_data @DataRoot = ?, @Target = 'planes';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"
-                SQLTask:DtsVariableName="User::ReferenceDataRoot"
+                SQLTask:DtsVariableName="User::SnapshotRoot"
                 SQLTask:ParameterDirection="Input"
                 SQLTask:DataType="130"
                 SQLTask:ParameterSize="2048" />
@@ -3113,7 +3152,7 @@
         </DTS:Executable>
         <DTS:Executable
           DTS:refId="Package\Load Remaining Months\Load weather"
-          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True" DTS:CreationName="Microsoft.Pipeline"
           DTS:Description="Data Flow Task"
           DTS:DTSID="{98A17F02-56DE-44C6-8CFF-D9EBE0CA1C4D}"
           DTS:ExecutableType="Microsoft.Pipeline"
@@ -5240,7 +5279,7 @@
           DTS:CreationName=""
           DTS:DTSID="{6ECFB0F7-FAC5-44DF-AC5B-0579CB1CE63B}"
           DTS:EvalOp="3"
-          DTS:Expression="@[User::BatchMonth] &lt;= @[User::ThroughMonth]"
+          DTS:Expression="@[User::BatchMonth] &lt;= @[User::ThroughMonth] &amp;&amp; SUBSTRING(@[User::MonthMask],@[User::BatchMonth],1) == &quot;1&quot;"
           DTS:From="Package\Load Remaining Months\Load planes"
           DTS:ObjectName="{6ECFB0F7-FAC5-44DF-AC5B-0579CB1CE63B}"
           DTS:To="Package\Load Remaining Months\Begin Incremental" />
@@ -5257,36 +5296,32 @@
           DTS:CreationName=""
           DTS:DTSID="{C53BA772-23D9-499D-A3F9-F97515E2DFD4}"
           DTS:EvalOp="3"
-          DTS:Expression="@[User::BatchMonth] != @[User::FirstMonth] &amp;&amp; @[User::BatchMonth] &lt;= @[User::ThroughMonth]"
+          DTS:Expression="@[User::BatchMonth] != @[User::FirstMonth] &amp;&amp; @[User::BatchMonth] &lt;= @[User::ThroughMonth] &amp;&amp; SUBSTRING(@[User::MonthMask],@[User::BatchMonth],1) == &quot;1&quot;"
           DTS:From="Package\Load Remaining Months\Check load window"
           DTS:ObjectName="{C53BA772-23D9-499D-A3F9-F97515E2DFD4}"
           DTS:To="Package\Load Remaining Months\Begin Incremental" />
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
-    <DTS:Executable
-      DTS:refId="Package\Read Next Month"
-      DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:Description="Execute SQL Task"
-      DTS:DTSID="{2F6DBEDA-E902-4AEC-8432-71B14FFE23A7}"
-      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="Read Next Month"
-      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="0">
+    <DTS:Executable DTS:refId="Package\Read Next Month" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{00D4BF02-DADD-5FD3-8F63-73CAD2596C49}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Read Next Month">
       <DTS:Variables />
+
       <DTS:ObjectData>
-        <SQLTask:SqlTaskData
-          SQLTask:Connection="{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}"
-          SQLTask:SqlStatementSource="/* Paste this query into SSIS Execute SQL Task &quot;Read Next Month&quot;.&#xA;   Connection = CM_NYCFlightsBI; ResultSet = Single row; no parameters.&#xA;   Result Name 0 -&gt; User::BatchMonth (Int32).&#xA;   Do not include USE or GO inside the SSIS task.&#xA;   This query does not modify any checkpoint or staging table.&#xA;*/&#xA;SET NOCOUNT ON;&#xA;&#xA;DECLARE @WeatherLset DATE=(&#xA;    SELECT lset FROM meta.data_flow WHERE flow_name='inc_weather'&#xA;);&#xA;DECLARE @FlightsLset DATE=(&#xA;    SELECT lset FROM meta.data_flow WHERE flow_name='inc_flights'&#xA;);&#xA;&#xA;IF @WeatherLset IS NULL OR @FlightsLset IS NULL OR @WeatherLset&lt;&gt;@FlightsLset&#xA;    THROW 50310, 'Incremental checkpoints are missing or inconsistent', 1;&#xA;IF @WeatherLset&lt;CONVERT(DATE,'20130101',112)&#xA;   OR @WeatherLset&gt;CONVERT(DATE,'20140101',112)&#xA;   OR DAY(@WeatherLset)&lt;&gt;1&#xA;    THROW 50311, 'Checkpoint is outside the configured monthly range', 1;&#xA;&#xA;SELECT CASE WHEN @WeatherLset=CONVERT(DATE,'20140101',112)&#xA;            THEN 13 ELSE MONTH(@WeatherLset) END AS next_month;&#xA;"
-          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
-          <SQLTask:ResultBinding
-            SQLTask:ResultName="0"
-            SQLTask:DtsVariableName="User::FirstMonth" />
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{F34E2A4E-8D2F-42A8-94A9-B81D129ECF6D}" SQLTask:ResultType="ResultSetType_SingleRow" SQLTask:SqlStatementSource="EXEC meta.usp_plan_sources ?,?,0;">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::SourceManifest" SQLTask:ParameterDirection="Input" SQLTask:DataType="130" SQLTask:ParameterSize="4000" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::ThroughMonth" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::FirstMonth" />
+          <SQLTask:ResultBinding SQLTask:ResultName="1" SQLTask:DtsVariableName="User::MonthMask" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
+
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[After Lock ETL Session]" DTS:CreationName="" DTS:DTSID="{72A8506C-B273-5776-864D-E756EE9BF527}"
+      DTS:From="Package\Lock ETL Session" DTS:LogicalAnd="True" DTS:ObjectName="After Lock ETL Session" DTS:To="Package\Check CSV and SHA256" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[After Check CSV and SHA256]" DTS:CreationName="" DTS:DTSID="{2D9433CA-FAFA-5283-B3E8-2DC696F19A5D}"
+      DTS:From="Package\Check CSV and SHA256" DTS:LogicalAnd="True" DTS:ObjectName="After Check CSV and SHA256" DTS:To="Package\Read Next Month" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[{18C3C550-13FB-4B36-853E-9B3713963ECF\}]"
       DTS:CreationName=""
@@ -5651,32 +5686,35 @@
           PanelSize="770,367"
           Size="770,410"
           Id="Package\Load Remaining Months"
-          TopLeft="24,90" />
-        <NodeLayout
-          Size="159.2,41.6"
-          Id="Package\Read Next Month"
-          TopLeft="329.4,12" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[{18C3C550-13FB-4B36-853E-9B3713963ECF\}]"
-          TopLeft="409,53.6">
+          TopLeft="24,108" />
+
+
+              <NodeLayout Id="Package\Lock ETL Session" Size="176,44" TopLeft="36,22"/>
+        <NodeLayout Id="Package\Check CSV and SHA256" Size="176,44" TopLeft="314,22"/>
+        <NodeLayout Id="Package\Read Next Month" Size="176,44" TopLeft="592,22"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[After Lock ETL Session]" TopLeft="212,44">
           <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,36.4"
-              Start="0,0"
-              End="0,28.9">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,28.9" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="102,0" Start="0,0" End="94.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="94.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[After Check CSV and SHA256]" TopLeft="490,44">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="102,0" Start="0,0" End="94.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="94.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[{18C3C550-13FB-4B36-853E-9B3713963ECF\}]" TopLeft="680,66">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,42" Start="0,0" End="0,34.5">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="0,34.5"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>

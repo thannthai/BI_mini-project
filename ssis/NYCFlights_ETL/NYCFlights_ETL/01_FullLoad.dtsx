@@ -7,12 +7,12 @@
   DTS:CreatorName="YUNO\vando"
   DTS:DTSID="{2CAAFF66-B9F6-4785-BD68-942616B7399A}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
   DTS:LocaleID="1033"
   DTS:ObjectName="01_FullLoad"
   DTS:PackageType="5"
-  DTS:VersionBuild="45"
-  DTS:VersionGUID="{F19075A3-008D-4513-80FA-5CA424EDD371}">
+  DTS:VersionBuild="46"
+  DTS:VersionGUID="{3771BE7B-260D-42AB-B586-B438FEE5C681}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -23,9 +23,10 @@
       DTS:ObjectName="CM_NYCFlightsBI">
       <DTS:ObjectData>
         <DTS:ConnectionManager
+          DTS:Retain="True"
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=DESKTOP-EF4Q034\SQLEXPRESS;Initial Catalog=NYCFlightsBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-01_FullLoad-{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}.\BI_LAB.NYCFlightsBI;" />
+          DTS:ConnectionString="Data Source=.\BI_LAB;Initial Catalog=NYCFlightsBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-01_FullLoad-{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}.\BI_LAB.NYCFlightsBI;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -33,6 +34,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{75B5AD05-DA68-4F30-82AD-CC37C61BADAA}"
       DTS:ObjectName="FF_Airlines">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_airlines.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_airlines.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -42,7 +44,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="D:\Year 4\HTTT phục vụ trí tuệ doanh nghiệp\Theory project\BI_mini-project\data\nyc_airlines.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_airlines.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -71,6 +73,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{B8C5A8D1-C6CF-4E96-9975-7A6BA2BDE68D}"
       DTS:ObjectName="FF_Airports">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_airports.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_airports.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -80,7 +83,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="D:\Year 4\HTTT phục vụ trí tuệ doanh nghiệp\Theory project\BI_mini-project\data\nyc_airports.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_airports.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -163,6 +166,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{FC13ADBD-688F-4A82-8E18-218E369E001D}"
       DTS:ObjectName="FF_Flights">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_flights.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_flights.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -172,7 +176,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="D:\Year 4\HTTT phục vụ trí tuệ doanh nghiệp\Theory project\BI_mini-project\data\nyc_flights.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_flights.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -354,6 +358,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{B4F7AAD1-D2BF-4F0E-9634-E6B7C4A3C59E}"
       DTS:ObjectName="FF_Planes">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_planes.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_planes.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -363,7 +368,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="D:\Year 4\HTTT phục vụ trí tuệ doanh nghiệp\Theory project\BI_mini-project\data\nyc_planes.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_planes.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -455,6 +460,7 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{DB1F2525-8D32-479F-BC62-6D4138DD403E}"
       DTS:ObjectName="FF_Weather">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::CacheKey] == &quot;pending&quot; ? @[User::ReferenceDataRoot] + &quot;\\nyc_weather.csv&quot; : @[User::SnapshotRoot] + &quot;\\nyc_weather.csv&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -464,7 +470,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="D:\Year 4\HTTT phục vụ trí tuệ doanh nghiệp\Theory project\BI_mini-project\data\nyc_weather.csv">
+          DTS:ConnectionString="C:\School\BI\BI_mini-project\data\nyc_weather.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -608,23 +614,38 @@
     <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[CM_ProfileSql]" DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" DTS:DTSID="{08B1DDAC-5B6B-4FAA-A9F7-FCD36938B35A}" DTS:ObjectName="CM_ProfileSql">
       <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::ProfileSqlConnectionString]</DTS:PropertyExpression>
       <DTS:ObjectData>
-        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=NYCFlightsBI;Integrated Security=SSPI;"/>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=.\BI_LAB;Initial Catalog=NYCFlightsBI;Integrated Security=SSPI;"/>
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[FILE_StagingProfileXml]" DTS:CreationName="FILE" DTS:DTSID="{87F66451-FAC5-4629-8AE8-7B9F1CFD3C59}" DTS:ObjectName="FILE_StagingProfileXml">
       <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::ProfileRunDirectory] + "\\staging_profile.xml"</DTS:PropertyExpression>
       <DTS:ObjectData>
-        <DTS:ConnectionManager DTS:FileUsageType="1" DTS:ConnectionString=".\logs\profiling\staging_profile.xml"/>
+        <DTS:ConnectionManager DTS:FileUsageType="1" DTS:ConnectionString="C:\School\BI\BI_mini-project\logs\profiling\full_load_profile_.xml"/>
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[FILE_ProfileSummaryXml]" DTS:CreationName="FILE" DTS:DTSID="{D4718297-2682-4FAA-8DD0-696E0B4ACF60}" DTS:ObjectName="FILE_ProfileSummaryXml">
       <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::ProfileRunDirectory] + "\\profiling_summary.xml"</DTS:PropertyExpression>
       <DTS:ObjectData>
-        <DTS:ConnectionManager DTS:FileUsageType="1" DTS:ConnectionString=".\logs\profiling\profiling_summary.xml"/>
+        <DTS:ConnectionManager DTS:FileUsageType="1" DTS:ConnectionString="C:\School\BI\BI_mini-project\logs\profiling\\profiling_summary.xml"/>
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
   <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{1DE300B0-B372-5D64-9453-A745670AA07D}" DTS:Namespace="User" DTS:ObjectName="ProjectRoot">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">C:\School\BI\BI_mini-project</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{413B175A-40AA-5B3E-B55C-4FDBFFD610DD}" DTS:Namespace="User" DTS:ObjectName="CacheKey">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">pending</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{2300B40D-4678-589B-A764-98AB85ED9FD1}" DTS:Namespace="User" DTS:ObjectName="SourceManifest">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{9E1375E8-B411-5504-8549-C62643FDBAB2}" DTS:Namespace="User" DTS:ObjectName="SnapshotRoot" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::ProjectRoot] + &quot;\\logs\\etl_cache\\&quot; + @[User::CacheKey]">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">C:\School\BI\BI_mini-project\logs\etl_cache\pending</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{6953896D-8756-5266-85E8-E292AAC8D6EA}" DTS:Namespace="User" DTS:ObjectName="ReferenceDataRoot">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">C:\School\BI\BI_mini-project\data</DTS:VariableValue>
+    </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
       DTS:DTSID="{6BD18ECF-7006-4970-A9AD-1BC4E201006D}"
@@ -673,6 +694,16 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
+      DTS:DTSID="{71D170DD-6190-40E9-A060-1125BECFAF83}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="QualityGateReason">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">Quality gate did not return a decision.</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
       DTS:DTSID="{781CA137-1ED4-4657-96D3-27CE90B73E93}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
@@ -680,23 +711,48 @@
       <DTS:VariableValue
         DTS:DataType="3">0</DTS:VariableValue>
     </DTS:Variable>
-    <DTS:Variable DTS:CreationName="" DTS:DTSID="{71D170DD-6190-40E9-A060-1125BECFAF83}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="QualityGateReason">
-      <DTS:VariableValue DTS:DataType="8" xml:space="preserve">Quality gate did not return a decision.</DTS:VariableValue>
-    </DTS:Variable>
     <DTS:Variable DTS:CreationName="" DTS:DTSID="{95F772E6-0C5E-4A6E-8539-86E1CF6615B9}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="ProfileOutputDirectory">
-      <DTS:VariableValue DTS:DataType="8">.\logs\profiling</DTS:VariableValue>
+      <DTS:VariableValue DTS:DataType="8">C:\School\BI\BI_mini-project\logs\profiling</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable DTS:CreationName="" DTS:DTSID="{32AA3787-AD9F-4447-8A77-4C19A7C66A18}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="ProfileSqlConnectionString">
-      <DTS:VariableValue DTS:DataType="8">Data Source=localhost;Initial Catalog=NYCFlightsBI;Integrated Security=SSPI;</DTS:VariableValue>
+      <DTS:VariableValue DTS:DataType="8">Data Source=.\BI_LAB;Initial Catalog=NYCFlightsBI;Integrated Security=SSPI;</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable DTS:CreationName="" DTS:DTSID="{F49F1535-F61E-4F0D-B7C7-78ACF23F428A}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="ProfileRunDirectory" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::ProfileOutputDirectory] + &quot;\\&quot; + @[User::RunId]">
-      <DTS:VariableValue DTS:DataType="8">.\logs\profiling</DTS:VariableValue>
+      <DTS:VariableValue DTS:DataType="8">C:\School\BI\BI_mini-project\logs\profiling</DTS:VariableValue>
     </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Lock ETL Session" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{77A1D063-3C60-5C4D-8AD3-D7984BC71C0F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Lock ETL Session">
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}" SQLTask:ResultType="ResultSetType_SingleRow" SQLTask:SqlStatementSource="EXEC meta.usp_lock_etl;">
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::CacheKey" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Check CSV and SHA256" DTS:CreationName="Microsoft.ExecuteProcess" DTS:DTSID="{9445FAFE-B7A8-59A3-A46F-E4A017B08320}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="Check CSV and SHA256">
+      <DTS:Variables />
+      <DTS:PropertyExpression DTS:Name="Arguments">&quot;-NoLogo -NonInteractive -NoProfile -ExecutionPolicy RemoteSigned -File \&quot;&quot; + @[User::ProjectRoot] + &quot;\\scripts\\prepare_etl_sources.ps1\&quot; -DataRoot \&quot;&quot; + @[User::ReferenceDataRoot] + &quot;\&quot; -CacheRoot \&quot;&quot; + @[User::SnapshotRoot] + &quot;\&quot;&quot;</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="powershell.exe" StandardOutputVariable="User::SourceManifest" WindowStyle="Hidden" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Validate Source Files" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{83F9C593-87E1-52A6-B29D-EB8122A1E054}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Validate Source Files">
+      <DTS:Variables />
+
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}" SQLTask:SqlStatementSource="EXEC meta.usp_plan_sources ?,12,1;">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::SourceManifest" SQLTask:ParameterDirection="Input" SQLTask:DataType="130" SQLTask:ParameterSize="4000" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Load airlines"
-      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True" DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{4D6CA29D-3D3B-4D5D-9A3B-89FC12E3EA29}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -845,7 +901,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[staging].[airlines]</property>
+                  name="OpenRowset">[staging].[airlines_full]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -1007,7 +1063,7 @@
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Load airports"
-      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True" DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{F2C2F8F0-098C-4CD7-9F7B-2AE46D1ED0BA}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -1324,7 +1380,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[staging].[airports]</property>
+                  name="OpenRowset">[staging].[airports_full]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -1562,7 +1618,7 @@
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Load flights"
-      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True" DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{91C73C2C-3851-49B2-B488-51AE816BF950}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -3155,7 +3211,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[staging].[flights]</property>
+                  name="OpenRowset">[staging].[flights_full]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -3656,15 +3712,15 @@
               name="Data Conversion Output"
               startId="Package\Load flights\Data Conversion.Outputs[Data Conversion Output]" />
             <path
-              refId="Package\Load flights.Paths[Derived Column Output]"
-              endId="Package\Load flights\Data Conversion.Inputs[Data Conversion Input]"
-              name="Derived Column Output"
-              startId="Package\Load flights\Derived Column.Outputs[Derived Column Output]" />
-            <path
               refId="Package\Load flights.Paths[Derived Column Output1]"
               endId="Package\Load flights\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
               startId="Package\Load flights\Derived Column 1.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load flights.Paths[Derived Column Output]"
+              endId="Package\Load flights\Data Conversion.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Load flights\Derived Column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load flights.Paths[Flat File Source Output]"
               endId="Package\Load flights\Derived Column.Inputs[Derived Column Input]"
@@ -3681,7 +3737,7 @@
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Load planes"
-      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True" DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{074322FB-EDEC-4FE6-9413-F36F6A1CB15E}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -4486,7 +4542,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[staging].[planes]</property>
+                  name="OpenRowset">[staging].[planes_full]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -4891,15 +4947,15 @@
               name="Data Conversion Output"
               startId="Package\Load planes\Data Conversion.Outputs[Data Conversion Output]" />
             <path
-              refId="Package\Load planes.Paths[Derived Column Output]"
-              endId="Package\Load planes\Data Conversion.Inputs[Data Conversion Input]"
-              name="Derived Column Output"
-              startId="Package\Load planes\Derived Column.Outputs[Derived Column Output]" />
-            <path
               refId="Package\Load planes.Paths[Derived Column Output1]"
               endId="Package\Load planes\Save planes errors.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
               startId="Package\Load planes\Error Details.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load planes.Paths[Derived Column Output]"
+              endId="Package\Load planes\Data Conversion.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Load planes\Derived Column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load planes.Paths[Flat File Source Output]"
               endId="Package\Load planes\Derived Column.Inputs[Derived Column Input]"
@@ -4916,7 +4972,7 @@
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Load weather"
-      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True" DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{387F86D4-9D78-470E-A1FE-C03BF268A905}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -6142,7 +6198,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[staging].[weather]</property>
+                  name="OpenRowset">[staging].[weather_full]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -6818,15 +6874,15 @@
               name="Data Conversion Output"
               startId="Package\Load weather\Data Conversion.Outputs[Data Conversion Output]" />
             <path
-              refId="Package\Load weather.Paths[Derived Column Output]"
-              endId="Package\Load weather\Data Conversion.Inputs[Data Conversion Input]"
-              name="Derived Column Output"
-              startId="Package\Load weather\Derived Column.Outputs[Derived Column Output]" />
-            <path
               refId="Package\Load weather.Paths[Derived Column Output1]"
               endId="Package\Load weather\Save weather errors.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
               startId="Package\Load weather\Weather Error Details.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load weather.Paths[Derived Column Output]"
+              endId="Package\Load weather\Data Conversion.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Load weather\Derived Column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load weather.Paths[Flat File Source Output]"
               endId="Package\Load weather\Derived Column.Inputs[Derived Column Input]"
@@ -6851,19 +6907,19 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Log Success"
+      DTS:refId="Package\Publish and Log Success"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{60C6217D-CDD3-4D19-BC39-9963BDF81716}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Log Success"
+      DTS:ObjectName="Publish and Log Success"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:EventHandlers>
         <DTS:EventHandler
-          DTS:refId="Package\Log Success.EventHandlers[OnError]"
+          DTS:refId="Package\Publish and Log Success.EventHandlers[OnError]"
           DTS:CreationName="OnError"
           DTS:DTSID="{89E496A5-D3AE-4650-AA74-2088941E5ABC}"
           DTS:EventID="3145776"
@@ -6887,7 +6943,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
-          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;DECLARE @RunId UNIQUEIDENTIFIER;&#xA;SET @RunId = CONVERT(UNIQUEIDENTIFIER, ?);&#xA;&#xA;DECLARE @PackageKey INT = (&#xA;    SELECT package_key&#xA;    FROM meta.package&#xA;    WHERE package_name = '01_FullLoad.dtsx'&#xA;);&#xA;&#xA;IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM meta.event_log&#xA;    WHERE run_id = @RunId&#xA;      AND package_key = @PackageKey&#xA;      AND event_type_key = 1&#xA;)&#xA;    THROW 50002, 'RunId does not match a START event', 1;&#xA;&#xA;DECLARE @Counts TABLE (&#xA;    flow_name VARCHAR(150),&#xA;    rows_loaded BIGINT,&#xA;    expected_rows BIGINT&#xA;);&#xA;&#xA;INSERT INTO @Counts&#xA;SELECT 'full_airlines', COUNT_BIG(*), 16&#xA;FROM staging.airlines&#xA;UNION ALL&#xA;SELECT 'full_airports', COUNT_BIG(*), 1458&#xA;FROM staging.airports&#xA;UNION ALL&#xA;SELECT 'full_planes', COUNT_BIG(*), 3322&#xA;FROM staging.planes&#xA;UNION ALL&#xA;SELECT 'full_weather', COUNT_BIG(*), 26115&#xA;FROM staging.weather&#xA;UNION ALL&#xA;SELECT 'full_flights', COUNT_BIG(*), 336776&#xA;FROM staging.flights;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1 FROM @Counts&#xA;    WHERE rows_loaded &lt;&gt; expected_rows&#xA;)&#xA;    THROW 50003, 'Staging row counts do not match source', 1;&#xA;&#xA;IF (&#xA;    SELECT COUNT(*)&#xA;    FROM meta.data_flow AS d&#xA;    JOIN @Counts AS c ON c.flow_name = d.flow_name&#xA;    WHERE d.package_key = @PackageKey&#xA;) &lt;&gt; 5&#xA;    THROW 50004, 'Missing Full Load metadata configuration', 1;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;INSERT INTO meta.event_log (&#xA;    run_id,&#xA;    package_key,&#xA;    data_flow_key,&#xA;    event_type_key,&#xA;    status_key,&#xA;    rows_inserted,&#xA;    message&#xA;)&#xA;SELECT&#xA;    @RunId,&#xA;    @PackageKey,&#xA;    d.data_flow_key,&#xA;    2,&#xA;    2,&#xA;    c.rows_loaded,&#xA;    N'Doi chieu so dong sau Full Load thanh cong'&#xA;FROM @Counts AS c&#xA;JOIN meta.data_flow AS d&#xA;    ON d.flow_name = c.flow_name&#xA;WHERE d.package_key = @PackageKey;&#xA;&#xA;UPDATE d&#xA;SET&#xA;    last_status_key = 2,&#xA;    last_finished_at_utc = SYSUTCDATETIME(),&#xA;    last_rows_inserted = c.rows_loaded&#xA;FROM meta.data_flow AS d&#xA;JOIN @Counts AS c&#xA;    ON c.flow_name = d.flow_name&#xA;WHERE d.package_key = @PackageKey;&#xA;&#xA;INSERT INTO meta.event_log (&#xA;    run_id,&#xA;    package_key,&#xA;    event_type_key,&#xA;    status_key,&#xA;    rows_inserted,&#xA;    message&#xA;)&#xA;SELECT&#xA;    @RunId,&#xA;    @PackageKey,&#xA;    2,&#xA;    2,&#xA;    SUM(rows_loaded),&#xA;    N'Hoan tat Full Load 5 bang'&#xA;FROM @Counts;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;DECLARE @RunId UNIQUEIDENTIFIER;&#xA;SET @RunId = CONVERT(UNIQUEIDENTIFIER, ?);&#xA;&#xA;DECLARE @PackageKey INT = (&#xA;    SELECT package_key&#xA;    FROM meta.package&#xA;    WHERE package_name = &#x27;01_FullLoad.dtsx&#x27;&#xA;);&#xA;&#xA;IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM meta.event_log&#xA;    WHERE run_id = @RunId&#xA;      AND package_key = @PackageKey&#xA;      AND event_type_key = 1&#xA;)&#xA;    THROW 50002, &#x27;RunId does not match a START event&#x27;, 1;&#xA;&#xA;BEGIN TRANSACTION;&#xA;EXEC meta.usp_publish_full @RunId;&#xA;DECLARE @Counts TABLE (&#xA;    flow_name VARCHAR(150),&#xA;    rows_loaded BIGINT,&#xA;    expected_rows BIGINT&#xA;);&#xA;&#xA;INSERT INTO @Counts&#xA;SELECT &#x27;full_airlines&#x27;, COUNT_BIG(*), 16&#xA;FROM staging.airlines&#xA;UNION ALL&#xA;SELECT &#x27;full_airports&#x27;, COUNT_BIG(*), 1458&#xA;FROM staging.airports&#xA;UNION ALL&#xA;SELECT &#x27;full_planes&#x27;, COUNT_BIG(*), 3322&#xA;FROM staging.planes&#xA;UNION ALL&#xA;SELECT &#x27;full_weather&#x27;, COUNT_BIG(*), 26115&#xA;FROM staging.weather&#xA;UNION ALL&#xA;SELECT &#x27;full_flights&#x27;, COUNT_BIG(*), 336776&#xA;FROM staging.flights;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1 FROM @Counts&#xA;    WHERE rows_loaded &lt;&gt; expected_rows&#xA;)&#xA;    THROW 50003, &#x27;Staging row counts do not match source&#x27;, 1;&#xA;&#xA;IF (&#xA;    SELECT COUNT(*)&#xA;    FROM meta.data_flow AS d&#xA;    JOIN @Counts AS c ON c.flow_name = d.flow_name&#xA;    WHERE d.package_key = @PackageKey&#xA;) &lt;&gt; 5&#xA;    THROW 50004, &#x27;Missing Full Load metadata configuration&#x27;, 1;&#xA;&#xA;&#xA;&#xA;INSERT INTO meta.event_log (&#xA;    run_id,&#xA;    package_key,&#xA;    data_flow_key,&#xA;    event_type_key,&#xA;    status_key,&#xA;    rows_inserted,&#xA;    message&#xA;)&#xA;SELECT&#xA;    @RunId,&#xA;    @PackageKey,&#xA;    d.data_flow_key,&#xA;    2,&#xA;    2,&#xA;    c.rows_loaded,&#xA;    N&#x27;Doi chieu so dong sau Full Load thanh cong&#x27;&#xA;FROM @Counts AS c&#xA;JOIN meta.data_flow AS d&#xA;    ON d.flow_name = c.flow_name&#xA;WHERE d.package_key = @PackageKey;&#xA;&#xA;UPDATE d&#xA;SET&#xA;    last_status_key = 2,&#xA;    last_finished_at_utc = SYSUTCDATETIME(),&#xA;    last_rows_inserted = c.rows_loaded&#xA;FROM meta.data_flow AS d&#xA;JOIN @Counts AS c&#xA;    ON c.flow_name = d.flow_name&#xA;WHERE d.package_key = @PackageKey;&#xA;&#xA;INSERT INTO meta.event_log (&#xA;    run_id,&#xA;    package_key,&#xA;    event_type_key,&#xA;    status_key,&#xA;    rows_inserted,&#xA;    message&#xA;)&#xA;SELECT&#xA;    @RunId,&#xA;    @PackageKey,&#xA;    2,&#xA;    2,&#xA;    SUM(rows_loaded),&#xA;    N&#x27;Hoan tat Full Load 5 bang&#x27;&#xA;FROM @Counts;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
             SQLTask:DtsVariableName="User::RunId"
@@ -6911,7 +6967,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.airlines;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.airlines_full;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -6928,7 +6984,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.airports;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.airports_full;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -6945,7 +7001,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.flights;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.flights_full;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -6962,7 +7018,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.planes;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.planes_full;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -6979,31 +7035,80 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
-          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.weather;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="TRUNCATE TABLE staging.weather_full;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
-    <DTS:Executable DTS:refId="Package\Quality Audit" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{18119B17-E13B-4A53-ACFB-3071F9A3281A}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Quality Audit" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
-      <DTS:Variables/>
+    <DTS:Executable
+      DTS:refId="Package\Quality Audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{18119B17-E13B-4A53-ACFB-3071F9A3281A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Quality Audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
       <DTS:ObjectData>
-        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}" SQLTask:SqlStatementSource="DECLARE @RunIdText VARCHAR(36);&#10;SET @RunIdText = ?;&#10;EXEC meta.usp_quality_audit&#10;    @PackageName = '01_FullLoad.dtsx',&#10;    @RunIdText = @RunIdText,&#10;    @EmitJson = 0;">
-          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::RunId" SQLTask:ParameterDirection="Input" SQLTask:DataType="129" SQLTask:ParameterSize="36"/>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
+          SQLTask:SqlStatementSource="DECLARE @RunIdText VARCHAR(36);&#xA;SET @RunIdText = ?;&#xA;EXEC meta.usp_quality_audit&#xA;    @PackageName = '01_FullLoad.dtsx',&#xA;    @RunIdText = @RunIdText,&#xA;    @EmitJson = 0, @UseBuffer = 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+            <SQLTask:ParameterBinding
+              SQLTask:ParameterName="0"
+              SQLTask:DtsVariableName="User::RunId"
+              SQLTask:ParameterDirection="Input"
+              SQLTask:DataType="129"
+              SQLTask:ParameterSize="36" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
-    <DTS:Executable DTS:refId="Package\Quality Gate" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Read the current run audit and evaluate R1, R2 and P1." DTS:DTSID="{02B138B8-CAFA-43C9-8B84-D739810CBF25}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="1033" DTS:ObjectName="Quality Gate" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-      <DTS:Variables/>
+    <DTS:Executable
+      DTS:refId="Package\Quality Gate"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Read the current run audit and evaluate R1, R2 and P1."
+      DTS:DTSID="{02B138B8-CAFA-43C9-8B84-D739810CBF25}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="1033"
+      DTS:ObjectName="Quality Gate"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
       <DTS:ObjectData>
-        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}" SQLTask:ResultType="ResultSetType_SingleRow" SQLTask:SqlStatementSource="DECLARE @RunIdText VARCHAR(36);&#10;SET @RunIdText = ?;&#10;EXEC meta.usp_full_load_quality_gate @RunIdText = @RunIdText;">
-          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::RunId" SQLTask:ParameterDirection="Input" SQLTask:DataType="129" SQLTask:ParameterSize="36"/>
-          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::QualityGateReason"/>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
+          SQLTask:ResultType="ResultSetType_SingleRow"
+          SQLTask:SqlStatementSource="DECLARE @RunIdText VARCHAR(36);&#xA;SET @RunIdText = ?;&#xA;EXEC meta.usp_full_load_quality_gate @RunIdText = @RunIdText;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+            <SQLTask:ParameterBinding
+              SQLTask:ParameterName="0"
+              SQLTask:DtsVariableName="User::RunId"
+              SQLTask:ParameterDirection="Input"
+              SQLTask:DataType="129"
+              SQLTask:ParameterSize="36" />
+            <SQLTask:ResultBinding
+              SQLTask:ResultName="0"
+              SQLTask:DtsVariableName="User::QualityGateReason" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
-    <DTS:Executable DTS:refId="Package\Reject Full Load" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Fail the package so the existing OnError handler records the block reason." DTS:DTSID="{CF971456-76E8-4073-8288-CF2DC4D58CCD}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="1033" DTS:ObjectName="Reject Full Load" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-      <DTS:Variables/>
+    <DTS:Executable
+      DTS:refId="Package\Reject Full Load"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Fail the package so the existing OnError handler records the block reason."
+      DTS:DTSID="{CF971456-76E8-4073-8288-CF2DC4D58CCD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="1033"
+      DTS:ObjectName="Reject Full Load"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
       <DTS:ObjectData>
-        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}" SQLTask:SqlStatementSource="DECLARE @Reason VARCHAR(1800);&#10;SET @Reason = ?;&#10;DECLARE @Message NVARCHAR(2048) = CONCAT(N'Quality Gate blocked Full Load: ', @Reason);&#10;THROW 50520, @Message, 1;">
-          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::QualityGateReason" SQLTask:ParameterDirection="Input" SQLTask:DataType="129" SQLTask:ParameterSize="1800"/>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1BF0C9A2-852C-4B7C-8D87-C14AF3B384D6}"
+          SQLTask:SqlStatementSource="DECLARE @Reason VARCHAR(1800);&#xA;SET @Reason = ?;&#xA;DECLARE @Message NVARCHAR(2048) = CONCAT(N'Quality Gate blocked Full Load: ', @Reason);&#xA;THROW 50520, @Message, 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+            <SQLTask:ParameterBinding
+              SQLTask:ParameterName="0"
+              SQLTask:DtsVariableName="User::QualityGateReason"
+              SQLTask:ParameterDirection="Input"
+              SQLTask:DataType="129"
+              SQLTask:ParameterSize="1800" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -7027,27 +7132,27 @@
     <Requests>
       <ColumnNullRatioProfileRequest ID="planes_speed_nulls">
         <DataSourceID>CM_ProfileSql</DataSourceID>
-        <Table Schema="staging" Table="planes" />
+        <Table Schema="staging" Table="planes_full" />
         <Column IsWildCard="false" ColumnName="speed" />
       </ColumnNullRatioProfileRequest>
       <ColumnNullRatioProfileRequest ID="planes_manufacture_year_nulls">
         <DataSourceID>CM_ProfileSql</DataSourceID>
-        <Table Schema="staging" Table="planes" />
+        <Table Schema="staging" Table="planes_full" />
         <Column IsWildCard="false" ColumnName="manufacture_year" />
       </ColumnNullRatioProfileRequest>
       <ColumnNullRatioProfileRequest ID="weather_wind_gust_nulls">
         <DataSourceID>CM_ProfileSql</DataSourceID>
-        <Table Schema="staging" Table="weather" />
+        <Table Schema="staging" Table="weather_full" />
         <Column IsWildCard="false" ColumnName="wind_gust" />
       </ColumnNullRatioProfileRequest>
       <ColumnNullRatioProfileRequest ID="weather_pressure_nulls">
         <DataSourceID>CM_ProfileSql</DataSourceID>
-        <Table Schema="staging" Table="weather" />
+        <Table Schema="staging" Table="weather_full" />
         <Column IsWildCard="false" ColumnName="pressure" />
       </ColumnNullRatioProfileRequest>
       <CandidateKeyProfileRequest ID="airlines_carrier_key">
         <DataSourceID>CM_ProfileSql</DataSourceID>
-        <Table Schema="staging" Table="airlines" />
+        <Table Schema="staging" Table="airlines_full" />
         <KeyColumns>
           <Column IsWildCard="false" ColumnName="carrier" />
         </KeyColumns>
@@ -7073,6 +7178,12 @@
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[After Lock ETL Session]" DTS:CreationName="" DTS:DTSID="{7A2B2BB7-57E3-5614-B69A-A684F10E5068}"
+      DTS:From="Package\Lock ETL Session" DTS:LogicalAnd="True" DTS:ObjectName="After Lock ETL Session" DTS:To="Package\Check CSV and SHA256" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[After Check CSV and SHA256]" DTS:CreationName="" DTS:DTSID="{245B9939-E900-5F59-87E9-94CF00EC0D1A}"
+      DTS:From="Package\Check CSV and SHA256" DTS:LogicalAnd="True" DTS:ObjectName="After Check CSV and SHA256" DTS:To="Package\Validate Source Files" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[After Validate Source Files]" DTS:CreationName="" DTS:DTSID="{6F998BFA-B783-5BFB-9727-49912635B211}"
+      DTS:From="Package\Validate Source Files" DTS:LogicalAnd="True" DTS:ObjectName="After Validate Source Files" DTS:To="Package\Prepare airlines" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
@@ -7168,7 +7279,7 @@
       DTS:From="Package\Log Start"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 9"
-      DTS:To="Package\Prepare airlines" />
+      DTS:To="Package\Lock ETL Session" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 12]"
       DTS:CreationName=""
@@ -7198,7 +7309,7 @@
       DTS:From="Package\Summarize Profile XML"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 16"
-      DTS:To="Package\Log Success" />
+      DTS:To="Package\Publish and Log Success" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
     <DTS:EventHandler
@@ -7270,261 +7381,186 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" Capacity="32">
-        <NodeLayout Size="137.6,41.6" Id="Package\Load airlines" TopLeft="391.2,35.2"/>
-        <NodeLayout Size="143.2,41.6" Id="Package\Load airports" TopLeft="198.4,119.2"/>
-        <NodeLayout Size="135.2,41.6" Id="Package\Load flights" TopLeft="392.4,371.2"/>
-        <NodeLayout Size="139.2,44" Id="Package\Load planes" TopLeft="390.4,202"/>
-        <NodeLayout Size="145.6,41.6" Id="Package\Load weather" TopLeft="197.2,287.2"/>
-        <NodeLayout Size="124,41.6" Id="Package\Log Start" TopLeft="25,35.2"/>
-        <NodeLayout Size="142.4,41.6" Id="Package\Log Success" TopLeft="1148.8,371.2"/>
-        <NodeLayout Size="156,41.6" Id="Package\Prepare airlines" TopLeft="192,35.2"/>
-        <NodeLayout Size="158.4,41.6" Id="Package\Prepare airports" TopLeft="380.8,119.2"/>
-        <NodeLayout Size="150.4,41.6" Id="Package\Prepare flights" TopLeft="194.8,371.2"/>
-        <NodeLayout Size="153.6,41.6" Id="Package\Prepare planes" TopLeft="193.2,203.2"/>
-        <NodeLayout Size="160,41.6" Id="Package\Prepare weather" TopLeft="380,287.2"/>
-        <NodeLayout Size="140.8,41.6" Id="Package\Quality Audit" TopLeft="579.6,371.2"/>
-        <NodeLayout Id="Package\Quality Gate" Size="147.2,41.6" TopLeft="766.4,371.2"/>
-        <NodeLayout Id="Package\Reject Full Load" Size="164.8,41.6" TopLeft="757.6,460.2"/>
-        <NodeLayout Id="Package\Profile Staging Data" Size="168,41.6" TopLeft="946,273.2"/>
-        <NodeLayout Id="Package\Prepare Profile Folder" Size="168,41.6" TopLeft="756,273.2"/>
-        <NodeLayout Id="Package\Summarize Profile XML" Size="165.6,41.6" TopLeft="947.2,371.2"/>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint]" TopLeft="348,56">
+        <NodeLayout Id="Package\Log Start" Size="188,44" TopLeft="24,24"/>
+        <NodeLayout Id="Package\Lock ETL Session" Size="188,44" TopLeft="252,24"/>
+        <NodeLayout Id="Package\Check CSV and SHA256" Size="188,44" TopLeft="480,24"/>
+        <NodeLayout Id="Package\Validate Source Files" Size="188,44" TopLeft="708,24"/>
+        <NodeLayout Id="Package\Prepare airlines" Size="188,44" TopLeft="936,24"/>
+        <NodeLayout Id="Package\Load planes" Size="188,44" TopLeft="24,120"/>
+        <NodeLayout Id="Package\Prepare planes" Size="188,44" TopLeft="252,120"/>
+        <NodeLayout Id="Package\Load airports" Size="188,44" TopLeft="480,120"/>
+        <NodeLayout Id="Package\Prepare airports" Size="188,44" TopLeft="708,120"/>
+        <NodeLayout Id="Package\Load airlines" Size="188,44" TopLeft="936,120"/>
+        <NodeLayout Id="Package\Prepare weather" Size="188,44" TopLeft="24,216"/>
+        <NodeLayout Id="Package\Load weather" Size="188,44" TopLeft="252,216"/>
+        <NodeLayout Id="Package\Prepare flights" Size="188,44" TopLeft="480,216"/>
+        <NodeLayout Id="Package\Load flights" Size="188,44" TopLeft="708,216"/>
+        <NodeLayout Id="Package\Quality Audit" Size="188,44" TopLeft="936,216"/>
+        <NodeLayout Id="Package\Publish and Log Success" Size="188,44" TopLeft="24,312"/>
+        <NodeLayout Id="Package\Summarize Profile XML" Size="188,44" TopLeft="252,312"/>
+        <NodeLayout Id="Package\Profile Staging Data" Size="188,44" TopLeft="480,312"/>
+        <NodeLayout Id="Package\Prepare Profile Folder" Size="188,44" TopLeft="708,312"/>
+        <NodeLayout Id="Package\Quality Gate" Size="188,44" TopLeft="936,312"/>
+        <NodeLayout Id="Package\Reject Full Load" Size="188,44" TopLeft="936,408"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[After Lock ETL Session]" TopLeft="440,46">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="43.2,0" Start="0,0" End="35.7,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="35.7,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 1]" TopLeft="460,76.8">
+        <EdgeLayout Id="Package.PrecedenceConstraints[After Check CSV and SHA256]" TopLeft="668,46">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,42.4" Start="0,0" End="0,34.9">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="0,34.9"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 10]" TopLeft="527.6,392">
+        <EdgeLayout Id="Package.PrecedenceConstraints[After Validate Source Files]" TopLeft="896,46">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="52,0" Start="0,0" End="44.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="44.5,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 11]" TopLeft="720.4,392">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint]" TopLeft="1030,68">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="46,0" Start="0,0" End="38.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="38.5,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,52" Start="0,0" End="0,44.5">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="0,44.5"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 2]" TopLeft="380.8,140">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 1]" TopLeft="936,142">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-39.2,0" Start="0,0" End="-31.7,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="-31.7,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 3]" TopLeft="270,160.8">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 10]" TopLeft="896,238">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,42.4" Start="0,0" End="0,34.9">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="0,34.9"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 4]" TopLeft="346.8,224">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 11]" TopLeft="1030,260">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="43.6,0" Start="0,0" End="36.1,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="36.1,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,52" Start="0,0" End="0,44.5">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="0,44.5"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 5]" TopLeft="460,246">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 2]" TopLeft="708,142">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,41.2" Start="0,0" End="0,33.7">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="0,33.7"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 6]" TopLeft="380,308">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 3]" TopLeft="480,142">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-37.2,0" Start="0,0" End="-29.7,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="-29.7,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 7]" TopLeft="270,328.8">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 4]" TopLeft="252,142">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,42.4" Start="0,0" End="0,34.9">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="0,34.9"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 8]" TopLeft="345.2,392">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 5]" TopLeft="118,164">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="47.2,0" Start="0,0" End="39.7,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="39.7,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,52" Start="0,0" End="0,44.5">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="0,44.5"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 9]" TopLeft="149,56">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 6]" TopLeft="212,238">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="43,0" Start="0,0" End="35.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="35.5,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 12]" TopLeft="840,371.2">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 7]" TopLeft="440,238">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,-56.4" Start="0,0" End="0,-48.9">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="0,-48.9"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 13]" TopLeft="840,412.8">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 8]" TopLeft="668,238">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,47.4" Start="0,0" End="0,39.9">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="0,39.9"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 14]" TopLeft="924,294">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 9]" TopLeft="212,46">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="22,0" Start="0,0" End="14.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="14.5,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="40,0" Start="0,0" End="32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 15]" TopLeft="1030,314.8">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 12]" TopLeft="936,334">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,56.4" Start="0,0" End="0,48.9">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="0,48.9"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 16]" TopLeft="1112.8,392">
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 13]" TopLeft="1030,356">
           <EdgeLayout.Curve>
-            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="36,0" Start="0,0" End="28.5,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection Capacity="5">
-                  <mssgle:LineSegment End="28.5,0"/>
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,52" Start="0,0" End="0,44.5">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="0,44.5"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection/>
-          </EdgeLayout.Labels>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 14]" TopLeft="708,334">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 15]" TopLeft="480,334">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 16]" TopLeft="252,334">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-40,0" Start="0,0" End="-32.5,0">
+              <mssgle:Curve.Segments><mssgle:SegmentCollection Capacity="5"><mssgle:LineSegment End="-32.5,0"/></mssgle:SegmentCollection></mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels><EdgeLabelCollection/></EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
@@ -7547,39 +7583,17 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="156,42"
+          Size="176.8,41.6"
+          Id="Package\Load airlines\OLE DB Destination"
+          TopLeft="242,320" />
+        <NodeLayout
+          Size="156,41.6"
           Id="Package\Load airlines\Flat File Source"
           TopLeft="253,139" />
         <NodeLayout
-          Size="133,42"
+          Size="132.8,41.6"
           Id="Package\Load airlines\Row Count"
           TopLeft="265,224" />
-        <NodeLayout
-          Size="177,42"
-          Id="Package\Load airlines\OLE DB Destination"
-          TopLeft="242,320" />
-        <EdgeLayout
-          Id="Package\Load airlines.Paths[Flat File Source Output]"
-          TopLeft="331.25,181">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,43"
-              Start="0,0"
-              End="0,35.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load airlines.Paths[Row Count Output 1]"
           TopLeft="331,266">
@@ -7594,6 +7608,28 @@
                   Capacity="5">
                   <mssgle:LineSegment
                     End="0,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load airlines.Paths[Flat File Source Output]"
+          TopLeft="331.25,181">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43"
+              Start="0,0"
+              End="0,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

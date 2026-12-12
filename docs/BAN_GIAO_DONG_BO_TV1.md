@@ -1,5 +1,7 @@
 # Bàn giao TV1 để chạy trên máy thành viên
 
+**[Chạy nhanh sau khi pull](BAT_DAU_BAN_GIAO_TV1.md)** · [Truy vấn kiểm tra cập nhật và SKIP](../sql/demo_etl_smart_load.sql)
+
 ## Bản dùng để bàn giao
 
 Pull nhánh **main** của [BI_mini-project](https://github.com/thannthai/BI_mini-project). Repo có đủ năm CSV, hai package SSIS, bố cục Incremental mới, SQL setup, các phép kiểm tra metadata và script Windows Task Scheduler.
@@ -24,7 +26,7 @@ $server = '.\BI_LAB'
 .\scripts\setup_db.ps1 -Server $server
 ```
 
-Script tạo hoặc cập nhật **NYCFlightsBI**, cài bảng staging/meta, các procedure và phần Incremental ba danh mục. Nếu SQLCMD chưa có trong PATH, truyền thêm **-SqlcmdPath** với đường dẫn tuyệt đối đến **SQLCMD.EXE**.
+Script tạo hoặc cập nhật **NYCFlightsBI**, cài bảng đệm Full Load, metadata, `meta.file_registry` và các procedure cho cả hai package. Chạy lại bước này khi nâng cấp DB cũ. Nếu SQLCMD chưa có trong PATH, truyền thêm **-SqlcmdPath** với đường dẫn tuyệt đối đến **SQLCMD.EXE**.
 
 Trong SSMS, mở và chạy lần lượt **sql/19_meta_populate_structure.sql**, **sql/20_meta_populate_mapping.sql**, rồi **sql/21_check_meta_extension.sql**. Ba file mặc định dùng **NYCFlightsBI**. Kỳ vọng **53 ánh xạ CSV → staging** và **24 PASS, 0 FAIL**. Danh mục có thể liệt kê thêm bảng đệm, DW hoặc mining tùy thành phần đã cài trên máy. Nếu TV2 dựng DW sau đó, chạy lại SQL 19 để cập nhật danh mục.
 
@@ -32,14 +34,14 @@ Trong SSMS, mở và chạy lần lượt **sql/19_meta_populate_structure.sql**
 
 1. Mở **ssis/NYCFlights_ETL/NYCFlights_ETL.slnx**. Nếu Visual Studio của bạn chưa mở được SLNX, mở **NYCFlights_ETL.dtproj** trong thư mục con.
 2. Trong **01_FullLoad.dtsx**, mở **CM_NYCFlightsBI**, chọn SQL instance của bạn và database **NYCFlightsBI**, dùng Windows Authentication rồi **Test Connection**. Nếu menu Connection Manager hiện dấu chọn **Work Offline**, bỏ chọn.
-3. Trong mỗi package, trỏ các Flat File Connection Manager đến đúng CSV tương ứng trong **data** của repo trên máy bạn. Giữ cấu hình các cột và mapping đã lưu.
-4. Nếu chạy **02_IncrementalLoad.dtsx** bằng Visual Studio, đổi **cả hai** SQL Connection Managers **CM_NYCFlightsBI** và **CM_NYCFlightsBI 1**. Trong cửa sổ **SSIS → Variables**, đặt **User::ReferenceDataRoot** thành đường dẫn tuyệt đối của thư mục **data**. Lưu các cấu hình máy cá nhân tại máy mình.
+3. Mở **SSIS → Variables** trong từng package. Đặt `User::ProjectRoot` về thư mục gốc repo và `User::ReferenceDataRoot` về thư mục `data`. Full Load cần thêm `User::ProfileOutputDirectory` để ghi XML, ví dụ `C:\BI\logs\profiling`. Flat File dùng expression theo các biến này.
+4. Trong **02_IncrementalLoad.dtsx**, đổi cả **CM_NYCFlightsBI** và **CM_NYCFlightsBI 1** về cùng server và DB. Giữ **RetainSameConnection = True** trên **CM_NYCFlightsBI** của hai package để giữ khóa và SHA-256 trong phiên SQL. Tài khoản SQL Server cần đọc được thư mục `logs\etl_cache` trong repo.
 
 ## 3 Chạy và đối chiếu với máy Đạt
 
 ### Dựng dữ liệu để dùng ngay
 
-Chạy **Execute Package** cho **01_FullLoad.dtsx** trên DB mới hoặc DB demo được phép làm mới. Kiểm tra bằng **sql/02_check_staging.sql**.
+Chạy `.\scripts\run_tv1.ps1 -Mode Full -Server $server` từ thư mục gốc hoặc **Execute Package** cho **01_FullLoad.dtsx** trên DB mới hoặc DB demo được phép làm mới. Kiểm tra bằng **sql/02_check_staging.sql**.
 
 | Bảng | Số dòng |
 |---|---:|

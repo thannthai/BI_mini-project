@@ -35,6 +35,22 @@ BEGIN
             @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 0;
         IF @LockResult < 0 THROW 50605, 'Another reference synchronization is running', 1;
 
+        DECLARE @manifest nvarchar(4000)=CONVERT(nvarchar(4000),SESSION_CONTEXT(N'tv1_manifest'));
+        DECLARE @digest varchar(64)=(SELECT value FROM OPENJSON(@manifest) WHERE [key]=@Target);
+        IF @digest IS NOT NULL AND EXISTS (
+            SELECT 1 FROM meta.file_registry WHERE source_key=@Target AND sha256=@digest
+        ) AND CASE @Target
+            WHEN 'airlines' THEN (SELECT COUNT_BIG(*) FROM staging.airlines)
+            WHEN 'airports' THEN (SELECT COUNT_BIG(*) FROM staging.airports)
+            WHEN 'planes' THEN (SELECT COUNT_BIG(*) FROM staging.planes)
+        END = CASE @Target WHEN 'airlines' THEN 16 WHEN 'airports' THEN 1458 WHEN 'planes' THEN 3322 END
+        BEGIN
+            INSERT meta.event_log(run_id,package_key,event_type_key,status_key,event_category,rows_read,rows_inserted,message)
+            VALUES (@RunId,@PackageKey,2,2,'ETL',0,0,CONCAT('SKIP ',@Target,': identical SHA-256'));
+            COMMIT TRANSACTION;
+            RETURN;
+        END;
+
         -- Each task requests one table. A standalone call without @Target loads all three.
         DECLARE @Updated INT, @Inserted INT;
 
@@ -169,6 +185,11 @@ BEGIN
             INSERT INTO @Counts SELECT 'inc_planes', COUNT(*), @Inserted, @Updated FROM #planes;
         END;
 
+        DELETE r FROM meta.file_registry r
+        JOIN @Counts c ON c.flow_name=CONCAT('inc_',r.source_key);
+        IF @digest IS NOT NULL
+            INSERT meta.file_registry(source_key,sha256,run_id) VALUES(@Target,@digest,@RunId);
+
         UPDATE d
         SET last_status_key = 2, last_finished_at_utc = SYSUTCDATETIME(),
             last_rows_inserted = c.rows_inserted
@@ -178,7 +199,8 @@ BEGIN
         INSERT INTO meta.event_log(run_id, package_key, data_flow_key, event_type_key, status_key,
                                    event_category, rows_read, rows_inserted, rows_rejected, message)
         SELECT @RunId, @PackageKey, d.data_flow_key, 2, 2, 'ETL', c.rows_read, c.rows_inserted, 0,
-               (SELECT c.rows_updated FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
+               (SELECT c.rows_updated, c.rows_read-c.rows_inserted-c.rows_updated AS rows_unchanged
+                FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
         FROM @Counts AS c
         JOIN meta.data_flow AS d ON d.flow_name = c.flow_name;
 

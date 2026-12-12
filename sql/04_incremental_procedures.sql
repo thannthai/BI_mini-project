@@ -1,8 +1,7 @@
 /* TV1: run this file ONCE in SSMS to install the monthly-load helpers.
    It does NOT load, truncate or delete staging data, and never resets LSET.
    Existing Full Load data can be used to test duplicate prevention first.
-   Only one SSIS Incremental package may use the shared batch buffers at a time.
-   meta.batch_control is a proposed extra metadata table; share with TV4.
+   Install sql/25 first. SSIS keeps an exclusive session lock across both data flows.
    Expected counts refer to the supplied 2013 CSV snapshot, local year/month.
 */
 USE NYCFlightsBI;
@@ -72,7 +71,7 @@ BEGIN
         VALUES
           (@RunId,@PackageKey,1,1,@BatchStart,@BatchEnd,N'Bat dau Incremental Load theo thang');
         UPDATE meta.data_flow
-        SET cet=@BatchEnd,last_status_key=1,last_started_at_utc=SYSUTCDATETIME(),
+        SET cet=IIF(lset>@BatchEnd,lset,@BatchEnd),last_status_key=1,last_started_at_utc=SYSUTCDATETIME(),
             last_finished_at_utc=NULL,last_rows_inserted=NULL
         WHERE data_flow_key IN (@WeatherFlow,@FlightsFlow);
         COMMIT TRANSACTION;
@@ -95,6 +94,7 @@ BEGIN
             @PackageKey INT,@WeatherFlow INT,@FlightsFlow INT,
             @BatchStart DATE,@BatchEnd DATE,@ExpectedWeather INT,@ExpectedFlights INT,
             @ReadWeather BIGINT,@ReadFlights BIGINT,
+            @UpdatedWeather BIGINT=0,@UpdatedFlights BIGINT=0,
             @InsertedWeather BIGINT=0,@InsertedFlights BIGINT=0,
             @WeatherLset DATE,@FlightsLset DATE;
     SELECT @BatchStart=batch_start,@BatchEnd=batch_end_exclusive,
@@ -141,7 +141,22 @@ BEGIN
                       GROUP BY year,month,day,carrier,flight,origin,sched_dep_time HAVING COUNT(*)>1)
             THROW 50117, 'Batch buffers contain duplicate natural keys', 1;
 
-        -- Weather is committed before flights. Existing keys are never inserted again.
+        -- EXCEPT compares nullable fields without treating two NULLs as different.
+        IF EXISTS (SELECT 1 FROM staging.weather_batch b JOIN staging.weather t
+                   ON t.origin=b.origin AND t.time_hour=b.time_hour
+                   WHERE t.year<>b.year OR t.month<>b.month)
+            THROW 50119, 'Weather key moved to another month. Review the source snapshot.', 1;
+        UPDATE t SET day=b.day,hour=b.hour,temp=b.temp,dewp=b.dewp,humid=b.humid,
+            wind_dir=b.wind_dir,wind_speed=b.wind_speed,wind_gust=b.wind_gust,
+            precip=b.precip,pressure=b.pressure,visib=b.visib
+        FROM staging.weather t JOIN staging.weather_batch b
+            ON t.origin=b.origin AND t.time_hour=b.time_hour
+        WHERE EXISTS (
+            SELECT b.day,b.hour,b.temp,b.dewp,b.humid,b.wind_dir,b.wind_speed,b.wind_gust,b.precip,b.pressure,b.visib
+            EXCEPT
+            SELECT t.day,t.hour,t.temp,t.dewp,t.humid,t.wind_dir,t.wind_speed,t.wind_gust,t.precip,t.pressure,t.visib
+        );
+        SET @UpdatedWeather=@@ROWCOUNT;
         INSERT INTO staging.weather
           (origin,year,month,day,hour,temp,dewp,humid,wind_dir,wind_speed,
            wind_gust,precip,pressure,visib,time_hour)
@@ -151,6 +166,21 @@ BEGIN
         WHERE NOT EXISTS (SELECT 1 FROM staging.weather t WITH (UPDLOCK,HOLDLOCK)
                           WHERE t.origin=b.origin AND t.time_hour=b.time_hour);
         SET @InsertedWeather=@@ROWCOUNT;
+
+        UPDATE t SET dep_time=b.dep_time,dep_delay=b.dep_delay,arr_time=b.arr_time,
+            sched_arr_time=b.sched_arr_time,arr_delay=b.arr_delay,tailnum=b.tailnum,dest=b.dest,
+            air_time=b.air_time,distance=b.distance,hour=b.hour,minute=b.minute,time_hour=b.time_hour
+        FROM staging.flights t JOIN staging.flights_batch b
+          ON t.year=b.year AND t.month=b.month AND t.day=b.day AND t.carrier=b.carrier
+         AND t.flight=b.flight AND t.origin=b.origin AND t.sched_dep_time=b.sched_dep_time
+        WHERE EXISTS (
+            SELECT b.dep_time,b.dep_delay,b.arr_time,b.sched_arr_time,b.arr_delay,b.tailnum,b.dest,
+                   b.air_time,b.distance,b.hour,b.minute,b.time_hour
+            EXCEPT
+            SELECT t.dep_time,t.dep_delay,t.arr_time,t.sched_arr_time,t.arr_delay,t.tailnum,t.dest,
+                   t.air_time,t.distance,t.hour,t.minute,t.time_hour
+        );
+        SET @UpdatedFlights=@@ROWCOUNT;
 
         INSERT INTO staging.flights
           (year,month,day,dep_time,sched_dep_time,dep_delay,arr_time,sched_arr_time,
@@ -169,9 +199,18 @@ BEGIN
            OR (SELECT COUNT_BIG(*) FROM staging.flights WHERE year=2013 AND month=@BatchMonth)<>@ExpectedFlights
             THROW 50118, 'Target month counts are inconsistent; rolling back', 1;
 
+        -- Manual commits without a manifest invalidate the cache for this month.
+        DECLARE @manifest nvarchar(4000)=CONVERT(nvarchar(4000),SESSION_CONTEXT(N'tv1_manifest'));
+        DELETE FROM meta.file_registry WHERE source_key IN
+            (CONCAT('flights_',@BatchMonth),CONCAT('weather_',@BatchMonth));
+        IF @manifest IS NOT NULL
+            INSERT meta.file_registry(source_key,sha256,run_id)
+            SELECT [key],value,@RunId FROM OPENJSON(@manifest)
+            WHERE [key] IN (CONCAT('flights_',@BatchMonth),CONCAT('weather_',@BatchMonth));
+
         UPDATE meta.data_flow
         SET lset=CASE WHEN lset<@BatchEnd THEN @BatchEnd ELSE lset END,
-            cet=@BatchEnd,last_status_key=2,last_finished_at_utc=SYSUTCDATETIME(),
+            cet=IIF(lset>@BatchEnd,lset,@BatchEnd),last_status_key=2,last_finished_at_utc=SYSUTCDATETIME(),
             last_rows_inserted=CASE WHEN data_flow_key=@WeatherFlow
                                    THEN @InsertedWeather ELSE @InsertedFlights END
         WHERE data_flow_key IN (@WeatherFlow,@FlightsFlow);
@@ -181,12 +220,16 @@ BEGIN
            batch_end_exclusive,rows_read,rows_inserted,rows_rejected,message)
         VALUES
           (@RunId,@PackageKey,@WeatherFlow,2,2,@BatchStart,@BatchEnd,
-           @ReadWeather,@InsertedWeather,0,N'weather: rows_read la so dong trong batch, khong phai ca CSV'),
+           @ReadWeather,@InsertedWeather,0,
+           (SELECT @UpdatedWeather AS rows_updated,
+                   @ReadWeather-@InsertedWeather-@UpdatedWeather AS rows_unchanged FOR JSON PATH,WITHOUT_ARRAY_WRAPPER)),
           (@RunId,@PackageKey,@FlightsFlow,2,2,@BatchStart,@BatchEnd,
-           @ReadFlights,@InsertedFlights,0,N'flights: rows_read la so dong trong batch, khong phai ca CSV'),
+           @ReadFlights,@InsertedFlights,0,
+           (SELECT @UpdatedFlights AS rows_updated,
+                   @ReadFlights-@InsertedFlights-@UpdatedFlights AS rows_unchanged FOR JSON PATH,WITHOUT_ARRAY_WRAPPER)),
           (@RunId,@PackageKey,NULL,2,2,@BatchStart,@BatchEnd,
            @ReadWeather+@ReadFlights,@InsertedWeather+@InsertedFlights,0,
-           N'Commit hai bang va watermark thanh cong; dong da co duoc bo qua');
+           CONCAT('Committed both tables | updated=',@UpdatedWeather+@UpdatedFlights));
         COMMIT TRANSACTION;
     END TRY
     BEGIN CATCH

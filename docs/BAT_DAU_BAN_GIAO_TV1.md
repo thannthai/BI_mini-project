@@ -1,43 +1,59 @@
-# Nhận và chạy bộ bàn giao TV1
+# TV1 · Cập nhật Full Load và Incremental Load
 
-## Các file đã có ở đâu?
+Bản ngày 12/12/2026 dành cho nhóm chạy từ nhánh `main`. GitHub có đủ 5 CSV, hai package SSIS, SQL và script. Có thể chạy trực tiếp từ PowerShell, kể cả khi thư mục dự án trên máy bạn khác máy Đạt.
 
-Repo nhóm: https://github.com/thannthai/BI_mini-project . Code TV1 nằm ngay ở gốc repo: `sql/`, `ssis/`, `scripts/`, `evidence/`; tài liệu chương 5 nằm trong `docs/report/`. Năm CSV gốc đã có sẵn trong `data/`, không cần tải riêng khi clone hoặc Download ZIP GitHub.
+## 1. Cập nhật mã và database
 
-1. Clone repo hoặc dùng Code → Download ZIP, giải nén.
-2. Đọc `HUONG_DAN_SETUP_VA_CHAY.md`, tạo DB bằng `scripts/setup_db.ps1`.
-3. Mở solution SSIS, sửa server của cả hai SQL Connection Managers nếu có, sửa đường dẫn Flat File về thư mục `data` của máy mình, Save All.
-4. Chạy Full Load. Quality Audit tự chạy trước Log Success.
-5. Kiểm tra số dòng bằng `sql/02_check_staging.sql`. Nếu chạy Incremental trên dữ liệu đã Full Load, số dòng mới bằng 0 là hợp lệ.
+Đóng các tab thiết kế SSIS sau khi lưu phần đang làm. Mở PowerShell ở thư mục gốc repo. Nếu `git status` báo có thay đổi riêng ở hai file `.dtsx`, lưu bản sao cấu hình trước khi đồng bộ.
 
-## Nếu nhận thêm ZIP bàn giao đầy đủ
+```powershell
+git status --short
+git switch main
+git pull --ff-only origin main
+```
 
-ZIP v2 `TV1_BAN_GIAO_AUDITV2_20261109.zip` tạo bởi `scripts/package_handoff.py`, chứa code theo commit, năm CSV, tài liệu/bằng chứng, manifest SHA-256 và backup `handoff/NYCFlightsBI_TV1_AUDITV2_20261109.bak`. Dùng bản v2 này thay ZIP ban đầu. Không có `.git`, mật khẩu, cache VS, bản build hoặc database/CSV lỗi thử.
+Máy mới có thể dùng `git clone https://github.com/thannthai/BI_mini-project.git` rồi `cd BI_mini-project`. Môi trường đã thử gồm SQL Server 2025 trên Windows, SSIS runtime 64-bit với DTExec 17, MSOLEDBSQL, Windows PowerShell và sqlcmd. Dùng Windows Authentication. Nếu cần chỉnh sơ đồ, cài thêm Visual Studio với Integration Services Projects.
 
-Backup là database **TV1 staging/meta và snapshot demo**, được tạo bằng COPY_ONLY + CHECKSUM và RESTORE VERIFYONLY thành công. Không coi đây là DW/dbt hoàn chỉnh. SQL Server nguồn là 2025 (17.x); máy nhận phải dùng phiên bản SQL Server hỗ trợ restore backup này. Nếu máy dùng SQL Server cũ hơn, dựng DB từ SQL/CSV và chỉnh TargetServerVersion SSIS theo môi trường thay vì restore BAK.
+**Máy mới và máy đã có NYCFlightsBI** đều chạy hai dòng sau. Thay giá trị `$server` bằng tên instance dùng để kết nối SSMS trên máy bạn.
 
-Trong SSMS trên máy nhận: Databases → Restore Database → Device → chọn file BAK → kiểm tra tên DB đích; trang Files chọn vị trí MDF/LDF phù hợp máy nhận. Ưu tiên restore thành DB mới để tránh ghi đè DB đang dùng. Sau restore, chỉnh connection SSIS về đúng server và DB đó; script SQL hiện cố định tên `NYCFlightsBI`, cần thống nhất tên trước khi chạy script. Backup đã có checkpoint hoàn tất năm 2013, nên Incremental tiếp theo là no-op.
+```powershell
+$server = '.\BI_LAB'
+.\scripts\setup_db.ps1 -Server $server
+```
 
-`RESTORE VERIFYONLY` kiểm tra backup đọc được và cấu trúc hợp lệ, không thay cho một lần restore thật và nghiệm thu trên máy teammate.
+Bước này cài cấu trúc và procedure vào `NYCFlightsBI`, giữ dữ liệu staging và checkpoint hiện có. Chờ các lượt ETL đang chạy kết thúc rồi mới cài. Nếu máy báo thiếu sqlcmd, thêm `-SqlcmdPath` như [hướng dẫn setup](../HUONG_DAN_SETUP_VA_CHAY.md#2-tạo-database).
 
-## Những gì để ngoài Git
+## 2. Chọn cách chạy theo tình trạng máy
 
-| File/nhóm | Gửi bằng cách nào | Lý do |
-|---|---|---|
-| `NYCFlightsBI_TV1_AUDITV2_20261109.bak` | Trong ZIP v2 cục bộ, gửi Drive/OneDrive | Database binary có procedure v2, có thể tái tạo từ SQL/CSV; `.bak` được git-ignore |
-| ZIP bàn giao | Gửi một lần qua kho file nhóm | Tránh lưu bản sao code/data/backup trong lịch sử Git |
-| `.vs`, `bin`, `obj`, `.dtproj.user` | Không cần gửi | Cache/build/cấu hình cá nhân; VS tự tạo lại |
-| `evidence/*_raw.json`, `tmp` | Không cần gửi | Đã có JSON chuẩn hóa và kết quả kiểm chứng |
-| Mật khẩu, API key, `.env` | Không gửi lên Git | Thành viên tự cấu hình nếu phần của họ cần |
+**Database mới, cần đủ dữ liệu cho dbt và Power BI.** Chạy Full Load một lần. Lượt thành công thay toàn bộ 5 bảng staging bằng dữ liệu từ repo.
 
-Không có `.pbix`, project dbt hay code AI trong phần TV1 để bàn giao; các sản phẩm đó do thành viên tương ứng bổ sung.
+```powershell
+.\scripts\run_tv1.ps1 -Mode Full -Server $server
+```
 
-## Điều TV2 và TV4 cần đọc trước
+**Đã có dữ liệu, muốn đồng bộ thay đổi.** Chạy Incremental. Lần đầu sau nâng cấp có thể đọc lại các tháng cũ để ghi SHA-256. Chạy lại khi nguồn và số dòng đều khớp, đã đủ tháng, log sẽ ghi `SKIP`.
 
-- `docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md`: audit v2 đã đúng mã/ngưỡng R1–R5; còn schema/status và rule_key cần tích hợp với TV4.
-- `evidence/sql_handoff.json`: schema contract, số dòng, checkpoint, ledger 12 tháng và đối chiếu snapshot.
-- `TOM_TAT_HIEN_TRANG.md`: phần đã kiểm chứng và việc còn mở. Suite lỗi/OnError/retry đã PASS; còn review và setup trên máy khác.
+```powershell
+.\scripts\run_incremental_etl.ps1 -Server $server -ThroughMonth 12
+```
 
-Để xuất lại bằng chứng sau khi đã có snapshot demo và đủ 12 tháng, chạy `scripts/collect_evidence.ps1` với `-Server`, `-SqlcmdPath`, `-PythonPath` phù hợp. Script tạo JSON thô cục bộ, chạy audit v2 (ghi thêm 7 VALIDATION event), chuẩn hóa JSON và kiểm tra tổng/tháng/checkpoint/EXCEPT/khóa trùng/ledger. JSON thô không cần commit; JSON chuẩn hóa được commit làm bằng chứng. Trên DB mới chỉ Full Load mà chưa demo, dùng kiểm tra cơ bản và audit trong hướng dẫn; script đối chiếu demo đầy đủ có thể chưa đạt.
+Hai lệnh tự truyền kết nối và đường dẫn cho SSIS. Nếu cần chạy bằng Visual Studio, xem [cấu hình Connection Managers và Variables](../HUONG_DAN_SETUP_VA_CHAY.md#3-cấu-hình-ssis-trên-máy-mới). Script chuẩn bị dữ liệu cần quyền ghi vào `logs\etl_cache`. SQL Server cần đọc được CSV danh mục trong thư mục này và tài khoản thực thi cần có quyền BULK INSERT. Scheduler là tùy chọn riêng trên từng máy.
 
-Chạy lại suite lỗi trên clone mới bằng `python scripts/test_tv1_faults.py`; xem `docs/KIEM_THU_LOI_VA_AUDIT_V2.md` về quyền, dung lượng và giới hạn kiểm thử. Không sửa CSV gốc hay reset DB bàn giao để thực hiện bài thử.
+## 3. Xác nhận kết quả
+
+Trong SSMS chọn **NYCFlightsBI**, mở [demo_etl_smart_load.sql](../sql/demo_etl_smart_load.sql) và nhấn F5. Truy vấn chỉ đọc dữ liệu.
+
+| airlines | airports | planes | weather | flights | Tổng |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 1.458 | 3.322 | 26.115 | 336.776 | 367.687 |
+
+- Full Load kiểm tra 5 bảng đệm, chạy Quality Gate và xuất XML trước khi công bố cả 5 bảng trong một transaction. Full Load giữ nguyên checkpoint Incremental.
+- Incremental so sánh SHA-256 cho từng danh mục và từng tháng của flights, weather. Mỗi tháng ghi hai bảng và tiến độ cùng lúc. Sau khi nạp đủ năm, LSET và CET của hai luồng đều là `2014-01-01`.
+- Trong log `Jan-Dec`, mỗi chữ số ứng với một tháng. `100000000000` nghĩa là chỉ xử lý tháng 1. `000000000000` nghĩa là bỏ qua cả 12 tháng.
+- Các bảng nguồn theo bộ chuẩn NYC 2013. Khi sửa giá trị của một khóa đã có, xem `rows_updated`. Việc xóa bản ghi nguồn hoặc đổi khóa cần đối chiếu riêng.
+
+## 4. Demo và bàn giao
+
+Dùng database thử và bản sao CSV khi demo lỗi. Xem [kịch bản đổi một dòng, chặn trùng mã và chạy 6+6](../HUONG_DAN_SETUP_VA_CHAY.md#demo-kiểm-tra-và-khôi-phục-trên-database-thử). File 05 và 06 chỉ dùng cho bài thử reset riêng. Khi cập nhật bình thường, dùng các lệnh ở mục 1 và 2.
+
+Nếu cần thêm metadata mô tả cấu trúc, xem [hướng dẫn đồng bộ TV1](BAN_GIAO_DONG_BO_TV1.md). Sau khi staging đã đủ dữ liệu, tiếp tục [dbt, Power BI và AI](HUONG_DAN_CHAY_HE_THONG.md). Chỉ cần gửi riêng bản backup mới khi muốn sao chép chính xác lịch sử chạy và checkpoint của một database cụ thể.

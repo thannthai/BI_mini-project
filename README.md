@@ -1,10 +1,8 @@
 # NYC Flights BI — phần TV1
 
-Đọc [Hướng dẫn setup và chạy](HUONG_DAN_SETUP_VA_CHAY.md) trước khi dựng máy mới.
+**[Cập nhật và chạy hai package TV1](docs/BAT_DAU_BAN_GIAO_TV1.md)** · [Cấu hình và demo chi tiết](HUONG_DAN_SETUP_VA_CHAY.md) · [Chạy toàn hệ thống](docs/HUONG_DAN_CHAY_HE_THONG.md)
 
-Nhận file lần đầu: [Bắt đầu bàn giao TV1](docs/BAT_DAU_BAN_GIAO_TV1.md). Repo đã có đủ năm CSV trong `data/`.
-
-Audit v2 đã đúng mã/ngưỡng R1–R5 của outline; [bộ kiểm thử lỗi và retry](docs/KIEM_THU_LOI_VA_AUDIT_V2.md) đã chạy thành công trên clone. [Đối chiếu metadata với nhóm](docs/DOI_CHIEU_VOI_OUTLINE_NHOM.md) vẫn cần TV4 tích hợp rule_key/schema mở rộng và TV2 review.
+Sau khi pull, chạy lại `scripts/setup_db.ps1` trên instance của bạn. Repo có đủ năm CSV trong `data/`. Full Load kiểm tra bảng đệm rồi công bố cả năm bảng trong một transaction. Incremental nhận diện tháng thay đổi bằng SHA-256, cập nhật theo khóa và giữ tiến độ đã hoàn tất. Xem [truy vấn kiểm tra trên SSMS](sql/demo_etl_smart_load.sql).
 
 - [Tình hình và việc còn mở](TOM_TAT_HIEN_TRANG.md)
 - [Nháp chương 5 TV1](docs/report/chuong_5_tv1.md)
